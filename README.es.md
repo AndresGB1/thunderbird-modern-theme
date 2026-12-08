@@ -23,11 +23,12 @@ No está afiliado a Mozilla, a MZLA (Thunderbird) ni a Google.
 **Tema (`userChrome.css`, `userContent.css`)**
 - Lista de mensajes, barra lateral y buscador con esquinas redondeadas y colores suaves. La lista y el mensaje
   abierto forman una sola tarjeta blanca con las esquinas de arriba redondeadas, separada de la barra lateral.
-- Botones de filtro rápido con iconos de dos tonos y de colores ([Phosphor](https://phosphoricons.com), duotone) y sin
-  las rayitas grises de activado.
+- Botones de filtro rápido y barra de la izquierda (Correo, Contactos, Calendario, Tareas, Chat) con iconos de dos
+  tonos y de colores ([Phosphor](https://phosphoricons.com), duotone), y sin las rayitas grises de activado.
 - Botón "Nuevo mensaje" en píldora, carpetas con iconos grises y etiquetas de colores.
 - Estrella a la izquierda de cada correo, junto a una marca de importante como la de Gmail (solo el contorno;
-  amarilla cuando el complemento de más abajo encuentra que el correo es importante).
+  amarilla cuando el complemento de más abajo encuentra que el correo es importante, y con clic para marcarlo o
+  desmarcarlo).
 - Encabezado del mensaje con avatar redondo y más espacio.
 - Grupos por fecha en la lista ("HOY", "AYER", "LOS ÚLTIMOS 7 DÍAS"…) como subtítulos pequeños, si activas la
   vista agrupada de Thunderbird: *Ver → Ordenar por → Agrupados por orden* (y *Ver → Conversaciones → Expandir
@@ -51,6 +52,7 @@ No está afiliado a Mozilla, a MZLA (Thunderbird) ni a Google.
 **Complemento opcional: marca de importante de Gmail (`importante-gmail/`)**
 - La marca de importante junto a la estrella se pone amarilla en los correos de la bandeja de entrada que Gmail
   tiene como importantes, actualizada cada pocos minutos.
+- Con un clic en la marca se marca o desmarca el correo como importante en Gmail.
 
 ## Requisitos
 
@@ -112,8 +114,14 @@ bandeja de entrada están también en esa carpeta (por su Message-ID) y les pone
 considerarlo importante, la etiqueta se quita. Revisa al abrir Thunderbird, cuando llega correo, cuando cambia la
 carpeta Importantes y cada 2 minutos.
 
+Un clic en la marca de un correo de la bandeja de entrada lo marca como importante en Gmail copiándolo a la carpeta
+Importantes (en Gmail las carpetas son etiquetas, así que eso le pone la etiqueta). Otro clic borra esa copia, lo
+que en Gmail solo quita la etiqueta: el correo sigue en la bandeja de entrada. Para recibir el clic, el complemento
+trae un pequeño *experimento* (`experimento/`, código con privilegios), por eso Thunderbird dice que tiene acceso
+completo.
+
 ```bash
-cd importante-gmail && zip -X ../importante-gmail.xpi manifest.json background.js
+cd importante-gmail && zip -X ../importante-gmail.xpi manifest.json background.js experimento/*
 ```
 
 Después, en Thunderbird: *Herramientas → Complementos y temas → ⚙ → Instalar complemento desde archivo…* y elegir

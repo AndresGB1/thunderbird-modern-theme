@@ -1,0 +1,17 @@
+[
+  {
+    "namespace": "marcaImportante",
+    "description": "Avisa cuando se hace clic en la marca de importante de la tarjeta de un correo.",
+    "events": [
+      {
+        "name": "onClic",
+        "type": "function",
+        "description": "Se hizo clic en la marca de importante de un correo de la lista.",
+        "parameters": [
+          { "name": "messageId", "type": "integer", "description": "Id del correo (el de la API messages)." },
+          { "name": "importante", "type": "boolean", "description": "Si el correo ya tenía la marca." }
+        ]
+      }
+    ]
+  }
+]

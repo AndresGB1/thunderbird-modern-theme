@@ -11,6 +11,13 @@
  * Revisa al abrir Thunderbird, cuando llega correo, cuando cambia la carpeta Importantes y cada
  * 2 minutos.
  *
+ * Con un clic en la marca (lo avisa experimento/implementation.js) se marca o desmarca en Gmail,
+ * solo para correos de la bandeja de entrada:
+ * - Marcar: copia el correo a la carpeta Importantes. En Gmail las carpetas son etiquetas, así que
+ *   copiar a esa carpeta es ponerle la etiqueta "Importante".
+ * - Desmarcar: borra la copia que está en Importantes. En Gmail, borrar de una carpeta que es una
+ *   etiqueta solo le quita esa etiqueta; el correo sigue en la bandeja de entrada.
+ *
  * Gmail guarda las etiquetas de Thunderbird como "palabras clave" IMAP ocultas: no aparecen como
  * etiquetas en la web de Gmail ni cambian nada allá.
  */
@@ -28,6 +35,11 @@ const RUTA_GMAIL = /^\/\[(Gmail|Google Mail)\]\/[^/]+$/;
 let enCurso = null;
 let repetir = false;
 let espera = null;
+
+// Cambios hechos con clic que la carpeta Importantes todavía no refleja (Thunderbird tarda un poco
+// en ver la copia nueva): Message-ID -> { debe, hasta }. Mientras tanto la revisión los respeta.
+const pendientes = new Map();
+const ESPERA_PENDIENTE = 5 * 60 * 1000;
 
 async function asegurarEtiqueta() {
   const etiquetas = await messenger.messages.tags.list();
@@ -76,7 +88,15 @@ async function revisarCuenta({ entrada, importantes }) {
   let cambios = 0;
   for await (const m of mensajes(entrada.id)) {
     const tiene = m.tags.includes(CLAVE);
-    const debe = ids.has(m.headerMessageId);
+    let debe = ids.has(m.headerMessageId);
+    const pendiente = pendientes.get(m.headerMessageId);
+    if (pendiente) {
+      if (pendiente.debe == debe || Date.now() > pendiente.hasta) {
+        pendientes.delete(m.headerMessageId);
+      } else {
+        debe = pendiente.debe;
+      }
+    }
     if (tiene != debe) {
       const tags = debe ? [...m.tags, CLAVE] : m.tags.filter(t => t != CLAVE);
       await messenger.messages.update(m.id, { tags });
@@ -119,6 +139,35 @@ function revisarPronto() {
   espera = setTimeout(revisar, 3000);
 }
 
+async function alClicEnLaMarca(id, importante) {
+  try {
+    const m = await messenger.messages.get(id);
+    const par = (await cuentasGmail()).find(p => p.entrada.id == m.folder?.id);
+    if (!par) {
+      return;
+    }
+    pendientes.set(m.headerMessageId, { debe: !importante, hasta: Date.now() + ESPERA_PENDIENTE });
+    if (importante) {
+      await messenger.messages.update(id, { tags: m.tags.filter(t => t != CLAVE) });
+      const copias = [];
+      for await (const c of mensajes(par.importantes.id)) {
+        if (c.headerMessageId == m.headerMessageId) {
+          copias.push(c.id);
+        }
+      }
+      if (copias.length) {
+        await messenger.messages.delete(copias, { deletePermanently: true });
+      }
+    } else {
+      await messenger.messages.update(id, { tags: [...new Set([...m.tags, CLAVE])] });
+      await messenger.messages.copy([id], par.importantes.id);
+    }
+  } catch (e) {
+    console.error("Importante de Gmail (clic):", e);
+  }
+}
+
+messenger.marcaImportante.onClic.addListener(alClicEnLaMarca);
 messenger.runtime.onStartup.addListener(revisarPronto);
 messenger.runtime.onInstalled.addListener(revisarPronto);
 messenger.messages.onNewMailReceived.addListener(revisarPronto);

@@ -1,8 +1,8 @@
 {
-  "manifest_version": 3,
+  "manifest_version": 2,
   "name": "Importante de Gmail",
-  "description": "Marca en la lista de la bandeja de entrada los correos que Gmail tiene como importantes, con una etiqueta amarilla junto a la estrella.",
-  "version": "1.0",
+  "description": "Marca en la lista de la bandeja de entrada los correos que Gmail tiene como importantes, con una marca amarilla junto a la estrella; con un clic en la marca se marcan o desmarcan en Gmail.",
+  "version": "1.1",
   "browser_specific_settings": {
     "gecko": {
       "id": "importante-gmail@thunderbird-tema",
@@ -10,14 +10,34 @@
     }
   },
   "background": {
-    "scripts": ["background.js"]
+    "scripts": [
+      "background.js"
+    ]
   },
   "permissions": [
     "accountsRead",
     "messagesRead",
     "messagesUpdate",
+    "messagesMove",
+    "messagesDelete",
     "messagesTags",
     "messagesTagsList",
     "alarms"
-  ]
+  ],
+  "experiment_apis": {
+    "marcaImportante": {
+      "schema": "experimento/schema.json",
+      "parent": {
+        "scopes": [
+          "addon_parent"
+        ],
+        "paths": [
+          [
+            "marcaImportante"
+          ]
+        ],
+        "script": "experimento/implementation.js"
+      }
+    }
+  }
 }

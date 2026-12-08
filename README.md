@@ -22,11 +22,11 @@ Not affiliated with Mozilla, MZLA (Thunderbird) or Google.
 **Theme (`userChrome.css`, `userContent.css`)**
 - Message list, sidebar and search box with rounded corners and soft colors. The list and the open message form
   one white card with rounded top corners, set apart from the sidebar.
-- Quick filter buttons with colorful two-tone icons ([Phosphor](https://phosphoricons.com), duotone) and no gray
-  toggle bars.
+- Quick filter buttons and the left bar (Mail, Contacts, Calendar, Tasks, Chat) with colorful two-tone icons
+  ([Phosphor](https://phosphoricons.com), duotone), and no gray toggle bars.
 - Pill-shaped "New message" button, gray folder icons and colored tags.
 - Star on the left of each message, next to a Gmail-style importance marker (outlined; yellow when the add-on
-  below finds the message important).
+  below finds the message important, and clickable to mark or unmark it).
 - Message header with a round avatar and more spacing.
 - Date groups in the message list ("TODAY", "YESTERDAY", "LAST 7 DAYS"…) as small headings, if you turn on
   Thunderbird's grouped view: *View → Sort by → Grouped by Sort* (and *View → Threads → Expand All Threads* to
@@ -49,6 +49,7 @@ Not affiliated with Mozilla, MZLA (Thunderbird) or Google.
 **Optional add-on: Gmail importance marker (`importante-gmail/`)**
 - The importance marker next to the star turns yellow on Inbox messages that Gmail marks as important, kept in
   sync every few minutes.
+- Click the marker to mark or unmark a message as important in Gmail.
 
 ## Requirements
 
@@ -109,8 +110,13 @@ tell which messages are important. This small add-on checks which Inbox messages
 Message-ID) and gives them a Thunderbird tag, *Important in Gmail*, which the theme shows by turning the marker next to the star yellow. When Gmail stops marking a message as important, the tag is removed. It runs when Thunderbird starts, when
 mail arrives, when the Important folder changes and every 2 minutes.
 
+Clicking the marker of an Inbox message marks it as important in Gmail by copying it to the Important folder (in
+Gmail folders are labels, so this adds the label). Clicking again deletes that copy, which in Gmail only removes
+the label: the message stays in the Inbox. To catch the click, the add-on includes a small *experiment*
+(`experimento/`, privileged code), so Thunderbird says it has full access.
+
 ```bash
-cd importante-gmail && zip -X ../importante-gmail.xpi manifest.json background.js
+cd importante-gmail && zip -X ../importante-gmail.xpi manifest.json background.js experimento/*
 ```
 
 Then in Thunderbird: *Tools → Add-ons and Themes → ⚙ → Install Add-on From File…* and pick `importante-gmail.xpi`.
