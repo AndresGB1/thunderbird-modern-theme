@@ -11,6 +11,15 @@ redacción sin cajas.
 
 No está afiliado a Mozilla, a MZLA (Thunderbird) ni a Google.
 
+![Bandeja de entrada y conversación con adjuntos](capturas/1-bandeja-y-conversacion.jpg)
+
+| Respuesta rápida con botones de formato y adjuntar | Ventana de redacción |
+| --- | --- |
+| ![Respuesta rápida](capturas/2-respuesta-rapida.jpg) | ![Ventana de redacción](capturas/3-ventana-de-redaccion.jpg) |
+
+*Las capturas usan un perfil de demostración con nombres y correos inventados
+([`demo/crear_perfil_demo.py`](demo/crear_perfil_demo.py)).*
+
 ## Qué cambia
 
 **Tema (`userChrome.css`, `userContent.css`)**
@@ -78,6 +87,41 @@ acepta complementos sin firma, así que la copia modificada funciona.
   `parchar.py`.
 - Está hecho para Conversations 4.3.18. Si una versión nueva cambia el código, el script avisa y no
   modifica nada.
+
+## Llevar tu configuración a otro computador
+
+Lo más sencillo es copiar el perfil completo de Thunderbird: así llegan la cuenta, las
+contraseñas, los ajustes, el tema, los colores de las carpetas, los paneles y los complementos
+(también Conversations parchado). No hace falta volver a instalar nada de este repositorio.
+
+**En el computador de siempre** (con Thunderbird cerrado):
+
+```bash
+./llevar.sh
+```
+
+Deja en Documentos un archivo `Thunderbird-perfil-AAAA-MM-DD.zip`. No incluye la copia local de los
+correos IMAP (pesa mucho y se vuelve a descargar sola del servidor), así que suele quedar pequeño.
+
+> El .zip lleva tus contraseñas y el acceso a tu correo: pásalo por una memoria USB o una carpeta
+> privada, no lo compartas, y bórralo cuando termines.
+
+**En el computador nuevo** (Mac, Windows o Linux):
+
+1. Instala Thunderbird, ábrelo y cierra el asistente de cuenta sin crear nada.
+2. Descomprime el .zip en una carpeta que no vayas a mover (por ejemplo `Documentos/Thunderbird-perfil`).
+3. En Thunderbird: *Ayuda → Información para solucionar problemas*, y en esa página abre
+   **about:profiles** (enlace "Perfiles").
+4. **Crear un perfil nuevo → Siguiente →** ponle un nombre, pulsa **Elegir carpeta…**, escoge la
+   carpeta del paso 2 y **Finalizar**.
+5. En el perfil nuevo pulsa **Establecer como perfil predeterminado** y luego **Reiniciar normalmente…**
+
+Thunderbird abre con todo igual y empieza a bajar los correos. Si te pide la contraseña o iniciar
+sesión con Google, hazlo una vez.
+
+En Windows, para *crear* el .zip sin el script: *Ayuda → Información para solucionar problemas →
+Carpeta de perfil → Abrir carpeta*, cierra Thunderbird y comprime esa carpeta (puedes dejar fuera
+`ImapMail` y `cache2`).
 
 ## Quitar el tema
 
