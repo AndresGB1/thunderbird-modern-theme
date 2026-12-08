@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Importante de Gmail",
+  "description": "Marca en la lista de la bandeja de entrada los correos que Gmail tiene como importantes, con una etiqueta amarilla junto a la estrella.",
+  "version": "1.0",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "importante-gmail@thunderbird-tema",
+      "strict_min_version": "128.0"
+    }
+  },
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "permissions": [
+    "accountsRead",
+    "messagesRead",
+    "messagesUpdate",
+    "messagesTags",
+    "messagesTagsList",
+    "alarms"
+  ]
+}

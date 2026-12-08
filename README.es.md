@@ -46,6 +46,10 @@ No está afiliado a Mozilla, a MZLA (Thunderbird) ni a Google.
 - Los correos más anchos que el panel (facturas, boletines) se achican para que quepan, en vez de quedar cortados
   a la derecha.
 
+**Complemento opcional: marca de importante de Gmail (`importante-gmail/`)**
+- Una etiqueta amarilla junto a la estrella en los correos de la bandeja de entrada que Gmail tiene como
+  importantes, actualizada cada pocos minutos.
+
 ## Requisitos
 
 - Thunderbird 161 o 162 (probado en 162 en macOS). Una versión muy distinta puede cambiar la interfaz y algún detalle dejaría de verse.
@@ -96,6 +100,27 @@ acepta complementos sin firma, así que la copia modificada funciona.
   `parchar.py`.
 - Está hecho para Conversations 4.3.18. Si una versión nueva cambia el código, el script avisa y no
   modifica nada.
+
+### Marca de importante de Gmail (opcional)
+
+El "Importante" de Gmail es una etiqueta que Thunderbird muestra como la carpeta `[Gmail]/Importantes`, así que la
+lista de la bandeja de entrada no sabe cuáles son importantes. Este complemento pequeño revisa qué correos de la
+bandeja de entrada están también en esa carpeta (por su Message-ID) y les pone una etiqueta amarilla de
+Thunderbird, *Importante en Gmail*, que la tarjeta del correo muestra junto a la estrella. Si Gmail deja de
+considerarlo importante, la etiqueta se quita. Revisa al abrir Thunderbird, cuando llega correo, cuando cambia la
+carpeta Importantes y cada 2 minutos.
+
+```bash
+cd importante-gmail && zip -X ../importante-gmail.xpi manifest.json background.js
+```
+
+Después, en Thunderbird: *Herramientas → Complementos y temas → ⚙ → Instalar complemento desde archivo…* y elegir
+`importante-gmail.xpi`.
+
+- Gmail guarda las etiquetas de Thunderbird como palabras clave IMAP ocultas: no aparecen como etiquetas en la web
+  de Gmail.
+- La carpeta se busca por su nombre en el idioma de Gmail (Importantes, Important, Wichtig…) dentro de `[Gmail]` o
+  `[Google Mail]`.
 
 ## Llevar tu configuración a otro computador
 

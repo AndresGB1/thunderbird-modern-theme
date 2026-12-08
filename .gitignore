@@ -7,3 +7,5 @@ conversations/original/
 __pycache__/
 *.pyc
 .DS_Store
+# Complemento empaquetado (se arma con zip, ver README)
+importante-gmail.xpi

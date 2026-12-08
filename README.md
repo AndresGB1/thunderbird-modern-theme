@@ -44,6 +44,9 @@ Not affiliated with Mozilla, MZLA (Thunderbird) or Google.
   button uses an alert sign instead of a flame.
 - Emails wider than the reading pane (invoices, newsletters) shrink to fit instead of being cut off on the right.
 
+**Optional add-on: Gmail importance marker (`importante-gmail/`)**
+- A yellow tag next to the star on Inbox messages that Gmail marks as important, kept in sync every few minutes.
+
 ## Requirements
 
 - Thunderbird 161 or 162 (tested on 162 on macOS). A very different version may change the interface and some details would stop applying.
@@ -95,6 +98,24 @@ add-ons, so the modified copy works.
 - If Conversations updates itself from the add-ons site, the patch is lost: run `parchar.py` again.
 - It is made for Conversations 4.3.18. If a new version changes the code, the script warns you and
   changes nothing.
+
+### Gmail importance marker (optional)
+
+Gmail's "Important" is a label that Thunderbird shows as the `[Gmail]/Important` folder, so the Inbox list cannot
+tell which messages are important. This small add-on checks which Inbox messages are also in that folder (by
+Message-ID) and gives them a yellow Thunderbird tag, *Important in Gmail*, which the message card shows next to the
+star. When Gmail stops marking a message as important, the tag is removed. It runs when Thunderbird starts, when
+mail arrives, when the Important folder changes and every 2 minutes.
+
+```bash
+cd importante-gmail && zip -X ../importante-gmail.xpi manifest.json background.js
+```
+
+Then in Thunderbird: *Tools → Add-ons and Themes → ⚙ → Install Add-on From File…* and pick `importante-gmail.xpi`.
+
+- Gmail stores Thunderbird tags as hidden IMAP keywords: they don't show up as labels in Gmail's web interface.
+- The folder is found by its name in Gmail's language (Important, Importantes, Wichtig…) under `[Gmail]` or
+  `[Google Mail]`.
 
 ## Moving your setup to another computer
 
