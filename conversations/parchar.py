@@ -14,8 +14,8 @@ Qué cambia:
      de archivo planos y modernos (PDF, Word, Excel, imágenes, diseño, zip...). Si el tipo del archivo
      es genérico, el icono se elige por la extensión.
   4. Barra de arriba de la conversación moderna: asunto grande sin negrita y botones (abrir aparte,
-     leído/no leído, plegar, no deseado, archivar, eliminar) en círculos, con los iconos de línea de Lucide
-     (los mismos de la barra de filtros del tema) en vez de los rellenos del complemento.
+     leído/no leído, plegar, no deseado, archivar, eliminar) en círculos, con los iconos duotono de colores de
+     Phosphor (los mismos de la barra de filtros del tema) en vez de los rellenos del complemento.
   5. Los correos más anchos que el panel (facturas, boletines) se achican para que quepan, en vez de quedar
      cortados a la derecha.
 
@@ -417,31 +417,32 @@ CITA_ES = {
     },
 }
 
-# Iconos de la barra de arriba de la conversación: los rellenos del complemento se cambian por los de
-# Lucide (lucide.dev, licencia ISC; copia y licencia en ../iconos-lucide), los mismos que usa el tema en
-# la barra de filtros. Lucide dibuja con líneas: cada icono entra como un <g> con trazo del color del
-# texto, en el mismo id de content/icons/material-icons.svg, así el código del complemento no cambia.
-LUCIDE = AQUI.parent / "iconos-lucide"
-ICONOS_LUCIDE = {
-    "open_in_new": "external-link",
-    "new": "mail-dot",  # leído / no leído
-    "expand_less": "chevron-up",
-    "expand_more": "chevron-down",
-    "whatshot": "octagon-exclamation-point",  # correo no deseado (antes una llama)
+# Iconos de la barra de arriba de la conversación: los rellenos del complemento se cambian por los
+# "duotone" de Phosphor (phosphor-icons.com, licencia MIT; copia y licencia en ../iconos-phosphor), los
+# mismos que usa el tema en la barra de filtros. Cada icono entra como un <g> (escalado de 256 a 24) en el
+# mismo id de content/icons/material-icons.svg, así el código del complemento no cambia. El color de cada
+# botón lo pone css/conversation.css.
+PHOSPHOR = AQUI.parent / "iconos-phosphor"
+ICONOS_PHOSPHOR = {
+    "open_in_new": "arrow-square-out",
+    "new": "envelope-open",  # leído / no leído
+    "expand_less": "caret-up",
+    "expand_more": "caret-down",
+    "whatshot": "warning-octagon",  # correo no deseado (antes una llama)
     "archive": "archive",
     "delete": "trash",
-    "invert_colors": "contrast",  # modo oscuro del mensaje (solo con el Mac en modo oscuro)
+    "invert_colors": "circle-half",  # modo oscuro del mensaje (solo con el Mac en modo oscuro)
 }
-TRAZO_LUCIDE = 'fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"'
+AJUSTE_256_A_24 = 'transform="scale(0.09375)"'
 
 
-def dibujo_lucide(nombre):
-    """El contenido del <svg> de un icono de Lucide (sus path, rect, circle...)."""
-    texto = (LUCIDE / f"{nombre}.svg").read_text(encoding="utf-8")
+def dibujo_phosphor(nombre):
+    """El contenido del <svg> de un icono duotone de Phosphor (sin el cuadro vacío de fondo)."""
+    texto = (PHOSPHOR / f"{nombre}-duotone.svg").read_text(encoding="utf-8")
     m = re.search(r"<svg[^>]*>(.*)</svg>", texto, re.S)
-    if not m or 'viewBox="0 0 24 24"' not in texto:
-        sys.exit(f"Icono de Lucide inesperado: {nombre}.svg")
-    return " ".join(m.group(1).split())
+    if not m or 'viewBox="0 0 256 256"' not in texto:
+        sys.exit(f"Icono de Phosphor inesperado: {nombre}-duotone.svg")
+    return " ".join(m.group(1).replace('<rect width="256" height="256" fill="none"/>', "").split())
 
 
 def thunderbird_abierto():
@@ -494,9 +495,9 @@ def parchar(archivos):
         archivos[f"content/icons/{icono.name}"] = icono.read_bytes()
 
     sprite = archivos["content/icons/material-icons.svg"].decode("utf-8")
-    for id_icono, nombre in ICONOS_LUCIDE.items():
+    for id_icono, nombre in ICONOS_PHOSPHOR.items():
         patron = re.compile(r'<path id="' + re.escape(id_icono) + r'" d="[^"]*"\s*/>')
-        nuevo = f'<g id="{id_icono}" {TRAZO_LUCIDE}>{dibujo_lucide(nombre)}</g>'
+        nuevo = f'<g id="{id_icono}" fill="currentColor" {AJUSTE_256_A_24}>{dibujo_phosphor(nombre)}</g>'
         sprite, n = patron.subn(lambda m: nuevo, sprite)
         if n != 1:
             sys.exit(f"No se aplicó nada: el icono {id_icono!r} aparece {n} veces en material-icons.svg. Revisar el parche.")

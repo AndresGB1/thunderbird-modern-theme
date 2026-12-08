@@ -40,7 +40,7 @@
   font-weight: 400;
 }
 
-/* Botones: iconos de contorno grises; un círculo suave aparece al pasar el mouse */
+/* Botones redondos; un círculo suave del color del icono aparece al pasar el mouse */
 .actions-button {
   display: inline-flex;
   align-items: center;
@@ -63,7 +63,30 @@
 .actions-button:hover,
 .actions-button:focus-visible {
   border: none;
-  background-color: light-dark(rgba(68, 71, 70, 0.08), rgba(227, 227, 227, 0.1));
+  background-color: color-mix(in srgb, currentColor 13%, transparent);
+}
+
+/* Cada botón con su color (iconos duotono de Phosphor; tonos más claros en modo oscuro) */
+.actions-button.open-in-new,
+.actions-button.toggle-unread {
+  color: light-dark(#378ADD, #85B7EB);
+}
+
+.actions-button.expand,
+.actions-button.dark-mode-toggle {
+  color: light-dark(#888780, #B4B2A9);
+}
+
+.actions-button.junk {
+  color: light-dark(#D85A30, #F0997B);
+}
+
+.actions-button.archive {
+  color: light-dark(#1D9E75, #5DCAA5);
+}
+
+.actions-button.trash {
+  color: light-dark(#E24B4A, #F09595);
 }
 
 .actions-button:focus:not(:focus-visible) {
@@ -76,7 +99,7 @@
   vertical-align: middle;
 }
 
-/* Hay correos sin leer en la conversación: el sobre se pone azul */
+/* Hay correos sin leer en la conversación: el sobre se pone de un azul más fuerte */
 .actions-button.unread {
   color: light-dark(#0b57d0, #a8c7fa);
 }

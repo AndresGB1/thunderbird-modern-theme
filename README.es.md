@@ -23,7 +23,8 @@ No está afiliado a Mozilla, a MZLA (Thunderbird) ni a Google.
 **Tema (`userChrome.css`, `userContent.css`)**
 - Lista de mensajes, barra lateral y buscador con esquinas redondeadas y colores suaves. La lista y el mensaje
   abierto forman una sola tarjeta blanca con las esquinas de arriba redondeadas, separada de la barra lateral.
-- Botones de filtro rápido con iconos de línea modernos ([Lucide](https://lucide.dev)) y sin las rayitas grises de activado.
+- Botones de filtro rápido con iconos de dos tonos y de colores ([Phosphor](https://phosphoricons.com), duotone) y sin
+  las rayitas grises de activado.
 - Botón "Nuevo mensaje" en píldora, carpetas con iconos grises y etiquetas de colores.
 - Encabezado del mensaje con avatar redondo y más espacio.
 - Grupos por fecha en la lista ("HOY", "AYER", "LOS ÚLTIMOS 7 DÍAS"…) como subtítulos pequeños, si activas la
@@ -40,7 +41,7 @@ No está afiliado a Mozilla, a MZLA (Thunderbird) ni a Google.
 - Botones **A** (formato) y **📎** (adjuntar) en la respuesta rápida: abren la respuesta completa de Thunderbird con lo que ya escribiste y los archivos puestos. También se pueden soltar archivos encima.
 - Adjuntos como fichas compactas con iconos de colores según el tipo (PDF, Word, Excel, imágenes, Illustrator…).
 - Más espacio dentro de cada mensaje, y el cuerpo de correos con tablas o imágenes ya no se ve cortado.
-- Barra de arriba de la conversación con el asunto grande sin negrita y los mismos iconos de Lucide en botones
+- Barra de arriba de la conversación con el asunto grande sin negrita y los mismos iconos de colores de Phosphor en botones
   circulares; el de correo no deseado es una señal de alerta en vez de una llama.
 - Los correos más anchos que el panel (facturas, boletines) se achican para que quepan, en vez de quedar cortados
   a la derecha.
@@ -146,5 +147,5 @@ español) y reinicia Thunderbird.
 - La carpeta `conversations/` modifica Thunderbird Conversations, que se distribuye bajo la
   [Mozilla Public License 2.0](https://mozilla.org/MPL/2.0/); ese parche se ofrece bajo la misma
   licencia (ver `conversations/LICENSE`).
-- Los iconos de `iconos-lucide/` son de [Lucide](https://lucide.dev) (licencia ISC; algunos derivados de Feather,
-  MIT); ver `iconos-lucide/LICENSE`.
+- Los iconos de `iconos-phosphor/` son de [Phosphor](https://phosphoricons.com) (licencia MIT); ver
+  `iconos-phosphor/LICENSE`.
