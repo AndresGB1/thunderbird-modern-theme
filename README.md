@@ -37,6 +37,7 @@ Not affiliated with Mozilla, MZLA (Thunderbird) or Google.
 - Reply quotes (Gmail, Outlook, Apple Mail) shown with a blue bar on the left instead of heavy blocks.
 - Modern tabs and address bar for web tabs.
 - Compose window: blue pill "Send" button, borderless fields, addresses as pills and a rounded gray formatting bar.
+  When replying to a plain-text email, the previous message shows in the normal font instead of a typewriter one.
 - No Thunderbird start page in the reading pane (it stays blank when no message is open).
 
 **Optional patch for Thunderbird Conversations (`conversations/`)**
@@ -57,6 +58,10 @@ Not affiliated with Mozilla, MZLA (Thunderbird) or Google.
 - The importance marker next to the star turns yellow on Inbox messages that Gmail marks as important, kept in
   sync every few minutes.
 - Click the marker to mark or unmark a message as important in Gmail.
+
+**Optional add-on: folded quote in the compose window (`cita-gmail/`)**
+- When you reply in the full compose window, the previous message is hidden behind a **•••** button, as in Gmail.
+  Click it to show or hide it. It is still sent in full.
 
 ## Requirements
 
@@ -131,6 +136,25 @@ Then in Thunderbird: *Tools → Add-ons and Themes → ⚙ → Install Add-on Fr
 - Gmail stores Thunderbird tags as hidden IMAP keywords: they don't show up as labels in Gmail's web interface.
 - The folder is found by its name in Gmail's language (Important, Importantes, Wichtig…) under `[Gmail]` or
   `[Google Mail]`.
+
+### Folded quote in the compose window (optional)
+
+The quick reply in Conversations already hides the previous message behind **•••**; this small add-on does the
+same in Thunderbird's full compose window (*Reply* from the toolbar, or opening the reply in its own window).
+Everything inside the compose editor is sent, so the add-on adds nothing to the email: the **•••** button is drawn
+with CSS on the "On … wrote:" line, and hiding the quote is a style sheet the add-on adds and removes from outside
+the document. The previous message is always sent in full, whether you opened it or not. While the quote is folded,
+the cursor can't end up inside the hidden part (arrow keys or a click below put it back at the end of your text).
+
+```bash
+cd cita-gmail && zip -X ../cita-gmail.xpi manifest.json background.js cita.js
+```
+
+Then in Thunderbird: *Tools → Add-ons and Themes → ⚙ → Install Add-on From File…* and pick `cita-gmail.xpi`.
+Thunderbird asks for permission to read and change messages while you write them: that is what it needs to fold
+the quote.
+
+- It only folds replies written in HTML (the default). Plain-text replies and forwarded messages are left as they are.
 
 ## Moving your setup to another computer
 

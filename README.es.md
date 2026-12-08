@@ -39,6 +39,8 @@ No está afiliado a Mozilla, a MZLA (Thunderbird) ni a Google.
 - Citas de respuestas (Gmail, Outlook, Apple Mail) con una barra azul a la izquierda en vez de bloques pesados.
 - Pestañas y barra de dirección de las pestañas web modernas.
 - Ventana de redacción: "Enviar" azul en píldora, campos sin cajas, direcciones como píldoras y barra de formato gris redondeada.
+  Al responder un correo de texto plano, el mensaje anterior sale con la letra normal y no con letra de máquina de
+  escribir.
 - Sin la página de inicio de Thunderbird en el panel de lectura (queda en blanco si no hay un correo abierto).
 
 **Parche opcional para Thunderbird Conversations (`conversations/`)**
@@ -60,6 +62,10 @@ No está afiliado a Mozilla, a MZLA (Thunderbird) ni a Google.
 - La marca de importante junto a la estrella se pone amarilla en los correos de la bandeja de entrada que Gmail
   tiene como importantes, actualizada cada pocos minutos.
 - Con un clic en la marca se marca o desmarca el correo como importante en Gmail.
+
+**Complemento opcional: cita plegada en la ventana de redacción (`cita-gmail/`)**
+- Al responder en la ventana de redacción completa, el mensaje anterior queda oculto tras un botón **•••**, como en
+  Gmail. Con un clic se muestra o se oculta. Se envía completo igual.
 
 ## Requisitos
 
@@ -138,6 +144,26 @@ Después, en Thunderbird: *Herramientas → Complementos y temas → ⚙ → Ins
   de Gmail.
 - La carpeta se busca por su nombre en el idioma de Gmail (Importantes, Important, Wichtig…) dentro de `[Gmail]` o
   `[Google Mail]`.
+
+### Cita plegada en la ventana de redacción (opcional)
+
+La respuesta rápida de Conversations ya esconde el mensaje anterior tras **•••**; este complemento pequeño hace lo
+mismo en la ventana de redacción completa de Thunderbird (*Responder* desde la barra, o la respuesta abierta en su
+propia ventana). Todo lo que hay dentro del editor se envía, así que el complemento no le agrega nada al correo: el
+botón **•••** se dibuja con CSS sobre la línea "El … escribió:", y ocultar la cita es una hoja de estilo que el
+complemento pone y quita por fuera del documento. El mensaje anterior se envía siempre completo, se haya abierto o
+no. Con la cita plegada, el cursor no puede quedar dentro de lo oculto (con las flechas o con un clic abajo vuelve
+al final de lo que escribiste).
+
+```bash
+cd cita-gmail && zip -X ../cita-gmail.xpi manifest.json background.js cita.js
+```
+
+Después, en Thunderbird: *Herramientas → Complementos y temas → ⚙ → Instalar complemento desde archivo…* y elegir
+`cita-gmail.xpi`. Thunderbird pide permiso para leer y modificar los mensajes mientras los redactas: es lo que
+necesita para plegar la cita.
+
+- Solo pliega respuestas escritas en HTML (lo normal). Las de texto plano y los reenvíos quedan como están.
 
 ## Llevar tu configuración a otro computador
 

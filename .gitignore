@@ -9,6 +9,7 @@ __pycache__/
 .DS_Store
 # Complemento empaquetado (se arma con zip, ver README)
 importante-gmail.xpi
+cita-gmail.xpi
 
 # Solo en el repositorio privado (ver privado/README.md)
 privado/

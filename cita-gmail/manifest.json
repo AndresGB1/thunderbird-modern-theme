@@ -1,0 +1,20 @@
+{
+  "manifest_version": 2,
+  "name": "Cita plegable como Gmail",
+  "description": "En la ventana Escribir, el mensaje anterior de una respuesta queda oculto tras un botón «•••», como en Gmail. Con un clic se muestra o se oculta. Se envía completo igual: el complemento solo cambia cómo se ve.",
+  "version": "1.0",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "cita-gmail@thunderbird-tema",
+      "strict_min_version": "128.0"
+    }
+  },
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "permissions": [
+    "compose"
+  ]
+}
