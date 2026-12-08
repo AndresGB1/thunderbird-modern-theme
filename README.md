@@ -25,6 +25,7 @@ Not affiliated with Mozilla, MZLA (Thunderbird) or Google.
 - Quick filter buttons with colorful two-tone icons ([Phosphor](https://phosphoricons.com), duotone) and no gray
   toggle bars.
 - Pill-shaped "New message" button, gray folder icons and colored tags.
+- Star on the left of each message, with room below it for the Gmail importance marker (see the add-on below).
 - Message header with a round avatar and more spacing.
 - Date groups in the message list ("TODAY", "YESTERDAY", "LAST 7 DAYS"…) as small headings, if you turn on
   Thunderbird's grouped view: *View → Sort by → Grouped by Sort* (and *View → Threads → Expand All Threads* to
@@ -45,7 +46,8 @@ Not affiliated with Mozilla, MZLA (Thunderbird) or Google.
 - Emails wider than the reading pane (invoices, newsletters) shrink to fit instead of being cut off on the right.
 
 **Optional add-on: Gmail importance marker (`importante-gmail/`)**
-- A yellow tag next to the star on Inbox messages that Gmail marks as important, kept in sync every few minutes.
+- A yellow importance marker under the star, on the left, for Inbox messages that Gmail marks as important, kept
+  in sync every few minutes.
 
 ## Requirements
 
@@ -103,8 +105,7 @@ add-ons, so the modified copy works.
 
 Gmail's "Important" is a label that Thunderbird shows as the `[Gmail]/Important` folder, so the Inbox list cannot
 tell which messages are important. This small add-on checks which Inbox messages are also in that folder (by
-Message-ID) and gives them a yellow Thunderbird tag, *Important in Gmail*, which the message card shows next to the
-star. When Gmail stops marking a message as important, the tag is removed. It runs when Thunderbird starts, when
+Message-ID) and gives them a Thunderbird tag, *Important in Gmail*, which the theme draws as a yellow marker under the star. When Gmail stops marking a message as important, the tag is removed. It runs when Thunderbird starts, when
 mail arrives, when the Important folder changes and every 2 minutes.
 
 ```bash

@@ -281,6 +281,59 @@ global-search-bar {
   opacity: 0 !important;
 }
 
+/* Estrella y marca de "Importante" de Gmail a la izquierda, como en Gmail: una columna propia
+   con la estrella a la altura del remitente y la marca debajo, a la altura del asunto.
+   - La columna es la del punto de no leído de Thunderbird (el punto se oculta: el fondo blanco y
+     la negrita ya dicen que no está leído).
+   - La estrella está en el código dentro de la fila del asunto, a la derecha; se saca de ahí con
+     position: absolute respecto a la tarjeta (por eso la columna y la fila del asunto pasan a
+     position: static).
+   - La marca la pone el complemento importante-gmail/ como la etiqueta "gmail_importante"; aquí se
+     dibuja y se oculta el icono de etiqueta que Thunderbird pondría a la derecha. */
+#threadTree[rows="thread-card"] .card-layout:not([data-properties~="dummy"]) .read-status-column {
+  inline-size: 22px !important;
+  margin-inline-end: 10px !important;
+  align-items: center !important;
+}
+
+#threadTree[rows="thread-card"] .card-layout:not([data-properties~="dummy"]) .read-status {
+  display: none !important;
+}
+
+#threadTree[rows="thread-card"] .card-layout:not([data-properties~="dummy"]) :is(.thread-card-column:not(.read-status-column), .thread-card-dynamic-row) {
+  position: static !important;
+}
+
+#threadTree[rows="thread-card"] .card-layout:not([data-properties~="dummy"]) .button-star {
+  position: absolute !important;
+  inset-inline-start: 12px !important;
+  inset-block-start: 4px !important;
+  inline-size: 22px !important;
+  block-size: 22px !important;
+  min-inline-size: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: 16px !important;
+  z-index: 1 !important;
+}
+
+#threadTree[rows="thread-card"] .card-layout:has(thread-card-tags[tags~="gmail_importante"]) .read-status-column::after {
+  content: "" !important;
+  display: block !important;
+  margin-block-start: auto !important;
+  margin-block-end: 4px !important;
+  inline-size: 16px !important;
+  block-size: 12px !important;
+  background-color: light-dark(#F2B400, #FAC775) !important;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 12'%3E%3Cpath d='M1.5 1h9.2a1.5 1.5 0 0 1 1.2.6l3.4 4.4-3.4 4.4a1.5 1.5 0 0 1-1.2.6H1.5L5 6z'/%3E%3C/svg%3E") center / contain no-repeat !important;
+}
+
+#threadTree[rows="thread-card"] thread-card-tags[tags="gmail_importante"] {
+  display: none !important;
+}
+
 /* ---------------------------------------------------------------------
    Grupos por fecha: "HOY", "AYER", "ÚLTIMOS 7 DÍAS"…
    Es la vista "Agrupados por orden" de Thunderbird (ordenando por fecha):
