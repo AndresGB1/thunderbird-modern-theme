@@ -22,7 +22,7 @@ Not affiliated with Mozilla, MZLA (Thunderbird) or Google.
 **Theme (`userChrome.css`, `userContent.css`)**
 - Message list, sidebar and search box with rounded corners and soft colors. The list and the open message form
   one white card with rounded top corners, set apart from the sidebar.
-- Clean quick filter buttons (no gray toggle bars).
+- Quick filter buttons with modern line icons ([Lucide](https://lucide.dev)) and no gray toggle bars.
 - Pill-shaped "New message" button, gray folder icons and colored tags.
 - Message header with a round avatar and more spacing.
 - Date groups in the message list ("TODAY", "YESTERDAY", "LAST 7 DAYS"…) as small headings, if you turn on
@@ -39,8 +39,9 @@ Not affiliated with Mozilla, MZLA (Thunderbird) or Google.
 - **A** (formatting) and **📎** (attach) buttons in the quick reply: they open Thunderbird's full reply window with what you already typed and the files attached. You can also drop files onto it.
 - Attachments as compact chips with colored icons by file type (PDF, Word, Excel, images, Illustrator…).
 - More spacing inside each message, and emails with tables or images are no longer cut off.
-- Conversation header with a large, non-bold subject and modern rounded icons ([Material Symbols](https://fonts.google.com/icons))
-  in round buttons; the junk button uses a spam sign instead of a flame.
+- Conversation header with a large, non-bold subject and the same Lucide line icons in round buttons; the junk
+  button uses an alert sign instead of a flame.
+- Emails wider than the reading pane (invoices, newsletters) shrink to fit instead of being cut off on the right.
 
 ## Requirements
 
@@ -143,5 +144,5 @@ Then restart Thunderbird. To customize something, edit `userChrome.css` and rest
 - The `conversations/` folder modifies Thunderbird Conversations, which is distributed under the
   [Mozilla Public License 2.0](https://mozilla.org/MPL/2.0/); that patch is offered under the same
   license (see `conversations/LICENSE`).
-- The conversation header icons are Google's Material Symbols, under the
-  [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+- The icons in `iconos-lucide/` come from [Lucide](https://lucide.dev) (ISC license; some derived from Feather,
+  MIT); see `iconos-lucide/LICENSE`.
