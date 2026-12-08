@@ -281,19 +281,22 @@ global-search-bar {
   opacity: 0 !important;
 }
 
-/* Estrella y marca de "Importante" de Gmail a la izquierda, como en Gmail: una columna propia
-   con la estrella a la altura del remitente y la marca debajo, a la altura del asunto.
-   - La columna es la del punto de no leído de Thunderbird (el punto se oculta: el fondo blanco y
-     la negrita ya dicen que no está leído).
+/* Estrella y marca de "Importante" de Gmail a la izquierda, una al lado de la otra y centradas
+   en la tarjeta, como en Gmail (pequeñas: estrella de 14px, marca de 15px).
+   - Van en la columna del punto de no leído de Thunderbird (el punto se oculta: el fondo blanco y
+     la negrita ya dicen que no está leído), ensanchada a 36px.
    - La estrella está en el código dentro de la fila del asunto, a la derecha; se saca de ahí con
-     position: absolute respecto a la tarjeta (por eso la columna y la fila del asunto pasan a
-     position: static).
-   - La marca la pone el complemento importante-gmail/ como la etiqueta "gmail_importante"; aquí se
-     dibuja y se oculta el icono de etiqueta que Thunderbird pondría a la derecha. */
+     position: absolute respecto a la tarjeta (por eso la columna del contenido y la fila del
+     asunto pasan a position: static).
+   - La marca es un ::after de esa columna: solo el contorno, gris como la estrella vacía, y
+     amarilla y rellena cuando el complemento importante-gmail/ le puso la etiqueta
+     "gmail_importante". Solo muestra: no se puede marcar con clic (eso se hace en Gmail).
+   - Se oculta el icono de etiqueta que Thunderbird pondría a la derecha por esa etiqueta. */
 #threadTree[rows="thread-card"] .card-layout:not([data-properties~="dummy"]) .read-status-column {
-  inline-size: 22px !important;
-  margin-inline-end: 10px !important;
-  align-items: center !important;
+  inline-size: 36px !important;
+  margin-inline-end: 8px !important;
+  align-items: flex-end !important;
+  justify-content: center !important;
 }
 
 #threadTree[rows="thread-card"] .card-layout:not([data-properties~="dummy"]) .read-status {
@@ -307,27 +310,32 @@ global-search-bar {
 #threadTree[rows="thread-card"] .card-layout:not([data-properties~="dummy"]) .button-star {
   position: absolute !important;
   inset-inline-start: 12px !important;
-  inset-block-start: 4px !important;
-  inline-size: 22px !important;
-  block-size: 22px !important;
+  inset-block-start: 50% !important;
+  transform: translateY(-50%) !important;
+  inline-size: 20px !important;
+  block-size: 20px !important;
   min-inline-size: 0 !important;
   margin: 0 !important;
   padding: 0 !important;
   background-position: center !important;
   background-repeat: no-repeat !important;
-  background-size: 16px !important;
+  background-size: 14px !important;
   z-index: 1 !important;
 }
 
-#threadTree[rows="thread-card"] .card-layout:has(thread-card-tags[tags~="gmail_importante"]) .read-status-column::after {
+#threadTree[rows="thread-card"] .card-layout:not([data-properties~="dummy"]) .read-status-column::after {
   content: "" !important;
   display: block !important;
-  margin-block-start: auto !important;
-  margin-block-end: 4px !important;
-  inline-size: 16px !important;
+  margin-block: auto !important;
+  inline-size: 15px !important;
   block-size: 12px !important;
+  background-color: color-mix(in srgb, currentColor 35%, transparent) !important;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 14'%3E%3Cpath d='M2 2h10l4 5-4 5H2l4-5z' fill='none' stroke='black' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat !important;
+}
+
+#threadTree[rows="thread-card"] .card-layout:has(thread-card-tags[tags~="gmail_importante"]) .read-status-column::after {
   background-color: light-dark(#F2B400, #FAC775) !important;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 12'%3E%3Cpath d='M1.5 1h9.2a1.5 1.5 0 0 1 1.2.6l3.4 4.4-3.4 4.4a1.5 1.5 0 0 1-1.2.6H1.5L5 6z'/%3E%3C/svg%3E") center / contain no-repeat !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 14'%3E%3Cpath d='M2 2h10l4 5-4 5H2l4-5z' fill='black' stroke='black' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
 }
 
 #threadTree[rows="thread-card"] thread-card-tags[tags="gmail_importante"] {

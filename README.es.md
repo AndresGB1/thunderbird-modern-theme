@@ -26,8 +26,8 @@ No está afiliado a Mozilla, a MZLA (Thunderbird) ni a Google.
 - Botones de filtro rápido con iconos de dos tonos y de colores ([Phosphor](https://phosphoricons.com), duotone) y sin
   las rayitas grises de activado.
 - Botón "Nuevo mensaje" en píldora, carpetas con iconos grises y etiquetas de colores.
-- Estrella a la izquierda de cada correo, con espacio debajo para la marca de importante de Gmail (ver el
-  complemento más abajo).
+- Estrella a la izquierda de cada correo, junto a una marca de importante como la de Gmail (solo el contorno;
+  amarilla cuando el complemento de más abajo encuentra que el correo es importante).
 - Encabezado del mensaje con avatar redondo y más espacio.
 - Grupos por fecha en la lista ("HOY", "AYER", "LOS ÚLTIMOS 7 DÍAS"…) como subtítulos pequeños, si activas la
   vista agrupada de Thunderbird: *Ver → Ordenar por → Agrupados por orden* (y *Ver → Conversaciones → Expandir
@@ -49,8 +49,8 @@ No está afiliado a Mozilla, a MZLA (Thunderbird) ni a Google.
   a la derecha.
 
 **Complemento opcional: marca de importante de Gmail (`importante-gmail/`)**
-- Una marca amarilla de importante debajo de la estrella, a la izquierda, en los correos de la bandeja de
-  entrada que Gmail tiene como importantes, actualizada cada pocos minutos.
+- La marca de importante junto a la estrella se pone amarilla en los correos de la bandeja de entrada que Gmail
+  tiene como importantes, actualizada cada pocos minutos.
 
 ## Requisitos
 
@@ -108,7 +108,7 @@ acepta complementos sin firma, así que la copia modificada funciona.
 El "Importante" de Gmail es una etiqueta que Thunderbird muestra como la carpeta `[Gmail]/Importantes`, así que la
 lista de la bandeja de entrada no sabe cuáles son importantes. Este complemento pequeño revisa qué correos de la
 bandeja de entrada están también en esa carpeta (por su Message-ID) y les pone una etiqueta de Thunderbird,
-*Importante en Gmail*, que el tema dibuja como una marca amarilla debajo de la estrella. Si Gmail deja de
+*Importante en Gmail*, que el tema muestra poniendo amarilla la marca junto a la estrella. Si Gmail deja de
 considerarlo importante, la etiqueta se quita. Revisa al abrir Thunderbird, cuando llega correo, cuando cambia la
 carpeta Importantes y cada 2 minutos.
 
