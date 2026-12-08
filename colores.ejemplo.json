@@ -1,0 +1,12 @@
+{
+  "cuenta": "imap://tu.correo%40gmail.com@imap.gmail.com/",
+  "colores": {
+    "Clientes": "#4a86e8",
+    "Proveedores": "#8e63ce",
+    "Proveedores/Nacionales": "#b694e8",
+    "Facturas": "#16a766",
+    "Envíos": "#a46a21",
+    "Importante": "#fb4c2f",
+    "Boletines": "#b9b9b9"
+  }
+}

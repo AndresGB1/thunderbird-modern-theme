@@ -1,0 +1,21 @@
+/* ===== tema-moderno (agregado por parchar.py): más aire dentro de cada mensaje ===== */
+#messageList {
+  margin-top: 12px;
+}
+
+.message {
+  margin: 0 14px 10px;
+  border-radius: 14px;
+}
+
+.messageHeader {
+  padding: 4px 18px 0;
+}
+
+.message .messageBody {
+  padding: 0 22px 6px;
+}
+
+.detailsLine {
+  padding: 0 22px;
+}

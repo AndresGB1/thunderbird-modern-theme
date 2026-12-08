@@ -1,0 +1,57 @@
+/* ===== tema-moderno (agregado por parchar.py): botones Responder y tarjeta de respuesta ===== */
+.quickReply {
+  background-color: transparent;
+  border-top: none;
+  padding: 16px 22px 20px;
+}
+
+/* Abierta: tarjeta blanca con sombra, como el cuadro de respuesta de Gmail */
+.quickReply:not(.collapsed):not(.disabled) > div {
+  background-color: Canvas;
+  border-radius: 16px;
+  padding: 14px 18px 12px;
+  box-shadow:
+    0 1px 2px 0 rgba(60, 64, 67, 0.3),
+    0 2px 6px 2px rgba(60, 64, 67, 0.15);
+}
+
+/* Cerrada: botones tipo píldora con el icono a la izquierda */
+.replyBoxWrapper {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.replyBox {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  line-height: 1.2;
+  padding: 9px 22px 9px 16px;
+  border: 1px solid light-dark(#747775, #8e918f);
+  border-radius: 999px;
+  background-color: transparent;
+  color: light-dark(#444746, #c4c7c5);
+  font-weight: 500;
+}
+
+.replyBox:hover {
+  background-color: light-dark(rgba(68, 71, 70, 0.08), rgba(196, 199, 197, 0.08));
+}
+
+.replyBox.replyAll,
+.replyBox.replyList {
+  margin-inline-start: 0;
+}
+
+.replyBox > span {
+  display: inline-block;
+}
+
+.replyBox > span::first-letter {
+  text-transform: uppercase;
+}

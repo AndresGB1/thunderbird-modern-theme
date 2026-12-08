@@ -1,0 +1,504 @@
+#!/usr/bin/env python3
+"""Parche local del complemento "Thunderbird Conversations" para que se parezca más a Gmail.
+
+Qué cambia:
+  1. Respuesta rápida: la cita del mensaje anterior ya no aparece dentro del cuadro de texto.
+     Queda oculta tras un botón "•••" (como Gmail) y se agrega sola al enviar, así no se
+     borra por error. Además, la línea de cita sale en español ("El ... escribió:").
+  1b. Botones "A" (formato) y adjuntar en la respuesta rápida (o soltar archivos encima): abren la
+     respuesta completa de Thunderbird con lo escrito y los archivos ya puestos, porque la respuesta
+     rápida solo envía texto plano. Para eso se agrega el permiso "compose".
+  2. Estilo moderno de la respuesta rápida: botones "Responder" tipo píldora, tarjeta con sombra,
+     botón "Enviar" azul y campos sin cajas.
+  3. Adjuntos como fichas compactas (icono, nombre y tamaño en una línea; botones al pasar el mouse) e iconos
+     de archivo planos y modernos (PDF, Word, Excel, imágenes, diseño, zip...). Si el tipo del archivo
+     es genérico, el icono se elige por la extensión.
+
+Cómo funciona: toma el .xpi instalado en el perfil (o la copia original, si ya está parchado),
+aplica los cambios de abajo, quita la firma (Thunderbird no la exige: xpinstall.signatures.required=false),
+le sube la versión (4.3.18 -> 4.3.18.1) para que Thunderbird note el cambio, le quita el tope de
+compatibilidad (strict_max_version, ver abajo) y lo guarda en el perfil.
+Cada reemplazo de código se busca exacto. Si una versión nueva del complemento cambió ese código,
+el script se detiene sin tocar nada.
+
+El perfil se busca solo (profiles.ini); también se puede indicar con TB_PERFIL=/ruta/al/perfil.
+
+Uso (con Thunderbird CERRADO):
+    python3 parchar.py            -> aplica el parche
+    python3 parchar.py quitar     -> vuelve a poner el complemento original
+Si el complemento se actualiza solo desde la tienda, el parche se pierde: basta con volver a ejecutarlo.
+"""
+import configparser
+import io
+import json
+import os
+import pathlib
+import shutil
+import subprocess
+import sys
+import zipfile
+
+def carpeta_thunderbird():
+    casa = pathlib.Path.home()
+    if sys.platform == "darwin":
+        return casa / "Library/Thunderbird"
+    if sys.platform.startswith("win"):
+        return pathlib.Path(os.environ["APPDATA"]) / "Thunderbird"
+    return casa / ".thunderbird"
+
+
+def perfil_por_defecto():
+    """El perfil que usa Thunderbird: variable TB_PERFIL, o el [Install...] de profiles.ini."""
+    if os.environ.get("TB_PERFIL"):
+        return pathlib.Path(os.environ["TB_PERFIL"]).expanduser()
+    base = carpeta_thunderbird()
+    ini = configparser.ConfigParser()
+    ini.read(base / "profiles.ini", encoding="utf-8")
+    for seccion in ini.sections():
+        if seccion.startswith("Install") and ini[seccion].get("Default"):
+            return base / ini[seccion]["Default"]
+    for seccion in ini.sections():
+        if ini[seccion].get("Default") == "1" and ini[seccion].get("Path"):
+            ruta = ini[seccion]["Path"]
+            return base / ruta if ini[seccion].get("IsRelative", "1") == "1" else pathlib.Path(ruta)
+    sys.exit(f"No encontré el perfil de Thunderbird en {base}/profiles.ini (se puede indicar con TB_PERFIL=...)")
+
+
+PERFIL = perfil_por_defecto()
+ID = "gconversation@xulforum.org"
+XPI = PERFIL / "extensions" / f"{ID}.xpi"
+AQUI = pathlib.Path(__file__).resolve().parent
+ORIGINAL = AQUI / "original" / f"{ID}.xpi"
+MARCA = "tema-moderno.txt"  # archivo que se agrega al xpi parchado, para reconocerlo
+MARCAS_VIEJAS = ["tema-gmail.txt"]  # nombre que usaba antes
+
+# El widget de redacción (ComposeWidget) existe dos veces: el módulo composeWidget.mjs y una copia
+# empaquetada por webpack (en 4.3.18 es content/670.bundle.js), que es la que usa el panel de lectura.
+# WIDGET significa "cada archivo que contenga esa clase".
+WIDGET = "<ComposeWidget>"
+CLASE_WIDGET = "class ComposeWidget extends HTMLElement"
+
+# (archivo dentro del xpi, texto original exacto, texto nuevo)
+REEMPLAZOS = [
+    # --- 1. La cita va aparte, no dentro del cuadro de texto ---
+    (
+        "content/stub.bundle.js",
+        """      let body = await browser.conversations.quoteMsgHdr(id, true);
+      body =
+        (replyOnTop == 1 ? "\\n\\n" : "") +
+        citation +
+        body
+          .split("\\n")
+          .map((l) => `> ${l}`)
+          .join("\\n") +
+        (replyOnTop == 0 ? "\\n\\n" : "");
+""",
+        """      let body = await browser.conversations.quoteMsgHdr(id, true);
+      // [tema-moderno] La cita no va en el cuadro de texto: queda oculta tras "•••"
+      // y el compose-widget la agrega al enviar.
+      let quote =
+        citation +
+        body
+          .split("\\n")
+          .map((l) => `> ${l}`)
+          .join("\\n");
+      body = "";
+""",
+    ),
+    (
+        "content/stub.bundle.js",
+        "          body,\n          showSubject: false,",
+        "          body,\n          quote,\n          replyType: type,\n          showSubject: false,",
+    ),
+    (
+        "content/stub.bundle.js",
+        "          body: quickReplyState.body,",
+        '          body: quickReplyState.body,\n          quote: quickReplyState.quote ?? "",\n'
+        '          replyType: quickReplyState.replyType ?? "reply",',
+    ),
+    # --- Botón "•••" y la cita oculta en el widget de redacción ---
+    (
+        WIDGET,
+        '<text-area class="body"></text-area>',
+        '<text-area class="body"></text-area>\n'
+        '          <div class="quoteToggleRow" hidden><button class="quoteToggle" type="button">&#8226;&#8226;&#8226;</button></div>\n'
+        '          <div class="quotedText" hidden></div>',
+    ),
+    (
+        WIDGET,
+        'body.setAttribute("initialvalue", this.getAttribute("body") ?? "");',
+        """body.setAttribute("initialvalue", this.getAttribute("body") ?? "");
+
+    // [tema-moderno] Cita oculta tras "•••", como en Gmail. Se muestra sin los "> ".
+    let quote = this.getAttribute("quote") ?? "";
+    if (quote) {
+      let quoteRow = this.shadowRoot.querySelector(".quoteToggleRow");
+      let quoteBox = this.shadowRoot.querySelector(".quotedText");
+      let quoteToggle = this.shadowRoot.querySelector(".quoteToggle");
+      quoteBox.textContent = quote
+        .split("\\n")
+        .map((l) => l.replace(/^> ?/, ""))
+        .join("\\n");
+      quoteRow.hidden = false;
+      quoteToggle.title = browser.i18n.getMessage("messageBody.showQuotedText");
+      quoteToggle.addEventListener("click", () => {
+        quoteBox.hidden = !quoteBox.hidden;
+        quoteToggle.classList.toggle("open", !quoteBox.hidden);
+        quoteToggle.title = browser.i18n.getMessage(
+          quoteBox.hidden
+            ? "messageBody.showQuotedText"
+            : "messageBody.hideQuotedText"
+        );
+      });
+    }""",
+    ),
+    (
+        WIDGET,
+        "if (body.value) {",
+        'if (body.value || this.getAttribute("quote")) {',
+    ),
+    (
+        WIDGET,
+        """      body:
+        /** @type {TextAreaRenderer} */ (this.shadowRoot.querySelector(".body"))
+          .value ?? "",""",
+        "      body: this.#bodyWithQuote(),",
+    ),
+    (
+        WIDGET,
+        "  /**\n   * Checks if the form has been modified",
+        """  // [tema-moderno] Solo lo que se escribió en el cuadro.
+  #rawBody() {
+    return (
+      /** @type {TextAreaRenderer} */ (this.shadowRoot.querySelector(".body"))
+        .value ?? ""
+    );
+  }
+
+  // [tema-moderno] Lo escrito + la cita oculta, respetando "responder arriba/abajo de la cita".
+  #bodyWithQuote() {
+    let text = this.#rawBody();
+    let quote = this.getAttribute("quote") ?? "";
+    if (!quote) {
+      return text;
+    }
+    let onTop = this.getAttribute("replyOnTop");
+    if (onTop !== null && Number(onTop) == 0) {
+      return quote + "\\n\\n" + text;
+    }
+    return text.replace(/\\s+$/, "") + "\\n\\n" + quote;
+  }
+
+  /**
+   * Checks if the form has been modified""",
+    ),
+    (
+        WIDGET,
+        'values.body != (this.getAttribute("body") ?? "")',
+        'this.#rawBody() != (this.getAttribute("body") ?? "")',
+    ),
+    # --- Botones "A" (formato) y adjuntar: pasan lo escrito a la ventana completa de respuesta ---
+    (
+        WIDGET,
+        '            <button class="send">',
+        '            <button class="tool attach" type="button" hidden><svg-icon aria-hidden="true" hash="attachment"></svg-icon></button>\n'
+        '            <button class="tool format" type="button" hidden><span class="fmtA">A</span></button>\n'
+        '            <input class="filePicker" type="file" multiple hidden />\n'
+        '            <button class="send">',
+    ),
+    (
+        WIDGET,
+        '    let discardBtn = this.shadowRoot.querySelector(".discard");',
+        """    // [tema-moderno] La respuesta rápida solo envía texto plano. Para adjuntar o dar formato, estos
+    // botones abren la respuesta completa de Thunderbird con lo escrito (y los archivos) ya puestos.
+    // También se pueden soltar archivos encima del cuadro.
+    if (this.getAttribute("inReplyTo")) {
+      let attachBtn = this.shadowRoot.querySelector(".attach");
+      let formatBtn = this.shadowRoot.querySelector(".format");
+      let picker = this.shadowRoot.querySelector(".filePicker");
+      attachBtn.hidden = false;
+      formatBtn.hidden = false;
+      attachBtn.title = browser.i18n.getMessage("compose.attachFiles");
+      formatBtn.title = "Formato (abre la ventana completa)";
+      attachBtn.addEventListener("click", () => picker.click());
+      picker.addEventListener("change", () => {
+        let files = Array.from(picker.files ?? []);
+        picker.value = "";
+        if (files.length) {
+          this.#openFullCompose(files);
+        }
+      });
+      formatBtn.addEventListener("click", () => this.#openFullCompose([]));
+      this.addEventListener("dragover", (event) => {
+        if (event.dataTransfer?.types?.includes("Files")) {
+          event.preventDefault();
+        }
+      });
+      this.addEventListener("drop", (event) => {
+        let files = Array.from(event.dataTransfer?.files ?? []);
+        if (files.length) {
+          event.preventDefault();
+          this.#openFullCompose(files);
+        }
+      });
+    }
+
+    let discardBtn = this.shadowRoot.querySelector(".discard");""",
+    ),
+    (
+        WIDGET,
+        "  // [tema-moderno] Solo lo que se escribió en el cuadro.\n  #rawBody() {",
+        """  // [tema-moderno] Abre la respuesta completa (con formato y adjuntos), pone lo escrito arriba de
+  // la cita, agrega los archivos y cierra la respuesta rápida. Si algo falla, no cierra nada.
+  async #openFullCompose(files) {
+    let sendStatus = this.shadowRoot.querySelector(".sendStatus");
+    try {
+      let modes = {
+        reply: "replyToSender",
+        replyAll: "replyToAll",
+        replyList: "replyToList",
+      };
+      let mode = modes[this.getAttribute("replyType")] ?? "replyToSender";
+      let text = this.#rawBody().replace(/\\s+$/, "");
+      let tab = await browser.compose.beginReply(
+        Number(this.getAttribute("inReplyTo")),
+        mode
+      );
+      if (text) {
+        let current = await browser.compose.getComposeDetails(tab.id);
+        if (current.isPlainText) {
+          await browser.compose.setComposeDetails(tab.id, {
+            plainTextBody: text + "\\n\\n" + (current.plainTextBody ?? ""),
+          });
+        } else {
+          let doc = new DOMParser().parseFromString(current.body ?? "", "text/html");
+          let p = doc.createElement("p");
+          text.split("\\n").forEach((line, i) => {
+            if (i) {
+              p.append(doc.createElement("br"));
+            }
+            p.append(line);
+          });
+          doc.body.prepend(p);
+          await browser.compose.setComposeDetails(tab.id, {
+            body: doc.documentElement.outerHTML,
+          });
+        }
+      }
+      for (let file of files) {
+        await browser.compose.addAttachment(tab.id, { file });
+      }
+      document.dispatchEvent(new CustomEvent("quick-reply-finished"));
+    } catch (ex) {
+      console.error(ex);
+      sendStatus.textContent = "No se pudo abrir la ventana de respuesta.";
+      sendStatus.style.display = "revert";
+    }
+  }
+
+  // [tema-moderno] Solo lo que se escribió en el cuadro.
+  #rawBody() {""",
+    ),
+    # --- Alto del cuerpo: se vuelve a medir un poco después de cargar ---
+    # Conversations mide el alto del correo una sola vez al cargar; en correos con tablas o
+    # imágenes incrustadas que terminan de acomodarse después, el cuerpo se veía cortado.
+    (
+        "content/stub.bundle.js",
+        """    // TODO: Handle BIDI
+
+    this.adjustHeight();
+""",
+        """    // TODO: Handle BIDI
+
+    this.adjustHeight();
+    // [tema-moderno] Volver a medir cuando el contenido termina de acomodarse.
+    for (let espera of [300, 1000, 2500]) {
+      setTimeout(() => {
+        if (this.iframe?.contentDocument?.documentElement) {
+          this.adjustHeight();
+        }
+      }, espera);
+    }
+""",
+    ),
+    # --- 3. Iconos de adjuntos: más tipos y elección por extensión ---
+    (
+        "content/219.bundle.js",
+        '  ["application/rtf", "x-office-document"],\n',
+        """  ["application/rtf", "x-office-document"],
+  // [tema-moderno] Formatos de Office modernos, OpenDocument y comprimidos comunes.
+  ["application/vnd.openxmlformats-officedocument.wordprocessingml.document", "x-office-document"],
+  ["application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "x-office-spreadsheet"],
+  ["application/vnd.openxmlformats-officedocument.presentationml.presentation", "x-office-presentation"],
+  ["application/vnd.oasis.opendocument.text", "x-office-document"],
+  ["application/vnd.oasis.opendocument.spreadsheet", "x-office-spreadsheet"],
+  ["application/vnd.oasis.opendocument.presentation", "x-office-presentation"],
+  ["text/csv", "x-office-spreadsheet"],
+  ["application/x-zip-compressed", "package-x-generic"],
+  ["application/x-rar-compressed", "package-x-generic"],
+  ["application/vnd.rar", "package-x-generic"],
+  ["application/x-7z-compressed", "package-x-generic"],
+  ["application/postscript", "x-office-drawing"],
+  ["application/illustrator", "x-office-drawing"],
+  ["image/vnd.adobe.photoshop", "x-office-drawing"],
+""",
+    ),
+    (
+        "content/219.bundle.js",
+        '    return "gtk-file.png";\n',
+        """    // [tema-moderno] Tipo genérico (p. ej. application/octet-stream): adivinar por la extensión.
+    let ext = (this.#attachmentDetails?.name ?? "").split(".").pop().toLowerCase();
+    let byExt = {
+      pdf: "application-pdf",
+      doc: "x-office-document", docx: "x-office-document", odt: "x-office-document", rtf: "x-office-document",
+      xls: "x-office-spreadsheet", xlsx: "x-office-spreadsheet", ods: "x-office-spreadsheet", csv: "x-office-spreadsheet",
+      ppt: "x-office-presentation", pptx: "x-office-presentation", odp: "x-office-presentation",
+      zip: "package-x-generic", rar: "package-x-generic", "7z": "package-x-generic", gz: "package-x-generic",
+      jpg: "image-x-generic", jpeg: "image-x-generic", png: "image-x-generic", gif: "image-x-generic",
+      webp: "image-x-generic", heic: "image-x-generic", tif: "image-x-generic", tiff: "image-x-generic",
+      ai: "x-office-drawing", eps: "x-office-drawing", psd: "x-office-drawing", cdr: "x-office-drawing",
+      svg: "x-office-drawing", indd: "x-office-drawing",
+      txt: "text-x-generic", html: "text-html", htm: "text-html",
+      ics: "x-office-calendar", vcf: "x-office-address-book",
+      mp4: "video-x-generic", mov: "video-x-generic", mp3: "audio-x-generic", wav: "audio-x-generic",
+      m4a: "audio-x-generic", ogg: "audio-x-generic",
+    }[ext];
+    if (byExt) {
+      return byExt + ".svg";
+    }
+    return "file-generic.svg";
+""",
+    ),
+]
+
+# CSS que se agrega al final de los archivos del complemento (gana por ir después).
+CSS = {
+    "content/components/message/attachments.css": AQUI / "css/attachments.css",
+    "content/components/compose/composeWidget.css": AQUI / "css/composeWidget.css",
+    "content/components/compose/composeFields.css": AQUI / "css/composeFields.css",
+    "content/quickreply.css": AQUI / "css/quickreply.css",
+    "content/conversation.css": AQUI / "css/conversation.css",
+}
+
+# Línea de cita en español (el complemento no la trae traducida y salía "On ... wrote:").
+CITA_ES = {
+    "message": "El $date$ a las $time$, $author$ escribió:",
+    "placeholders": {
+        "author": {"content": "$1", "example": "John Smith"},
+        "date": {"content": "$2", "example": "12/01/21"},
+        "time": {"content": "$3", "example": "12:14"},
+    },
+}
+
+
+def thunderbird_abierto():
+    if not shutil.which("pgrep"):
+        return False  # (Windows) no se puede comprobar: hay que cerrarlo a mano
+    return subprocess.run(["pgrep", "-ix", "thunderbird"], capture_output=True).returncode == 0
+
+
+def leer_zip(ruta):
+    with zipfile.ZipFile(ruta) as z:
+        return {i.filename: z.read(i.filename) for i in z.infolist() if not i.is_dir()}
+
+
+def escribir_zip(archivos, destino):
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        # manifest.json primero, como en los xpi normales
+        for nombre in sorted(archivos, key=lambda n: (n != "manifest.json", n)):
+            z.writestr(nombre, archivos[nombre])
+    tmp = destino.with_suffix(".tmp")
+    tmp.write_bytes(buf.getvalue())
+    tmp.replace(destino)
+
+
+def parchar(archivos):
+    widgets = [
+        n for n in archivos
+        if n.startswith("content/") and n.endswith((".js", ".mjs"))
+        and CLASE_WIDGET.encode() in archivos[n]
+    ]
+    if len(widgets) < 2:
+        sys.exit(f"Se esperaban 2 copias del widget de redacción y hay {len(widgets)}: {widgets}. Revisar el parche.")
+
+    for destino, viejo, nuevo in REEMPLAZOS:
+        for nombre in widgets if destino == WIDGET else [destino]:
+            texto = archivos[nombre].decode("utf-8")
+            n = texto.count(viejo)
+            if n != 1:
+                sys.exit(
+                    f"No se aplicó nada: en {nombre} el texto a reemplazar aparece {n} veces (se esperaba 1).\n"
+                    f"Probablemente el complemento cambió de versión; hay que revisar el parche.\n"
+                    f"Texto buscado: {viejo[:80]!r}..."
+                )
+            archivos[nombre] = texto.replace(viejo, nuevo).encode("utf-8")
+
+    for nombre, css in CSS.items():
+        archivos[nombre] = archivos[nombre] + b"\n\n" + css.read_bytes()
+
+    for icono in sorted((AQUI / "iconos").glob("*.svg")):
+        archivos[f"content/icons/{icono.name}"] = icono.read_bytes()
+
+    loc = json.loads(archivos["_locales/es/messages.json"].decode("utf-8"))
+    loc["compose.reply_header_citation"] = CITA_ES
+    archivos["_locales/es/messages.json"] = json.dumps(loc, ensure_ascii=False, indent=2).encode("utf-8")
+
+    manifest = json.loads(archivos["manifest.json"].decode("utf-8"))
+    partes = manifest["version"].split(".")
+    if len(partes) >= 4:
+        sys.exit(f"Versión inesperada {manifest['version']}: revisar el parche.")
+    manifest["version"] += ".1"
+    # El manifest dice "compatible hasta 160". La tienda lo amplía (hasta 162) solo para la versión
+    # publicada (4.3.18); para 4.3.18.1 no hay datos de la tienda y Thunderbird lo desactivaba.
+    # Sin el tope, queda activo también cuando Thunderbird se actualice.
+    manifest["applications"]["gecko"].pop("strict_max_version", None)
+    # Permiso "compose": lo necesitan getComposeDetails/setComposeDetails/addAttachment (botones A y adjuntar).
+    if "compose" not in manifest["permissions"]:
+        manifest["permissions"].append("compose")
+    archivos["manifest.json"] = json.dumps(manifest, ensure_ascii=False, indent=2).encode("utf-8")
+
+    # Sin firma: la firma ya no coincidiría con los archivos cambiados.
+    for nombre in [n for n in archivos if n.startswith("META-INF/")]:
+        del archivos[nombre]
+
+    archivos[MARCA] = (
+        "Parchado por conversations/parchar.py del tema moderno para Thunderbird "
+        "(cita oculta tras ••• en la respuesta rápida, adjuntos e iconos modernos).\n"
+    ).encode("utf-8")
+    return manifest["version"]
+
+
+def main():
+    if thunderbird_abierto():
+        sys.exit("Thunderbird está abierto: ciérralo primero.")
+    if not XPI.exists():
+        sys.exit(f"No encontré el complemento instalado en {XPI}")
+
+    instalado = leer_zip(XPI)
+    ya_parchado = any(m in instalado for m in [MARCA, *MARCAS_VIEJAS])
+
+    if len(sys.argv) > 1 and sys.argv[1] == "quitar":
+        if not ya_parchado:
+            sys.exit("El complemento instalado no está parchado; no hay nada que quitar.")
+        shutil.copy2(ORIGINAL, XPI)
+        print(f"Se volvió a poner el complemento original ({ORIGINAL.name}). Abre Thunderbird.")
+        return
+
+    if ya_parchado:
+        if not ORIGINAL.exists():
+            sys.exit(f"El instalado ya está parchado y falta la copia original en {ORIGINAL}.")
+        fuente = leer_zip(ORIGINAL)
+    else:
+        ORIGINAL.parent.mkdir(exist_ok=True)
+        shutil.copy2(XPI, ORIGINAL)  # copia del original, para poder deshacerlo
+        fuente = instalado
+
+    archivos = dict(fuente)
+    version = parchar(archivos)
+    escribir_zip(archivos, XPI)
+    print(f"Listo: Conversations {version} parchado en {XPI}. Copia original en {ORIGINAL}. Abre Thunderbird.")
+
+
+if __name__ == "__main__":
+    main()

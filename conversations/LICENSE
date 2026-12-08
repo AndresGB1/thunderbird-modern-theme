@@ -1,0 +1,7 @@
+This Source Code Form is subject to the terms of the Mozilla Public
+License, v. 2.0. If a copy of the MPL was not distributed with this
+file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+The files in this folder (parchar.py, css/ and iconos/) modify and extend
+Thunderbird Conversations (https://github.com/thunderbird-conversations/thunderbird-conversations),
+which is distributed under the Mozilla Public License 2.0.

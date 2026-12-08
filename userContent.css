@@ -1,0 +1,61 @@
+/* =====================================================================
+   Cuerpo de los mensajes (lo que se ve al abrir un correo).
+   Solo aplica a mensajes (imap:, mailbox:, news:), no a páginas web.
+   Instalación y detalles: ver README.md
+   ===================================================================== */
+@-moz-document url-prefix("imap"), url-prefix("mailbox"), url-prefix("news") {
+
+  /* Margen cómodo alrededor del texto */
+  body {
+    margin: 0 !important;
+    padding: 14px 28px 40px !important;
+  }
+
+  /* ---- Respuestas de Outlook / Office 365 ----
+     Estructura: <div id="appendonsend"> <hr> <div id="divRplyFwdMsg">De/Enviado/Para/Asunto</div> mensaje original…
+     La línea gruesa se quita, el bloque De/Enviado/Para se vuelve una tarjetita gris
+     y todo el mensaje citado va con una barra azul a la izquierda. */
+  #appendonsend + hr,
+  hr:has(+ #divRplyFwdMsg) {
+    display: none !important;
+  }
+
+  #divRplyFwdMsg {
+    margin: 32px 0 14px !important;
+    padding: 10px 16px !important;
+    background: #f1f3f4 !important;
+    border-radius: 12px !important;
+    font-size: 0.85em !important;
+    line-height: 1.6 !important;
+  }
+
+  #divRplyFwdMsg,
+  #divRplyFwdMsg * {
+    color: #5f6368 !important;
+    font-size: inherit !important;
+    font-family: inherit !important;
+  }
+
+  #divRplyFwdMsg ~ * {
+    border-inline-start: 3px solid #d3e3fd !important;
+    padding-inline-start: 16px !important;
+    margin-inline-start: 2px !important;
+    opacity: 0.85;
+  }
+
+  /* ---- Respuestas de Gmail ---- */
+  .gmail_attr,
+  .moz-cite-prefix {
+    margin-top: 28px !important;
+    color: #5f6368 !important;
+    font-size: 0.85em !important;
+  }
+
+  /* ---- Citas en general (Gmail, Thunderbird, Apple Mail) ---- */
+  blockquote.gmail_quote,
+  blockquote[type="cite"] {
+    border-inline-start: 3px solid #d3e3fd !important;
+    margin-inline: 2px 0 !important;
+    padding-inline-start: 16px !important;
+  }
+}

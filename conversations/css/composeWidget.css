@@ -1,0 +1,142 @@
+/* ===== tema-moderno (agregado por parchar.py): cuadro de respuesta rápida ===== */
+:host {
+  display: block;
+}
+
+.from {
+  color: light-dark(#5f6368, #a8abaf);
+  font-size: 0.92em;
+  margin: 0 2px 4px;
+}
+
+.from > span {
+  color: inherit;
+  margin: 0;
+}
+
+/* Enviar (azul, píldora), luego "A" y adjuntar, y descartar a la derecha, como Gmail.
+   En el HTML el orden es: descartar, adjuntar, formato, enviar (por eso row-reverse). */
+.buttons {
+  padding-top: 12px;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+}
+
+.buttons > button[hidden],
+.buttons > input[hidden] {
+  display: none !important;
+}
+
+.buttons > button.discard {
+  margin-left: auto;
+}
+
+.buttons > button.send {
+  margin-right: 6px;
+}
+
+/* Botones redondos de solo icono: "A" (formato) y adjuntar */
+.buttons > button.tool {
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background-color: transparent;
+  color: light-dark(#444746, #c4c7c5);
+}
+
+.buttons > button.tool:hover {
+  filter: none;
+  background-color: light-dark(rgba(60, 64, 67, 0.08), rgba(232, 234, 237, 0.08));
+}
+
+.fmtA {
+  font-weight: 700;
+  font-size: 1.05em;
+  line-height: 1;
+  padding-bottom: 1px;
+  border-bottom: 2.5px solid currentColor;
+}
+
+.buttons > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  border-radius: 999px;
+  font: inherit;
+  text-transform: capitalize;
+  cursor: pointer;
+}
+
+.buttons > button.send {
+  background-color: light-dark(#0b57d0, #a8c7fa);
+  color: light-dark(#fff, #062e6f);
+  padding: 9px 24px 9px 18px;
+  font-weight: 600;
+}
+
+.buttons > button.send:hover {
+  filter: none;
+  box-shadow:
+    0 1px 2px rgba(60, 64, 67, 0.3),
+    0 1px 3px 1px rgba(60, 64, 67, 0.15);
+}
+
+.buttons > button.discard {
+  background-color: transparent;
+  color: light-dark(#5f6368, #a8abaf);
+  padding: 8px 14px;
+}
+
+.buttons > button.discard:hover {
+  filter: none;
+  background-color: light-dark(rgba(60, 64, 67, 0.08), rgba(232, 234, 237, 0.08));
+}
+
+/* Botón "•••" que muestra/oculta el mensaje anterior */
+.quoteToggleRow[hidden],
+.quotedText[hidden] {
+  display: none !important;
+}
+
+.quoteToggleRow {
+  padding: 2px 2px 0;
+}
+
+.quoteToggle {
+  border: none;
+  border-radius: 6px;
+  background-color: light-dark(#e8eaed, #3c4043);
+  color: light-dark(#5f6368, #bdc1c6);
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 1px;
+  padding: 3px 7px;
+  cursor: pointer;
+}
+
+.quoteToggle:hover,
+.quoteToggle.open {
+  background-color: light-dark(#dadce0, #5f6368);
+}
+
+.quotedText {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 8px 0 0;
+  padding: 2px 0 2px 14px;
+  border-inline-start: 3px solid light-dark(#d3e3fd, #394457);
+  color: light-dark(#5f6368, #a8abaf);
+  font-size: 0.92em;
+  line-height: 1.45;
+  max-height: 320px;
+  overflow: auto;
+}
+
+/* Clip inclinado como el de Gmail */
+.buttons > button.attach svg-icon {
+  transform: rotate(-45deg);
+}

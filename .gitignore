@@ -1,0 +1,9 @@
+# Notas privadas de trabajo
+CLAUDE.md
+# Configuración personal (copiar colores.ejemplo.json)
+colores.json
+# Copia del complemento original que guarda parchar.py
+conversations/original/
+__pycache__/
+*.pyc
+.DS_Store
