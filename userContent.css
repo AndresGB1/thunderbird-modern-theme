@@ -8,7 +8,26 @@
   /* Margen cómodo alrededor del texto */
   body {
     margin: 0 !important;
-    padding: 14px 28px 40px !important;
+    padding: 14px 28px 24px !important;
+  }
+
+  /* Dentro de Conversations (parchar.py marca el documento): la tarjeta ya tiene margen, así que el texto
+     va alineado con las etiquetas y los adjuntos, sin margen propio. */
+  html.tm-conversations > body {
+    padding: 6px 0 12px !important;
+  }
+
+  /* ---- Correos de texto plano ----
+     Thunderbird los muestra en letra de máquina de escribir (monoespaciada, con un estilo en línea
+     "font-family: -moz-fixed"); Gmail los muestra con la letra normal. */
+  .moz-text-plain,
+  .moz-text-flowed,
+  .moz-text-plain pre,
+  .moz-text-flowed pre,
+  pre.moz-quote-pre {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
   }
 
   /* ---- Respuestas de Outlook / Office 365 ----

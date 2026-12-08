@@ -47,6 +47,11 @@ Not affiliated with Mozilla, MZLA (Thunderbird) or Google.
 - Conversation header with a large, non-bold subject and the same colorful Phosphor icons in round buttons; the junk
   button uses an alert sign instead of a flame.
 - Emails wider than the reading pane (invoices, newsletters) shrink to fit instead of being cut off on the right.
+- Webmail-style open message: sender and address on the first line, "to …" on the second (it used to be cut off),
+  plain-text emails in the normal font instead of a typewriter one, text aligned with the attachments, and no empty
+  gap under short emails.
+- Tags as small chips (their **x** shows on hover); "Importante en Gmail" gets Gmail's yellow arrow and no **x**,
+  because removing it there would only remove it in Thunderbird.
 
 **Optional add-on: Gmail importance marker (`importante-gmail/`)**
 - The importance marker next to the star turns yellow on Inbox messages that Gmail marks as important, kept in

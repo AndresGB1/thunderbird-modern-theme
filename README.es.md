@@ -50,6 +50,11 @@ No está afiliado a Mozilla, a MZLA (Thunderbird) ni a Google.
   circulares; el de correo no deseado es una señal de alerta en vez de una llama.
 - Los correos más anchos que el panel (facturas, boletines) se achican para que quepan, en vez de quedar cortados
   a la derecha.
+- Correo abierto al estilo de los correos web: remitente y dirección en la primera línea y "para …" en la segunda
+  (antes salía cortado), los correos de texto plano con la letra normal en vez de la de máquina de escribir, el texto
+  alineado con los adjuntos y sin el espacio en blanco debajo de los correos cortos.
+- Etiquetas como fichas pequeñas (la **x** sale al pasar el mouse); "Importante en Gmail" lleva la flecha amarilla de
+  Gmail y no tiene **x**, porque quitarla ahí solo la quita en Thunderbird.
 
 **Complemento opcional: marca de importante de Gmail (`importante-gmail/`)**
 - La marca de importante junto a la estrella se pone amarilla en los correos de la bandeja de entrada que Gmail

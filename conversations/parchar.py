@@ -18,6 +18,9 @@ Qué cambia:
      Phosphor (los mismos de la barra de filtros del tema) en vez de los rellenos del complemento.
   5. Los correos más anchos que el panel (facturas, boletines) se achican para que quepan, en vez de quedar
      cortados a la derecha.
+  6. El alto de cada correo se ajusta a su contenido real: ya no queda un espacio en blanco grande debajo.
+  7. Encabezado del correo abierto en dos líneas, como Gmail (nombre y correo arriba, "para ..." abajo) y
+     etiquetas como fichas pequeñas; la de "Importante en Gmail" sin la "x" (quitarla ahí no cambia Gmail).
 
 Cómo funciona: toma el .xpi instalado en el perfil (o la copia original, si ya está parchado),
 aplica los cambios de abajo, quita la firma (Thunderbird no la exige: xpinstall.signatures.required=false),
@@ -346,6 +349,58 @@ REEMPLAZOS = [
         }
       }
       const scrollHeight = iframeDoc.documentElement.scrollHeight + 3;
+""",
+    ),
+    # El alto del correo se mide con documentElement.scrollHeight, que nunca es menor que el alto que
+    # ya tiene el marco: si el marco quedó alto una vez (por ejemplo, si se midió antes de que el texto
+    # tuviera su ancho final), no volvía a achicarse y quedaba un espacio en blanco grande debajo del
+    # correo. Se mide con el marco bajito (como hace el complemento al empezar a cargar) y se repone el
+    # desplazamiento de la conversación, para que no salte si el alto queda igual.
+    (
+        "content/stub.bundle.js",
+        """      const scrollHeight = iframeDoc.documentElement.scrollHeight + 3;
+      this.iframe.style.height = scrollHeight + "px";
+""",
+        """      // [tema-moderno] Medir con el marco bajito (scrollHeight no baja del alto actual del marco).
+      const desplazados = [];
+      for (let el = this.iframe.parentElement; el; el = el.parentElement) {
+        if (el.scrollTop) {
+          desplazados.push([el, el.scrollTop]);
+        }
+      }
+      this.iframe.style.height = "20px";
+      const scrollHeight = iframeDoc.documentElement.scrollHeight + 3;
+      this.iframe.style.height = scrollHeight + "px";
+      for (const [el, y] of desplazados) {
+        el.scrollTop = y;
+      }
+""",
+    ),
+    # Encabezado del correo abierto en dos líneas, como Gmail: nombre y correo arriba, "para ..." abajo.
+    # Los destinatarios venían sueltos (un texto y varias etiquetas seguidas); se envuelven en un
+    # <span class="tm-para"> para que css/conversation.css los pueda pasar a la segunda línea.
+    (
+        "content/stub.bundle.js",
+        """    extraContacts = react__WEBPACK_IMPORTED_MODULE_0__.createElement(
+      react__WEBPACK_IMPORTED_MODULE_0__.Fragment,
+      null,
+      browser.i18n.getMessage("header.to") + " ",
+""",
+        """    extraContacts = react__WEBPACK_IMPORTED_MODULE_0__.createElement(
+      "span",
+      { className: "tm-para" },
+      browser.i18n.getMessage("header.to") + " ",
+""",
+    ),
+    # Marca el documento de cada correo dentro de Conversations, para que userContent.css le quite su
+    # margen propio y el texto quede alineado con las etiquetas y los adjuntos (la tarjeta ya tiene margen).
+    (
+        "content/stub.bundle.js",
+        """    head.appendChild(style);
+""",
+        """    head.appendChild(style);
+    // [tema-moderno] Para userContent.css: este correo se ve dentro de Conversations.
+    iframeDoc.documentElement.classList.add("tm-conversations");
 """,
     ),
     # --- 3. Iconos de adjuntos: más tipos y elección por extensión ---
