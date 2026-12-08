@@ -69,11 +69,9 @@ unified-toolbar,
    redondeadas y un borde fino que la separa de la barra lateral (los correos
    leídos tienen casi el mismo color que la barra).
    --------------------------------------------------------------------- */
-/* Fondo detrás de los paneles (sin esto las esquinas redondeadas no se ven) y
-   un margen a la derecha para que se vea la esquina derecha */
+/* Fondo detrás de los paneles (sin esto las esquinas redondeadas no se ven) */
 #paneLayout {
   background-color: var(--g-bg) !important;
-  padding-inline-end: 10px !important;
 }
 
 #threadPane,
@@ -107,6 +105,18 @@ unified-toolbar,
 
 #paneLayout:not(.layout-vertical) #messagePane {
   border-inline: 1px solid var(--g-card-edge) !important;
+}
+
+/* Margen a la derecha para que se vea la esquina derecha. Va en el panel de la derecha y no
+   como padding del contenedor: Thunderbird fija por código el ancho de los paneles al cambiar
+   el tamaño de la ventana (pane-splitter "resize-with-window", columna al 100 %) sin contar ese
+   padding, y la tarjeta quedaba cortada contra el borde de la ventana. */
+#paneLayout.layout-vertical #messagePane,
+#paneLayout:not(.layout-vertical) #threadPane,
+#paneLayout:not(.layout-vertical) #messagePane,
+#paneLayout.layout-vertical:has(#messagePane.collapsed-by-splitter) #threadPane,
+#accountCentralBrowser {
+  margin-inline-end: 10px !important;
 }
 
 /* ---------------------------------------------------------------------
