@@ -9,7 +9,7 @@ redacción sin cajas.
 
 No está afiliado a Mozilla, a MZLA (Thunderbird) ni a Google.
 
-![Bandeja de entrada y conversación con adjuntos](capturas/1-bandeja-y-conversacion.jpg)
+![Thunderbird en macOS con el tema: bandeja agrupada por fecha y una conversación con adjuntos](capturas/mac.jpg)
 
 | Respuesta rápida con botones de formato y adjuntar | Ventana de redacción |
 | --- | --- |
@@ -23,13 +23,15 @@ No está afiliado a Mozilla, a MZLA (Thunderbird) ni a Google.
 **Tema (`userChrome.css`, `userContent.css`)**
 - Lista de mensajes, barra lateral y buscador con esquinas redondeadas y colores suaves. La lista y el mensaje
   abierto forman una sola tarjeta blanca con las esquinas de arriba redondeadas, separada de la barra lateral.
-- Botones de filtro rápido y barra de la izquierda (Correo, Contactos, Calendario, Tareas, Chat) con iconos de dos
+- Botones de filtro rápido y barra de la izquierda (Correo, Contactos, Calendario, Tareas, Chat, Ajustes) con iconos de dos
   tonos y de colores ([Phosphor](https://phosphoricons.com), duotone), y sin las rayitas grises de activado.
 - Botón "Nuevo mensaje" en píldora, carpetas con iconos grises y etiquetas de colores.
 - Estrella a la izquierda de cada correo, junto a una marca de importante como la de Gmail (solo el contorno;
   amarilla cuando el complemento de más abajo encuentra que el correo es importante, y con clic para marcarlo o
   desmarcarlo).
 - Encabezado del mensaje con avatar redondo y más espacio.
+- Consejo, como en la captura: ocultar la barra de estado de abajo con *Ver → Barras de herramientas → Barra de
+  estado*, y usar tarjetas de dos líneas (botón de opciones de visualización de la lista, *Vista de tarjetas*).
 - Grupos por fecha en la lista ("HOY", "AYER", "LOS ÚLTIMOS 7 DÍAS"…) como subtítulos pequeños, si activas la
   vista agrupada de Thunderbird: *Ver → Ordenar por → Agrupados por orden* (y *Ver → Conversaciones → Expandir
   todas las conversaciones* para abrir los grupos). En esa vista cada correo va en su propia fila, sin juntar

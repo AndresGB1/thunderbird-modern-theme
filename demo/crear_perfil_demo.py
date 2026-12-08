@@ -8,6 +8,8 @@ Luego: open -n -a Thunderbird --args -no-remote -profile /ruta/carpeta-nueva
 - Cuenta POP de mentira (ana@example.com) que nunca se conecta: no revisa correo al abrir.
 - Carpetas tipo Gmail (Destacados, Importantes) y etiquetas con colores.
 - Una conversación con adjuntos (PDF, Excel, imagen) para ver la vista de Conversations.
+- Algunos correos con la etiqueta "gmail_importante" (la que pone importante-gmail/ en una cuenta de
+  Gmail real), para que se vea la marca amarilla junto a la estrella. Lista agrupada por fecha.
 - Copia el tema; como la cuenta es POP y no IMAP, en la copia las reglas de la barra de carpetas
   se aplican a "pop3" (en una cuenta de Gmail real se aplican a "imap").
 """
@@ -57,7 +59,7 @@ PDF = (b"%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj 2 0 obj<</Type/Pag
 
 
 def correo(de, para, asunto, texto, hace, leido=True, destacado=False, adjuntos=(), msgid=None, responde=None,
-           referencias=None):
+           referencias=None, importante=False):
     m = EmailMessage()
     m["From"] = de
     m["To"] = para
@@ -75,7 +77,8 @@ def correo(de, para, asunto, texto, hace, leido=True, destacado=False, adjuntos=
     crudo = m.as_bytes().replace(b"\r\n", b"\n")
     crudo = b"".join(b">" + l if l.startswith(b"From ") else l for l in crudo.splitlines(keepends=True))
     return (b"From - " + (AHORA - hace).strftime("%a %b %d %H:%M:%S %Y").encode() + b"\n"
-            + f"X-Mozilla-Status: {estado:04x}\nX-Mozilla-Status2: 00000000\n".encode() + crudo + b"\n")
+            + f"X-Mozilla-Status: {estado:04x}\nX-Mozilla-Status2: 00000000\n".encode()
+            + f"X-Mozilla-Keys: {'gmail_importante' if importante else '':<80}\n".encode() + crudo + b"\n")
 
 
 def main():
@@ -93,6 +96,21 @@ def main():
     id_cotizacion = make_msgid(domain="example.com")
     id_respuesta = make_msgid(domain="example.com")
     entrada = [
+        correo("Papeles del Norte <ventas@example.net>", ana, "Muestras de papel recibidas",
+               "Hola Ana,\n\nYa nos llegaron las muestras de papel que pediste.\n", timedelta(days=11)),
+        correo("Soporte Nube <soporte@example.net>", ana, "Tu almacenamiento está al 80 %",
+               "Hola Ana,\n\nTu espacio de almacenamiento está casi lleno.\n", timedelta(days=9)),
+        correo("Marta Ríos <marta.rios@example.org>", ana, "Re: Ajustes al diseño del empaque",
+               "Ana, te dejo los últimos ajustes del empaque.\n", timedelta(days=8, hours=2),
+               adjuntos=[("empaque-v3.pdf", "application/pdf", PDF)], importante=True),
+        correo("Diego Herrera <diego.herrera@example.com>", ana, "Fotos del evento de lanzamiento",
+               "¡Hola! Te comparto las fotos del evento.\n", timedelta(days=5, hours=4),
+               adjuntos=[("evento.png", "image/png", png(96, 96, (255, 171, 64), (255, 224, 178)))]),
+        correo("Imprenta Central <pedidos@example.net>", ana, "Confirmación de pedido #7781",
+               "Tu pedido #7781 fue confirmado y sale el viernes.\n", timedelta(days=4, hours=6)),
+        correo("Sofía Méndez <sofia.mendez@example.org>", ana, "Propuesta de catálogo 2027",
+               "Hola Ana,\n\nAdjunto la propuesta del catálogo para el próximo año.\n", timedelta(days=3, hours=2),
+               adjuntos=[("catalogo-2027.pdf", "application/pdf", PDF)], importante=True, destacado=True),
         correo("Banco Ejemplo <avisos@example.org>", ana, "Tu extracto de noviembre ya está disponible",
                "Hola Ana,\n\nTu extracto de noviembre ya se puede consultar.\n", timedelta(days=6)),
         correo(laura, ana, "Cotización de tarjetas de presentación",
@@ -102,17 +120,22 @@ def main():
                "Buenos días,\n\nAdjuntamos la guía del despacho de hoy.\n", timedelta(days=1, hours=5),
                adjuntos=[("guia-48213.pdf", "application/pdf", PDF)]),
         correo("Carlos Ruiz <carlos.ruiz@example.org>", ana, "Reunión del jueves",
-               "Ana, ¿confirmamos la reunión del jueves a las 10?\n", timedelta(hours=26), destacado=True),
+               "Ana, ¿confirmamos la reunión del jueves a las 10?\n", timedelta(hours=26), destacado=True,
+               importante=True),
         correo("Papeles del Norte <ventas@example.net>", ana, "Lista de precios 2027",
                "Estimada Ana,\n\nCompartimos la nueva lista de precios.\n", timedelta(hours=20),
                adjuntos=[("precios-2027.xlsx",
                           "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", b"PK\x03\x04demo")]),
+        correo("Calendario <calendario@example.com>", ana, "Recordatorio: entrega de muestras mañana",
+               "Mañana a las 9:00: entrega de muestras a Papeles del Norte.\n", timedelta(hours=10), leido=False,
+               importante=True),
         correo("Boletín Gráfico <boletin@example.org>", ana, "Tendencias de diseño para 2027",
                "Las tendencias de diseño de este año…\n", timedelta(hours=9), leido=False),
         correo(laura, ana, "Re: Cotización de tarjetas de presentación",
                "Hola Ana,\n\nPerfecto, aprobamos la cotización. Te envío el logo y el diseño final para que "
                "empiecen la impresión.\n\n¿Nos confirmas la fecha de entrega?\n\nGracias,\nLaura",
                timedelta(hours=2), leido=False, responde=id_respuesta, referencias=[id_cotizacion, id_respuesta],
+               importante=True,
                adjuntos=[("diseño-final.pdf", "application/pdf", PDF),
                          ("logo.png", "image/png", png(96, 96, (26, 115, 232), (194, 231, 255))),
                          ("cantidades.xlsx",
@@ -142,8 +165,12 @@ def main():
         "toolkit.telemetry.reportingpolicy.firstRun": False,
         "app.donation.eoy.version.viewed": 999,
         "mail.uidensity": 1,
+        "mail.threadpane.cardsview.rowcount": 2,
         "mail.addressDisplayFormat": 2,
-        "mailnews.default_view_flags": 1,
+        "mailnews.default_view_flags": 64,
+        "mailnews.default_sort_type": 18,
+        "mailnews.tags.gmail_importante.tag": "Importante en Gmail",
+        "mailnews.tags.gmail_importante.color": "#F2B400",
         "mailnews.default_sort_order": 2,
         "extensions.autoDisableScopes": 0,
         "extensions.enabledScopes": 15,

@@ -8,7 +8,7 @@ modern tabs and a box-free compose window.
 
 Not affiliated with Mozilla, MZLA (Thunderbird) or Google.
 
-![Inbox and a conversation with attachments](capturas/1-bandeja-y-conversacion.jpg)
+![Thunderbird on macOS with the theme: inbox grouped by date and a conversation with attachments](capturas/mac.jpg)
 
 | Quick reply with format and attach buttons | Compose window |
 | --- | --- |
@@ -22,12 +22,14 @@ Not affiliated with Mozilla, MZLA (Thunderbird) or Google.
 **Theme (`userChrome.css`, `userContent.css`)**
 - Message list, sidebar and search box with rounded corners and soft colors. The list and the open message form
   one white card with rounded top corners, set apart from the sidebar.
-- Quick filter buttons and the left bar (Mail, Contacts, Calendar, Tasks, Chat) with colorful two-tone icons
+- Quick filter buttons and the left bar (Mail, Contacts, Calendar, Tasks, Chat, Settings) with colorful two-tone icons
   ([Phosphor](https://phosphoricons.com), duotone), and no gray toggle bars.
 - Pill-shaped "New message" button, gray folder icons and colored tags.
 - Star on the left of each message, next to a Gmail-style importance marker (outlined; yellow when the add-on
   below finds the message important, and clickable to mark or unmark it).
 - Message header with a round avatar and more spacing.
+- Tip, as in the screenshot: hide the bottom status bar with *View → Toolbars → Status Bar*, and use two-line
+  cards (the list's display options button, *Cards view*).
 - Date groups in the message list ("TODAY", "YESTERDAY", "LAST 7 DAYS"…) as small headings, if you turn on
   Thunderbird's grouped view: *View → Sort by → Grouped by Sort* (and *View → Threads → Expand All Threads* to
   open the groups). In that view Thunderbird lists each message on its own row instead of grouping threads;
