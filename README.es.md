@@ -24,6 +24,10 @@ No está afiliado a Mozilla, a MZLA (Thunderbird) ni a Google.
 - Lista de mensajes, barra lateral y buscador con esquinas redondeadas y colores suaves.
 - Botón "Nuevo mensaje" en píldora, carpetas con iconos grises y etiquetas de colores.
 - Encabezado del mensaje con avatar redondo y más espacio.
+- Grupos por fecha en la lista ("HOY", "AYER", "LOS ÚLTIMOS 7 DÍAS"…) como subtítulos pequeños, si activas la
+  vista agrupada de Thunderbird: *Ver → Ordenar por → Agrupados por orden* (y *Ver → Conversaciones → Expandir
+  todas las conversaciones* para abrir los grupos). En esa vista cada correo va en su propia fila, sin juntar
+  las respuestas de una conversación; *Ver → Ordenar por → Anidado* lo devuelve como estaba.
 - Citas de respuestas (Gmail, Outlook, Apple Mail) con una barra azul a la izquierda en vez de bloques pesados.
 - Pestañas y barra de dirección de las pestañas web modernas.
 - Ventana de redacción: "Enviar" azul en píldora, campos sin cajas, direcciones como píldoras y barra de formato gris redondeada.

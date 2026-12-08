@@ -23,6 +23,10 @@ Not affiliated with Mozilla, MZLA (Thunderbird) or Google.
 - Message list, sidebar and search box with rounded corners and soft colors.
 - Pill-shaped "New message" button, gray folder icons and colored tags.
 - Message header with a round avatar and more spacing.
+- Date groups in the message list ("TODAY", "YESTERDAY", "LAST 7 DAYS"…) as small headings, if you turn on
+  Thunderbird's grouped view: *View → Sort by → Grouped by Sort* (and *View → Threads → Expand All Threads* to
+  open the groups). In that view Thunderbird lists each message on its own row instead of grouping threads;
+  *View → Sort by → Threaded* goes back.
 - Reply quotes (Gmail, Outlook, Apple Mail) shown with a blue bar on the left instead of heavy blocks.
 - Modern tabs and address bar for web tabs.
 - Compose window: blue pill "Send" button, borderless fields, addresses as pills and a rounded gray formatting bar.

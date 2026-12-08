@@ -226,6 +226,59 @@ global-search-bar {
 }
 
 /* ---------------------------------------------------------------------
+   Grupos por fecha: "HOY", "AYER", "ÚLTIMOS 7 DÍAS"…
+   Es la vista "Agrupados por orden" de Thunderbird (ordenando por fecha):
+   botón de opciones de la lista de mensajes → Agrupados por orden.
+   La fila del grupo mide lo mismo que un correo, porque Thunderbird calcula
+   el desplazamiento con filas iguales (achicarla descuadra la lista). Por eso
+   el título va abajo, como un subtítulo con aire encima, igual que "ETIQUETAS".
+   --------------------------------------------------------------------- */
+#threadTree[rows="thread-card"] .card-layout[data-properties~="dummy"] > td > .card-container,
+#threadTree[rows="thread-card"] .card-layout[data-properties~="dummy"]:is(:hover, .selected, .current) > td > .card-container {
+  background-color: var(--g-surface) !important;
+  box-shadow: none !important;
+  border-block-end: 1px solid var(--g-divider) !important;
+  align-content: end !important;
+  padding-block: 0 5px !important;
+  padding-inline: 16px 10px !important;
+}
+
+#threadTree[rows="thread-card"] .card-layout[data-properties~="dummy"] .thread-card-dynamic-row {
+  grid-template: "subject sort button" auto / auto 1fr auto !important;
+  align-items: baseline !important;
+  column-gap: 8px !important;
+}
+
+#threadTree[rows="thread-card"] .card-layout[data-properties~="dummy"] .card-container .subject {
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  color: var(--g-text-soft) !important;
+}
+
+/* "3 mensajes no leídos de 12": pequeño y gris, al lado del título */
+#threadTree[rows="thread-card"] .card-layout[data-properties~="dummy"] .sort-header-details {
+  font-size: 0.8rem !important;
+  font-weight: 400 !important;
+  color: var(--g-text-soft) !important;
+  opacity: 0.8;
+}
+#threadTree[rows="thread-card"] .card-layout[data-properties~="dummy"] .sort-header-details > span {
+  font-weight: 600 !important;
+}
+
+/* La flecha para plegar el grupo solo aparece al pasar el mouse */
+#threadTree[rows="thread-card"] .card-layout[data-properties~="dummy"]:not(:hover, .selected) .thread-card-button {
+  opacity: 0 !important;
+}
+
+/* El título del grupo se pone azul si está seleccionado (teclado) */
+#threadTree[rows="thread-card"] .card-layout[data-properties~="dummy"].selected .card-container .subject {
+  color: light-dark(#0b57d0, #a8c7fa) !important;
+}
+
+/* ---------------------------------------------------------------------
    Barra de filtros rápidos (Filtrar mensajes + botones)
    --------------------------------------------------------------------- */
 #quick-filter-bar {
