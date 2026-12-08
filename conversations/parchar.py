@@ -13,6 +13,10 @@ Qué cambia:
   3. Adjuntos como fichas compactas (icono, nombre y tamaño en una línea; botones al pasar el mouse) e iconos
      de archivo planos y modernos (PDF, Word, Excel, imágenes, diseño, zip...). Si el tipo del archivo
      es genérico, el icono se elige por la extensión.
+  4. Barra de arriba de la conversación como la de Gmail: asunto grande sin negrita y botones (abrir aparte,
+     leído/no leído, plegar, spam, archivar, eliminar) con iconos de contorno grises en círculos. Los iconos
+     rellenos del complemento se cambian por los "Material Symbols Rounded" de Google (los de Gmail,
+     Apache 2.0); el de correo no deseado pasa de una llama a la señal de spam de Gmail.
 
 Cómo funciona: toma el .xpi instalado en el perfil (o la copia original, si ya está parchado),
 aplica los cambios de abajo, quita la firma (Thunderbird no la exige: xpinstall.signatures.required=false),
@@ -33,6 +37,7 @@ import io
 import json
 import os
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -390,6 +395,31 @@ CITA_ES = {
     },
 }
 
+# Iconos de la barra de arriba de la conversación: los rellenos del complemento se cambian por
+# "Material Symbols Rounded" de Google (los de Gmail; github.com/google/material-design-icons,
+# Apache 2.0), versión de 20 px. Vienen en una cuadrícula de 960 (viewBox "0 -960 960 960"); el
+# transform los lleva a la de 24 del archivo de iconos. Se cambia el dibujo dentro del mismo id de
+# content/icons/material-icons.svg, así el código del complemento no cambia.
+AJUSTE_960_A_24 = "translate(0 24) scale(0.025)"
+ICONOS_CONTORNO = {
+    # Abrir en otra pestaña (open_in_new)
+    "open_in_new": "M216-144q-29.7 0-50.85-21.15Q144-186.3 144-216v-528q0-29.7 21.15-50.85Q186.3-816 216-816h228q15.3 0 25.65 10.29Q480-795.42 480-780.21t-10.35 25.71Q459.3-744 444-744H216v528h528v-228q0-15.3 10.29-25.65Q764.58-480 779.79-480t25.71 10.35Q816-459.3 816-444v228q0 29.7-21.15 50.85Q773.7-144 744-144H216Zm528-549L412-361q-11 11-25 10.5T362-362q-11-11-11-25.5t11-25.5l331-331h-81q-15.3 0-25.65-10.29Q576-764.58 576-779.79t10.35-25.71Q596.7-816 612-816h168q15.3 0 25.65 10.35Q816-795.3 816-780v168q0 15.3-10.29 25.65Q795.42-576 780.21-576t-25.71-10.35Q744-596.7 744-612v-81Z",
+    # Leído / no leído: sobre con punto (mark_email_unread)
+    "new": "M168-192q-29.7 0-50.85-21.16Q96-234.32 96-264.04v-432.24Q96-726 117.15-747T168-768h348q14.45 0 24.22 10Q550-748 551-734q1 16-9.64 27T515-696H168v432h624v-253.6q0-15.4 10.29-25.9 10.29-10.5 25.5-10.5t25.71 10.42q10.5 10.43 10.5 25.84v253.82Q864-234 842.85-213T792-192H168Zm0-504v432-432Zm312 179 123-71q16-9 29.5-3.5T653-574q7 12 4.5 26.5T639-524l-140 81q-8 5-18.5 5t-18.5-5L168-611v-85l312 179Zm264-107q-50 0-85-35t-35-85q0-50 35-85t85-35q50 0 85 35t35 85q0 50-35 85t-85 35Z",
+    # Plegar (expand_less)
+    "expand_less": "M480-525 316-361q-11 11-25.5 11T265-361q-11-11-11-25.5t11.34-25.84L455-602q5.4-5 11.7-7.5 6.3-2.5 13.5-2.5t13.5 2.5Q500-607 505-602l189.66 189.66Q706-401 706-387t-11 25q-11 11-25.5 11T644-362L480-525Z",
+    # Desplegar (expand_more)
+    "expand_more": "M479.8-348q-7.2 0-13.5-2.5T455-358L265.34-547.66Q254-559 254.5-573.5T266-599q11-11 25.5-11t25.5 11l163 164 164-164q11-11 25.5-10.5T695-598q11 11 11 25.5t-11.34 25.78L505-358q-5.4 5-11.7 7.5-6.3 2.5-13.5 2.5Z",
+    # Correo no deseado: la señal de spam de Gmail en vez de la llama (report)
+    "whatshot": "M479.79-300q15.21 0 25.71-10.29t10.5-25.5q0-15.21-10.29-25.71t-25.5-10.5q-15.21 0-25.71 10.29t-10.5 25.5q0 15.21 10.29 25.71t25.5 10.5Zm0-132q15.21 0 25.71-10.35T516-468v-168q0-15.3-10.29-25.65Q495.42-672 480.21-672t-25.71 10.35Q444-651.3 444-636v168q0 15.3 10.29 25.65Q464.58-432 479.79-432ZM371-144q-14.22 0-27.11-5Q331-154 320-165L165-321q-10.04-10.17-15.52-23.59Q144-358 144-372v-217q0-14.22 5-27.11Q154-629 165-640l155-155q11-11 23.89-16t27.11-5h218q14.22 0 27.11 5Q629-806 640-795l155 155q11 11 16 23.89t5 27.11v218q0 14.22-5 27.11Q806-331 795-320L639-165q-10.17 10.04-23.59 15.52Q602-144 588-144H371Zm0-72h218l155-155v-218L588-744H371L216-589v218l155 155Zm109-264Z",
+    # Archivar (archive)
+    "archive": "M480.21-564q-15.21 0-25.71 10.27T444-528.29V-414l-32-32q-11-11-25.5-11T361-446q-11 11-11 25.5t11 25.5l94.14 94.14Q466-290 480.18-290T505-301l94-94q11-11 11-25.5T599-446q-11-11-25.5-11T548-446l-32 32v-114.29q0-15.17-10.29-25.44Q495.42-564 480.21-564ZM216-624v408h528v-408H216Zm0 480q-29.7 0-50.85-21.15Q144-186.3 144-216v-474q0-14 5.25-27T165-741l54-54q11-11 23.94-16 12.94-5 27.06-5h420q14.12 0 27.06 5T741-795l54 54q10.5 11 15.75 24t5.25 27v474q0 29.7-21.15 50.85Q773.7-144 744-144H216Zm6-552h516l-48-48H270l-48 48Zm258 276Z",
+    # Eliminar (delete)
+    "delete": "M312-144q-29.7 0-50.85-21.15Q240-186.3 240-216v-480h-12q-15.3 0-25.65-10.29Q192-716.58 192-731.79t10.35-25.71Q212.7-768 228-768h156v-12q0-15.3 10.35-25.65Q404.7-816 420-816h120q15.3 0 25.65 10.35Q576-795.3 576-780v12h156q15.3 0 25.65 10.29Q768-747.42 768-732.21t-10.35 25.71Q747.3-696 732-696h-12v479.57Q720-186 698.85-165T648-144H312Zm336-552H312v480h336v-480ZM419.79-288q15.21 0 25.71-10.35T456-324v-264q0-15.3-10.29-25.65Q435.42-624 420.21-624t-25.71 10.35Q384-603.3 384-588v264q0 15.3 10.29 25.65Q404.58-288 419.79-288Zm120 0q15.21 0 25.71-10.35T576-324v-264q0-15.3-10.29-25.65Q555.42-624 540.21-624t-25.71 10.35Q504-603.3 504-588v264q0 15.3 10.29 25.65Q524.58-288 539.79-288ZM312-696v480-480Z",
+    # Modo oscuro del mensaje (solo con el Mac en modo oscuro) (invert_colors)
+    "invert_colors": "M480-144q-125 0-212.5-86.5T180-440q0-60 22.5-112.5T264-645l178-180q8-8 17.5-12t20.5-4q11 0 20.5 4t17.5 12l179 181q38 40 60.5 92T780-440q0 123-87.5 209.5T480-144Zm0-72v-545L315-594q-31 32-47 71t-16 83q0 93 66.5 158.5T480-216Z",
+}
+
 
 def thunderbird_abierto():
     if not shutil.which("pgrep"):
@@ -439,6 +469,15 @@ def parchar(archivos):
 
     for icono in sorted((AQUI / "iconos").glob("*.svg")):
         archivos[f"content/icons/{icono.name}"] = icono.read_bytes()
+
+    sprite = archivos["content/icons/material-icons.svg"].decode("utf-8")
+    for id_icono, trazado in ICONOS_CONTORNO.items():
+        patron = re.compile(r'<path id="' + re.escape(id_icono) + r'" d="[^"]*"')
+        nuevo_trazado = f'<path id="{id_icono}" transform="{AJUSTE_960_A_24}" d="{trazado}"'
+        sprite, n = patron.subn(lambda m: nuevo_trazado, sprite)
+        if n != 1:
+            sys.exit(f"No se aplicó nada: el icono {id_icono!r} aparece {n} veces en material-icons.svg. Revisar el parche.")
+    archivos["content/icons/material-icons.svg"] = sprite.encode("utf-8")
 
     loc = json.loads(archivos["_locales/es/messages.json"].decode("utf-8"))
     loc["compose.reply_header_citation"] = CITA_ES

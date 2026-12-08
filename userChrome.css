@@ -19,6 +19,7 @@
   --g-hover-row: light-dark(#ffffff, #333333);
   --g-selected-row: light-dark(#c2dbff, #394457);
   --g-divider: light-dark(#e8ebf0, #3a3a3a);
+  --g-card-edge: light-dark(#d9dfe8, #3f3f3f);    /* borde de la lista, para separarla de la barra lateral */
   --g-text: light-dark(#1f1f1f, #e3e3e3);
   --g-text-soft: light-dark(#5f6368, #a8abaf);
   --g-nav-selected: light-dark(#d3e3fd, #004a77);
@@ -63,11 +64,49 @@ unified-toolbar,
   background-color: var(--g-bg) !important;
 }
 
-/* Lista de mensajes: tarjeta blanca con la esquina redondeada, como Gmail */
-#threadPane {
+/* ---------------------------------------------------------------------
+   Lista + mensaje = una sola tarjeta blanca, con las dos esquinas de arriba
+   redondeadas y un borde fino que la separa de la barra lateral (los correos
+   leídos tienen casi el mismo color que la barra).
+   --------------------------------------------------------------------- */
+/* Fondo detrás de los paneles (sin esto las esquinas redondeadas no se ven) y
+   un margen a la derecha para que se vea la esquina derecha */
+#paneLayout {
+  background-color: var(--g-bg) !important;
+  padding-inline-end: 10px !important;
+}
+
+#threadPane,
+#messagePane,
+#accountCentralBrowser {
   background-color: var(--g-surface) !important;
+  border-block-start: 1px solid var(--g-card-edge) !important;
+}
+
+#threadPane,
+#accountCentralBrowser {
+  border-inline-start: 1px solid var(--g-card-edge) !important;
   border-start-start-radius: 16px !important;
   overflow: hidden !important;
+}
+
+/* Tres columnas: el mensaje cierra la tarjeta por la derecha */
+#paneLayout.layout-vertical #messagePane {
+  border-inline-end: 1px solid var(--g-card-edge) !important;
+  border-start-end-radius: 16px !important;
+}
+
+/* Mensaje abajo (vista clásica o ancha), panel del mensaje oculto o página de la cuenta:
+   la lista (o la página) cierra la tarjeta por la derecha */
+#paneLayout:not(.layout-vertical) #threadPane,
+#paneLayout.layout-vertical:has(#messagePane.collapsed-by-splitter) #threadPane,
+#accountCentralBrowser {
+  border-inline-end: 1px solid var(--g-card-edge) !important;
+  border-start-end-radius: 16px !important;
+}
+
+#paneLayout:not(.layout-vertical) #messagePane {
+  border-inline: 1px solid var(--g-card-edge) !important;
 }
 
 /* ---------------------------------------------------------------------
@@ -308,6 +347,16 @@ global-search-bar {
 #quick-filter-bar button[aria-pressed="true"] {
   background-color: var(--g-nav-selected) !important;
   color: var(--g-nav-selected-text) !important;
+}
+
+/* Sin la rayita gris a la izquierda de cada botón de filtro (indica "activado", pero el fondo azul
+   ya lo muestra) y sin el espacio que dejaba */
+#quick-filter-bar .check-button {
+  --button-pressed-indicator-padding: 0px !important;
+}
+
+#quick-filter-bar .check-button::before {
+  display: none !important;
 }
 
 /* ---------------------------------------------------------------------

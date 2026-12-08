@@ -19,3 +19,70 @@
 .detailsLine {
   padding: 0 22px;
 }
+
+/* ===== tema-moderno: barra de arriba de la conversación, como la de Gmail ===== */
+.conversationHeaderWrapper {
+  box-shadow: none;
+}
+
+.conversationHeader {
+  background-color: light-dark(#ffffff, #2a2a2a);
+  color: light-dark(#1f1f1f, #e3e3e3);
+  border-bottom: 1px solid light-dark(#e8ebf0, #3a3a3a);
+  padding: 8px 12px 8px 22px;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+/* Asunto grande y sin negrita */
+:host(linkified-subject) .subject {
+  font-size: 1.3rem;
+  font-weight: 400;
+}
+
+/* Botones: iconos de contorno grises; un círculo suave aparece al pasar el mouse */
+.actions-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  color: light-dark(#444746, #c4c7c5);
+}
+
+/* El botón de modo oscuro va oculto salvo con el Mac en modo oscuro ("display" de arriba lo mostraba) */
+.actions-button.hidden {
+  display: none;
+}
+
+.actions-button:hover,
+.actions-button:focus-visible {
+  border: none;
+  background-color: light-dark(rgba(68, 71, 70, 0.08), rgba(227, 227, 227, 0.1));
+}
+
+.actions-button:focus:not(:focus-visible) {
+  border: none;
+}
+
+.actions-button svg-icon::part(svg) {
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+}
+
+/* Hay correos sin leer en la conversación: el sobre se pone azul */
+.actions-button.unread {
+  color: light-dark(#0b57d0, #a8c7fa);
+}
+
+/* Las flechas de plegar ya no necesitan agrandarse para igualar a los otros iconos */
+.expand-less,
+.expand-more {
+  transform: none;
+}
