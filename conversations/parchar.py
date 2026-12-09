@@ -22,7 +22,7 @@ Qué cambia:
   7. Encabezado del correo abierto en dos líneas, como Gmail (nombre y correo arriba, "para ..." abajo) y
      etiquetas como fichas pequeñas; la de "Importante" (de Gmail) sin la "x" (quitarla ahí no cambia Gmail).
   8. Correos cerrados del hilo como filas compactas de Gmail: avatar pequeño, nombre, comienzo del texto y fecha,
-     sin etiquetas ni dirección de correo; los cerrados seguidos forman una sola tarjeta.
+     sin etiquetas ni dirección de correo; cada uno en su tarjeta, más pegadas entre sí.
   9. Botones del correo abierto (responder, responder a todos, reenviar, detalles, más, clip) con los mismos
      iconos duotono de Phosphor de colores, en círculos que se marcan al pasar el mouse.
 

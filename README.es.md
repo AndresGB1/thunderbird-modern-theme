@@ -60,7 +60,7 @@ No está afiliado a Mozilla, a MZLA (Thunderbird) ni a Google.
 - Etiquetas como fichas pequeñas (la **x** sale al pasar el mouse); la etiqueta "Importante" de Gmail lleva la flecha
   amarilla de Gmail y no tiene **x**, porque quitarla ahí solo la quita en Thunderbird.
 - Correos cerrados del hilo como filas compactas al estilo de los correos web: avatar pequeño, nombre, el comienzo del
-  texto y la fecha, sin etiquetas ni dirección de correo. Los cerrados seguidos forman una sola tarjeta.
+  texto y la fecha, sin etiquetas ni dirección de correo, cada uno en su tarjeta y más pegados entre sí.
 - Botones del correo abierto (responder, responder a todos, reenviar, detalles, más y el clip) con los mismos iconos
   de colores de Phosphor, en botones circulares.
 

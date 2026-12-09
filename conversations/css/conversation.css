@@ -207,8 +207,11 @@
 /* ===== tema-moderno: correos cerrados del hilo como filas compactas de Gmail =====
    Antes cada uno era una tarjeta alta, separada, con etiquetas y la dirección de correo, y el comienzo del texto
    salía cortado ("…"). Ahora: fila de 44px con avatar pequeño, nombre, el comienzo del texto en gris y la fecha.
-   Los cerrados seguidos forman una sola tarjeta con una línea fina entre filas. */
+   Cada uno sigue siendo su propia tarjeta (se probó juntarlos en una sola; el usuario prefirió separadas), más
+   pegadas entre sí que las de los correos abiertos. */
 .message:has(> .messageHeader:not(.expanded)) {
+  margin-bottom: 6px;
+  border-radius: 12px;
   /* La lee css/messageHeader.css (dentro del shadow DOM del nombre) para ocultar la dirección de correo */
   --tm-correo-cerrado: none;
 }
@@ -235,18 +238,4 @@
 
 .messageHeader:not(.expanded) .snippet {
   margin-inline-start: 4px;
-}
-
-/* Cerrados seguidos: sin espacio entre ellos, esquinas redondeadas solo arriba del primero y abajo del último */
-.message:has(> .messageHeader:not(.expanded)):has(+ .message > .messageHeader:not(.expanded)) {
-  margin-bottom: 0;
-  border-bottom-width: 0;
-  border-end-start-radius: 0;
-  border-end-end-radius: 0;
-}
-
-.message:has(> .messageHeader:not(.expanded)) + .message:has(> .messageHeader:not(.expanded)) {
-  border-start-start-radius: 0;
-  border-start-end-radius: 0;
-  border-top-color: color-mix(in srgb, var(--border-color) 55%, transparent);
 }

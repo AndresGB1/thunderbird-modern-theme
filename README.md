@@ -56,7 +56,7 @@ Not affiliated with Mozilla, MZLA (Thunderbird) or Google.
 - Tags as small chips (their **x** shows on hover); Gmail's "Importante" tag gets Gmail's yellow arrow and no **x**,
   because removing it there would only remove it in Thunderbird.
 - Collapsed messages in a thread as compact webmail-style rows: small avatar, name, the start of the text and the
-  date, without tags or the email address. Consecutive collapsed messages form a single card.
+  date, without tags or the email address, each in its own card, closer together.
 - The open message's buttons (reply, reply all, forward, details, more, the paperclip) with the same colorful
   Phosphor icons, in round buttons.
 
