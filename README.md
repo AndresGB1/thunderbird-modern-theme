@@ -189,24 +189,39 @@ Conversations). You don't need to install anything from this repository again.
 ./llevar.sh
 ```
 
-It leaves a `Thunderbird-perfil-YYYY-MM-DD.zip` file in Documents. It doesn't include the local
-copy of IMAP mail (it's large and downloads again from the server by itself), so it's usually small.
+It leaves a `Thunderbird-perfil-YYYY-MM-DD.zip` file in Documents, with the profile in a `perfil/`
+folder and an installer for Macs. It doesn't include the local copy of IMAP mail (it's large and
+downloads again from the server by itself), so it's usually small.
 
 > The .zip holds your passwords and access to your mail: move it with a USB drive or a private
 > folder, don't share it, and delete it when you're done.
 
-**On the new computer** (Mac, Windows or Linux):
+**On another Mac:** unzip the file (double-click it) and, in the folder that comes out,
+double-click **Instalar en este Mac.command**. Nothing else is needed:
+
+- it downloads and installs the latest Thunderbird from mozilla.org if it isn't installed;
+- it copies the profile to `~/Library/Thunderbird` and sets it as the one Thunderbird opens
+  (earlier `profiles.ini` and `installs.ini` are kept as `.antes-DATE` backups);
+- if the .zip carries a custom app icon (`icono/*.icns`, see `llevar.sh`), it applies it;
+- it opens Thunderbird.
+
+If macOS won't open the installer (it happens when the .zip came through AirDrop or a download),
+run it from Terminal: `bash "Instalar en este Mac.command"`.
+
+**On Windows or Linux:**
 
 1. Install Thunderbird, open it and close the account wizard without creating anything.
-2. Unzip the file into a folder you won't move (for example `Documents/Thunderbird-profile`).
+2. Unzip the file and move its `perfil` folder somewhere you won't move it from (for example
+   `Documents/Thunderbird-profile`).
 3. In Thunderbird: *Help → Troubleshooting Information*, and on that page open **about:profiles**
    (the "Profiles" link).
 4. **Create a New Profile → Next →** give it a name, click **Choose Folder…**, pick the folder from
    step 2 and click **Finish**.
 5. On the new profile click **Set as default profile**, then **Restart normally…**
 
-Thunderbird opens with everything as before and starts downloading mail. If it asks for your
-password or to sign in with Google, do it once.
+Either way, Thunderbird opens with everything as before and starts downloading mail. If it asks
+for your password or to sign in with Google, do it once. Then delete the .zip and the unzipped
+folder.
 
 On Windows, to *create* the .zip without the script: *Help → Troubleshooting Information → Profile
 Folder → Open Folder*, close Thunderbird and compress that folder (you can leave out `ImapMail` and

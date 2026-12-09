@@ -201,24 +201,39 @@ contraseñas, los ajustes, el tema, los colores de las carpetas, los paneles y l
 ./llevar.sh
 ```
 
-Deja en Documentos un archivo `Thunderbird-perfil-AAAA-MM-DD.zip`. No incluye la copia local de los
-correos IMAP (pesa mucho y se vuelve a descargar sola del servidor), así que suele quedar pequeño.
+Deja en Documentos un archivo `Thunderbird-perfil-AAAA-MM-DD.zip`, con el perfil en una carpeta
+`perfil/` y un instalador para Mac. No incluye la copia local de los correos IMAP (pesa mucho y se
+vuelve a descargar sola del servidor), así que suele quedar pequeño.
 
 > El .zip lleva tus contraseñas y el acceso a tu correo: pásalo por una memoria USB o una carpeta
 > privada, no lo compartas, y bórralo cuando termines.
 
-**En el computador nuevo** (Mac, Windows o Linux):
+**En otro Mac:** descomprime el .zip (doble clic) y, en la carpeta que sale, haz doble clic en
+**Instalar en este Mac.command**. No hace falta nada más:
+
+- si Thunderbird no está instalado, baja la última versión de mozilla.org y lo instala;
+- copia el perfil a `~/Library/Thunderbird` y lo deja como el que abre Thunderbird (los
+  `profiles.ini` e `installs.ini` que hubiera quedan respaldados como `.antes-FECHA`);
+- si el .zip trae un ícono propio para la app (`icono/*.icns`, ver `llevar.sh`), se lo pone;
+- abre Thunderbird.
+
+Si macOS no deja abrir el instalador (pasa cuando el .zip llegó por AirDrop o descarga), córrelo
+desde la Terminal: `bash "Instalar en este Mac.command"`.
+
+**En Windows o Linux:**
 
 1. Instala Thunderbird, ábrelo y cierra el asistente de cuenta sin crear nada.
-2. Descomprime el .zip en una carpeta que no vayas a mover (por ejemplo `Documentos/Thunderbird-perfil`).
+2. Descomprime el .zip y deja su carpeta `perfil` en un lugar que no vayas a mover (por ejemplo
+   `Documentos/Thunderbird-perfil`).
 3. En Thunderbird: *Ayuda → Información para solucionar problemas*, y en esa página abre
    **about:profiles** (enlace "Perfiles").
 4. **Crear un perfil nuevo → Siguiente →** ponle un nombre, pulsa **Elegir carpeta…**, escoge la
    carpeta del paso 2 y **Finalizar**.
 5. En el perfil nuevo pulsa **Establecer como perfil predeterminado** y luego **Reiniciar normalmente…**
 
-Thunderbird abre con todo igual y empieza a bajar los correos. Si te pide la contraseña o iniciar
-sesión con Google, hazlo una vez.
+En los dos casos Thunderbird abre con todo igual y empieza a bajar los correos. Si te pide la
+contraseña o iniciar sesión con Google, hazlo una vez. Después borra el .zip y la carpeta
+descomprimida.
 
 En Windows, para *crear* el .zip sin el script: *Ayuda → Información para solucionar problemas →
 Carpeta de perfil → Abrir carpeta*, cierra Thunderbird y comprime esa carpeta (puedes dejar fuera
