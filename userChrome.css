@@ -135,6 +135,22 @@ unified-toolbar,
   padding-inline-start: 16px !important;
 }
 
+/* Botón "Filtro rápido": sin la rayita gris de la izquierda (el indicador de encendido de Thunderbird, que
+   apagado se veía como un elemento vacío). Encendido se nota porque se abre la barra de filtros, y el botón
+   queda con un fondo suave del color de acento. */
+#threadPaneQuickFilterButton {
+  --button-pressed-indicator-padding: 0px;
+}
+
+#threadPaneQuickFilterButton::before {
+  display: none !important;
+}
+
+#threadPaneQuickFilterButton[aria-pressed="true"] {
+  background-color: color-mix(in srgb, AccentColor 14%, transparent) !important;
+  color: AccentColor !important;
+}
+
 /* ---------------------------------------------------------------------
    Buscador global (arriba) y filtro de mensajes: tipo "píldora"
    --------------------------------------------------------------------- */
@@ -783,6 +799,17 @@ global-search-bar .kbd-container kbd:last-of-type {
   font-weight: normal !important;
 }
 
+/* El asunto empezaba 3px más a la derecha que el remitente: Thunderbird le pone ese margen y, además, la
+   fila del asunto deja antes una columna para el botón de hilo (solo se ve en los hilos con respuestas,
+   filas .children) con 3px de separación aunque esté vacía. Alineados con el remitente. */
+#threadTree[rows="thread-card"] .thread-card-subject-container {
+  padding-inline-start: 0 !important;
+}
+
+#threadTree[rows="thread-card"] .card-layout:not(.children) .thread-card-subject-container {
+  margin-inline-start: calc(-1 * var(--thread-card-content-gap)) !important;
+}
+
 /* Un poco más de aire entre filas */
 #folderTree li > .container {
   min-block-size: 30px !important;
@@ -910,17 +937,25 @@ button.tab-close-button {
 }
 
 /* ---------------------------------------------------------------------
-   Ventana de redacción (Escribir / Responder / Reenviar), al estilo Gmail:
-   todo blanco, campos sin cajas (solo una línea abajo), "Enviar" azul en
-   píldora y la barra de formato como una píldora gris clara.
+   Ventana de redacción (Escribir / Responder / Reenviar), al estilo de la
+   tarjeta "Mensaje nuevo" de Gmail: franja de arriba gris azulada, campos
+   blancos sin cajas con una línea gris fina que cruza toda la fila,
+   "Enviar" azul en píldora y la barra de formato como una píldora gris clara.
+   (El complemento cita-gmail/ la abre como tarjeta abajo a la derecha.)
    --------------------------------------------------------------------- */
-#compose-toolbox,
-#compose-toolbox > toolbar,
 #MsgHeadersToolbar,
 #FormatToolbox,
 #messageArea,
 #attachmentArea {
   background-color: var(--g-surface) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* Franja de arriba (título y botones) del gris azulado del encabezado "Mensaje nuevo" de Gmail */
+#compose-toolbox,
+#compose-toolbox > toolbar {
+  background-color: light-dark(#f2f6fc, #2b2d31) !important;
   background-image: none !important;
   box-shadow: none !important;
 }
@@ -981,13 +1016,71 @@ button.tab-close-button {
   stroke: currentColor !important;
 }
 
-/* Encabezado (Remitente, Para, Asunto): con aire a los lados */
+/* Encabezado (Remitente, Para, Asunto) como en Gmail: filas sin espacio entre ellas, la del remitente
+   de 34px y sin línea, las de Para/Cc/Cco y Asunto de 40px con una línea gris fina abajo que cruza toda la
+   fila (bajo la palabra y el campo), y las palabras a la izquierda. */
 #MsgHeadersToolbar {
-  padding: 2px 16px 6px 4px !important;
+  position: relative;
+  padding: 4px 16px 0 0 !important;
+}
+
+/* La primera columna (la X para quitar Cc/Cco, que sale al pasar el mouse) de 20px: hace de margen */
+.aw-firstColBox {
+  padding: 0 !important;
+  inline-size: 20px !important;
+}
+
+#top-gradient-box,
+.address-row:not(.hidden),
+#subject-box {
+  min-block-size: 40px !important;
+  align-items: center !important;
+  margin-block: 0 !important;
+  margin-inline-end: 0 !important;
+}
+
+#top-gradient-box {
+  min-block-size: 34px !important;
+}
+
+#recipientsContainer {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* La línea es un fondo de 1px (y no un borde) para que empiece en la palabra y no en la columna de la X */
+.address-row:not(.hidden),
+#subject-box {
+  background-image: linear-gradient(var(--g-divider), var(--g-divider)) !important;
+  background-size: calc(100% - 20px) 1px !important;
+  background-position: right bottom !important;
+  background-repeat: no-repeat !important;
+}
+
+#identityLabel-box,
+.address-label-container,
+#subjectLabel-box {
+  align-items: center !important;
+  margin: 0 !important;
+  padding-inline-end: 8px !important;
+}
+
+/* Thunderbird las alinea a la derecha con pack="end", con !important en sus estilos internos (que siempre
+   ganan): un margen automático a la derecha las lleva a la izquierda igual. */
+#identityLabel,
+.address-label-container label,
+#subjectLabel {
+  text-align: start !important;
+  margin: 0 !important;
+  margin-inline-end: auto !important;
 }
 
 #identityLabel,
-.address-label-container label,
+.address-label-container label {
+  color: light-dark(#444746, #c4c7c5) !important;
+}
+
+/* "Asunto" más claro, como el texto de ejemplo del campo en Gmail */
 #subjectLabel {
   color: var(--g-text-soft) !important;
 }
@@ -996,31 +1089,44 @@ button.tab-close-button {
   background-color: transparent !important;
   border-color: transparent !important;
   color: var(--g-text) !important;
+  margin-inline-start: 0 !important;
+}
+
+/* "Cc Cco" a la derecha de la fila "Para", como en Gmail (Thunderbird los pone en la fila del remitente):
+   4px de margen + 34px de la fila del remitente = donde empieza la fila "Para". Sin la rayita de antes. */
+#extraAddressRowsArea {
+  position: absolute;
+  inset-inline-end: 16px;
+  inset-block-start: 38px;
+  block-size: 40px;
+}
+
+#extraAddressRowsArea::before {
+  display: none !important;
+}
+
+#toAddrContainer {
+  padding-inline-end: 110px !important;
 }
 
 #msgIdentity:hover {
   background-color: var(--g-nav-hover) !important;
 }
 
-/* Campos sin caja: solo una línea fina abajo, azul al escribir */
+/* Campos sin caja ni línea propia (la línea es la de la fila) */
 .address-container,
 #msgSubject {
   background-color: transparent !important;
   border: none !important;
-  border-block-end: 1px solid var(--g-divider) !important;
   border-radius: 0 !important;
   outline: none !important;
   box-shadow: none !important;
-}
-
-.address-container[focused="true"],
-#msgSubject:focus {
-  border-block-end-color: light-dark(#0b57d0, #a8c7fa) !important;
+  margin-inline-start: 0 !important;
 }
 
 #msgSubject {
-  min-block-size: 32px !important;
-  padding-inline-start: 2px !important;
+  min-block-size: 0 !important;
+  padding-inline-start: 0 !important;
   font-size: 1.05em !important;
 }
 

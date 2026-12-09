@@ -26,12 +26,14 @@ No está afiliado a Mozilla, a MZLA (Thunderbird) ni a Google.
 - Buscador de arriba al estilo macOS: lupa a la izquierda, gris neutro, el color de acento del sistema al hacer clic y
   el atajo ⌘K como una fichita.
 - Botones de filtro rápido y barra de la izquierda (Correo, Contactos, Calendario, Tareas, Chat, Ajustes) con iconos de dos
-  tonos y de colores ([Phosphor](https://phosphoricons.com), duotone), y sin las rayitas grises de activado.
+  tonos y de colores ([Phosphor](https://phosphoricons.com), duotone), y sin las rayitas grises de activado (tampoco
+  en el botón "Filtro rápido" de la lista).
 - Botón "Nuevo mensaje" en píldora, carpetas con iconos grises y etiquetas de colores.
 - Estrella a la izquierda de cada correo, junto a una marca de importante como la de Gmail (solo el contorno;
   amarilla cuando el complemento de más abajo encuentra que el correo es importante, y con clic para marcarlo o
   desmarcarlo).
 - Encabezado del mensaje con avatar redondo y más espacio.
+- En cada fila de la lista, el asunto alineado con el remitente (Thunderbird lo empieza unos píxeles más a la derecha).
 - Consejo, como en la captura: ocultar la barra de estado de abajo con *Ver → Barras de herramientas → Barra de
   estado*, y usar tarjetas de dos líneas (botón de opciones de visualización de la lista, *Vista de tarjetas*).
 - Grupos por fecha en la lista ("HOY", "AYER", "LOS ÚLTIMOS 7 DÍAS"…) como subtítulos pequeños, si activas la
@@ -40,7 +42,9 @@ No está afiliado a Mozilla, a MZLA (Thunderbird) ni a Google.
   las respuestas de una conversación; *Ver → Ordenar por → Anidado* lo devuelve como estaba.
 - Citas de respuestas (Gmail, Outlook, Apple Mail) con una barra azul a la izquierda en vez de bloques pesados.
 - Pestañas y barra de dirección de las pestañas web modernas.
-- Ventana de redacción: "Enviar" azul en píldora, campos sin cajas, direcciones como píldoras y barra de formato gris redondeada.
+- Ventana de redacción como la tarjeta "Mensaje nuevo" de Gmail: franja de arriba gris azulada, campos sin cajas con
+  una línea gris fina que cruza toda la fila (las palabras a la izquierda y "Cc Cco" a la derecha de la fila "Para"),
+  "Enviar" azul en píldora, direcciones como píldoras y barra de formato gris redondeada.
   Al responder un correo de texto plano, el mensaje anterior sale con la letra normal y no con letra de máquina de
   escribir.
 - Sin la página de inicio de Thunderbird en el panel de lectura (queda en blanco si no hay un correo abierto).
@@ -63,13 +67,19 @@ No está afiliado a Mozilla, a MZLA (Thunderbird) ni a Google.
   texto y la fecha, sin etiquetas ni dirección de correo, cada uno en su tarjeta y más pegados entre sí.
 - Botones del correo abierto (responder, responder a todos, reenviar, detalles, más y el clip) con los mismos iconos
   de colores de Phosphor, en botones circulares.
+- Abajo de la conversación, botones "Responder", "Responder a todos" y "Reenviar" en píldora como en Gmail, sin los
+  iconos pequeños de encima que hacían lo mismo; el asunto largo de arriba en máximo dos líneas (completo al pasar el
+  mouse), y los enlaces "Reenviar esta conversación – Imprimir esta conversación" pequeños y en gris.
 
 **Complemento opcional: marca de importante de Gmail (`importante-gmail/`)**
 - La marca de importante junto a la estrella se pone amarilla en los correos de la bandeja de entrada que Gmail
   tiene como importantes, actualizada cada pocos minutos.
 - Con un clic en la marca se marca o desmarca el correo como importante en Gmail.
 
-**Complemento opcional: cita plegada en la ventana de redacción (`cita-gmail/`)**
+**Complemento opcional: redactar como en Gmail (`cita-gmail/`)**
+- La ventana de redacción se abre como la tarjeta de Gmail: abajo a la derecha de la ventana principal, encima de
+  ella (sigue siendo una ventana aparte que se puede mover o agrandar; Thunderbird no deja redactar dentro de la
+  ventana principal).
 - Al responder en la ventana de redacción completa, el mensaje anterior queda oculto tras un botón **•••**, como en
   Gmail. Con un clic se muestra o se oculta. Se envía completo igual.
 
@@ -154,7 +164,12 @@ Después, en Thunderbird: *Herramientas → Complementos y temas → ⚙ → Ins
 - La carpeta se busca por su nombre en el idioma de Gmail (Importantes, Important, Wichtig…) dentro de `[Gmail]` o
   `[Google Mail]`.
 
-### Cita plegada en la ventana de redacción (opcional)
+### Redactar como en Gmail (opcional)
+
+Al abrirse una ventana de redacción (mensaje nuevo, respuesta o reenvío), el complemento la pone abajo a la derecha
+de la ventana principal, pegada a su borde de abajo y a 16px del de la derecha, de 740×640 (el tamaño más angosto en
+que cabe la barra de formato de Thunderbird). Si ya hay otras ventanas de redacción abiertas, la nueva va a la
+izquierda de ellas, como las tarjetas de Gmail.
 
 La respuesta rápida de Conversations ya esconde el mensaje anterior tras **•••**; este complemento pequeño hace lo
 mismo en la ventana de redacción completa de Thunderbird (*Responder* desde la barra, o la respuesta abierta en su

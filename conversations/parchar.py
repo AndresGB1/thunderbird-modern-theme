@@ -25,6 +25,8 @@ Qué cambia:
      sin etiquetas ni dirección de correo; cada uno en su tarjeta, más pegadas entre sí.
   9. Botones del correo abierto (responder, responder a todos, reenviar, detalles, más, clip) con los mismos
      iconos duotono de Phosphor de colores, en círculos que se marcan al pasar el mouse.
+ 10. Abajo de la conversación, botones "Responder", "Responder a todos" y "Reenviar" como Gmail (sin los
+     iconos pequeños que repetían lo mismo), asunto largo en máximo dos líneas y enlaces del final en gris.
 
 Cómo funciona: toma el .xpi instalado en el perfil (o la copia original, si ya está parchado),
 aplica los cambios de abajo, quita la firma (Thunderbird no la exige: xpinstall.signatures.required=false),
@@ -405,6 +407,55 @@ REEMPLAZOS = [
         """    head.appendChild(style);
     // [tema-moderno] Para userContent.css: este correo se ve dentro de Conversations.
     iframeDoc.documentElement.classList.add("tm-conversations");
+""",
+    ),
+    # Botón "Reenviar" junto a "Responder" y "Responder a todos", como en Gmail (css/conversation.css oculta
+    # los botones pequeños de abajo del correo que repetían lo mismo).
+    (
+        "content/stub.bundle.js",
+        """          react.createElement("svg-icon", { hash: "reply_all" })
+        )
+    )
+  );
+}
+QuickReply.propTypes = {""",
+        """          react.createElement("svg-icon", { hash: "reply_all" })
+        ),
+      // [tema-moderno] Reenviar, como en Gmail.
+      react.createElement(
+        "div",
+        {
+          role: "button",
+          tabIndex: "0",
+          className: "replyBox forward",
+          onClick: (event) =>
+            Promise.resolve(
+              messageUtils/* messageUtils */.B.forwardMessage(id, event.shiftKey)
+            ).catch(console.error),
+        },
+        react.createElement(
+          "span",
+          null,
+          browser.i18n.getMessage("action.forward")
+        ),
+        " ",
+        react.createElement("svg-icon", { hash: "forward" })
+      )
+    )
+  );
+}
+QuickReply.propTypes = {""",
+    ),
+    # El asunto de arriba se corta en dos líneas (css/conversation.css); completo al pasar el mouse.
+    (
+        "content/833.bundle.js",
+        """    if (name == "subject") {
+      document.title = subjectElement.textContent;
+""",
+        """    if (name == "subject") {
+      document.title = subjectElement.textContent;
+      // [tema-moderno] Asunto completo al pasar el mouse (se ve en máximo dos líneas).
+      subjectElement.title = subjectElement.textContent;
 """,
     ),
     # --- 3. Iconos de adjuntos: más tipos y elección por extensión ---

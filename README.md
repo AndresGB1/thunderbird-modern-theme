@@ -25,11 +25,12 @@ Not affiliated with Mozilla, MZLA (Thunderbird) or Google.
 - macOS-style search box at the top: magnifier on the left, neutral gray, the system accent color when focused, and
   the ⌘K shortcut as a small chip.
 - Quick filter buttons and the left bar (Mail, Contacts, Calendar, Tasks, Chat, Settings) with colorful two-tone icons
-  ([Phosphor](https://phosphoricons.com), duotone), and no gray toggle bars.
+  ([Phosphor](https://phosphoricons.com), duotone), and no gray toggle bars (also on the list's "Quick Filter" button).
 - Pill-shaped "New message" button, gray folder icons and colored tags.
 - Star on the left of each message, next to a Gmail-style importance marker (outlined; yellow when the add-on
   below finds the message important, and clickable to mark or unmark it).
 - Message header with a round avatar and more spacing.
+- In each row of the list, the subject lines up with the sender (Thunderbird starts it a few pixels further right).
 - Tip, as in the screenshot: hide the bottom status bar with *View → Toolbars → Status Bar*, and use two-line
   cards (the list's display options button, *Cards view*).
 - Date groups in the message list ("TODAY", "YESTERDAY", "LAST 7 DAYS"…) as small headings, if you turn on
@@ -38,7 +39,9 @@ Not affiliated with Mozilla, MZLA (Thunderbird) or Google.
   *View → Sort by → Threaded* goes back.
 - Reply quotes (Gmail, Outlook, Apple Mail) shown with a blue bar on the left instead of heavy blocks.
 - Modern tabs and address bar for web tabs.
-- Compose window: blue pill "Send" button, borderless fields, addresses as pills and a rounded gray formatting bar.
+- Compose window like Gmail's "New message" card: a blue-gray top band, borderless fields with a thin gray line across
+  the whole row (labels on the left, "Cc Bcc" on the right of the "To" row), blue pill "Send" button, addresses as
+  pills and a rounded gray formatting bar.
   When replying to a plain-text email, the previous message shows in the normal font instead of a typewriter one.
 - No Thunderbird start page in the reading pane (it stays blank when no message is open).
 
@@ -59,13 +62,18 @@ Not affiliated with Mozilla, MZLA (Thunderbird) or Google.
   date, without tags or the email address, each in its own card, closer together.
 - The open message's buttons (reply, reply all, forward, details, more, the paperclip) with the same colorful
   Phosphor icons, in round buttons.
+- Under the conversation, "Reply", "Reply all" and "Forward" pill buttons as in Gmail, without the small icons above
+  them that did the same; long subjects at the top limited to two lines (full subject on hover); and the "Forward
+  this conversation – Print this conversation" links small and gray.
 
 **Optional add-on: Gmail importance marker (`importante-gmail/`)**
 - The importance marker next to the star turns yellow on Inbox messages that Gmail marks as important, kept in
   sync every few minutes.
 - Click the marker to mark or unmark a message as important in Gmail.
 
-**Optional add-on: folded quote in the compose window (`cita-gmail/`)**
+**Optional add-on: compose like Gmail (`cita-gmail/`)**
+- The compose window opens like Gmail's card: at the bottom right of the main window, on top of it (it is still a
+  separate window that you can move or resize; Thunderbird can't compose inside the main window).
 - When you reply in the full compose window, the previous message is hidden behind a **•••** button, as in Gmail.
   Click it to show or hide it. It is still sent in full.
 
@@ -146,7 +154,11 @@ Then in Thunderbird: *Tools → Add-ons and Themes → ⚙ → Install Add-on Fr
 - The folder is found by its name in Gmail's language (Important, Importantes, Wichtig…) under `[Gmail]` or
   `[Google Mail]`.
 
-### Folded quote in the compose window (optional)
+### Compose like Gmail (optional)
+
+When a compose window opens (new message, reply or forward), the add-on places it at the bottom right of the main
+window, flush with its bottom edge and 16px from its right edge, 740×640 (the narrowest size where Thunderbird's
+formatting bar fits). If other compose windows are open, the new one goes to their left, like Gmail's cards.
 
 The quick reply in Conversations already hides the previous message behind **•••**; this small add-on does the
 same in Thunderbird's full compose window (*Reply* from the toolbar, or opening the reply in its own window).

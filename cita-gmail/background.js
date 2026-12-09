@@ -71,3 +71,42 @@ browser.runtime.onMessage.addListener((mensaje, quien) => {
   }
   return undefined;
 });
+
+// La ventana Escribir como la tarjeta de "Mensaje nuevo" de Gmail: al abrirse se pone abajo a la derecha,
+// encima de la ventana principal (pegada a su borde de abajo, a 16px del de la derecha). Si ya hay otras
+// ventanas Escribir abiertas, la nueva va a la izquierda de ellas, como las tarjetas de Gmail.
+// Sigue siendo una ventana aparte (Thunderbird no deja redactar dentro de la principal): se puede mover o
+// agrandar como cualquier otra. 740px es el ancho mínimo en que cabe la barra de formato de Thunderbird.
+const TARJETA = { ancho: 740, alto: 640, margen: 16, separacion: 12 };
+
+async function ubicarComoTarjeta(ventana) {
+  if (ventana.type !== "messageCompose") {
+    return;
+  }
+  // Se filtra a mano: windows.getLastFocused({ windowTypes: ["normal"] }) devolvía la misma ventana Escribir
+  // (recién enfocada) en vez de la principal.
+  const todas = await browser.windows.getAll();
+  const principales = todas.filter(v => v.type === "normal" && v.state !== "minimized" && v.left != null);
+  const principal = principales.find(v => v.focused) || principales[0];
+  if (!principal) {
+    return;
+  }
+  const otras = todas.filter(v => v.type === "messageCompose" && v.id !== ventana.id).length;
+  const width = Math.min(TARJETA.ancho, principal.width - 2 * TARJETA.margen);
+  const height = Math.min(TARJETA.alto, principal.height - 40);
+  const derecha = principal.left + principal.width - TARJETA.margen;
+  const left = Math.max(
+    principal.left + TARJETA.margen,
+    derecha - width - otras * (width + TARJETA.separacion)
+  );
+  const top = principal.top + principal.height - height;
+  const ubicar = () => browser.windows.update(ventana.id, { left, top, width, height });
+  await ubicar();
+  // Thunderbird recupera el tamaño y la posición guardados de la última ventana Escribir mientras la abre:
+  // se vuelve a ubicar un momento después por si eso pasó después de la primera vez.
+  setTimeout(() => ubicar().catch(() => {}), 400);
+}
+
+browser.windows.onCreated.addListener(ventana => {
+  ubicarComoTarjeta(ventana).catch(console.error);
+});
