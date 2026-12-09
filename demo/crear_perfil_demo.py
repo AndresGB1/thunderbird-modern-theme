@@ -12,6 +12,7 @@ Luego: open -n -a Thunderbird --args -no-remote -profile /ruta/carpeta-nueva
   Gmail real), para que se vea la marca amarilla junto a la estrella. Lista agrupada por fecha.
 - Copia el tema; como la cuenta es POP y no IMAP, en la copia las reglas de la barra de carpetas
   se aplican a "pop3" (en una cuenta de Gmail real se aplican a "imap").
+- Instala "Redactar como Gmail" (cita-gmail/), para la captura de la ventana de redactar.
 """
 import base64
 import json
@@ -19,6 +20,7 @@ import pathlib
 import shutil
 import struct
 import sys
+import zipfile
 import zlib
 from email.message import EmailMessage
 from email.utils import format_datetime, make_msgid
@@ -165,6 +167,8 @@ def main():
         "toolkit.telemetry.reportingpolicy.firstRun": False,
         "app.donation.eoy.version.viewed": 999,
         "mail.uidensity": 1,
+        # Tema claro fijo, como el perfil real: si no, de noche sale oscuro (sigue al Mac).
+        "extensions.activeThemeID": "thunderbird-compact-light@mozilla.org",
         "mail.threadpane.cardsview.rowcount": 2,
         "mail.addressDisplayFormat": 2,
         "mailnews.default_view_flags": 64,
@@ -249,9 +253,13 @@ def main():
     (perfil / "chrome" / "userChrome.css").write_text(css, encoding="utf-8")
     shutil.copy(RAIZ / "userContent.css", perfil / "chrome" / "userContent.css")
 
+    (perfil / "extensions").mkdir()
     if len(sys.argv) > 2:
-        (perfil / "extensions").mkdir()
         shutil.copy(sys.argv[2], perfil / "extensions" / "gconversation@xulforum.org.xpi")
+    # "Redactar como Gmail" (cita-gmail/): la ventana de redactar como tarjeta y la cita plegable.
+    with zipfile.ZipFile(perfil / "extensions" / "cita-gmail@thunderbird-tema.xpi", "w") as xpi:
+        for nombre in ["manifest.json", "background.js", "cita.js"]:
+            xpi.write(RAIZ / "cita-gmail" / nombre, nombre)
 
     print(f"Perfil de demostración creado en {perfil}")
 

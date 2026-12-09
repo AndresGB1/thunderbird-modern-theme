@@ -10,9 +10,9 @@ Not affiliated with Mozilla, MZLA (Thunderbird) or Google.
 
 ![Thunderbird on macOS with the theme: inbox grouped by date and a conversation with attachments](capturas/mac.jpg)
 
-| Quick reply with format and attach buttons | Compose window |
+| Quick reply with format and attach buttons | Compose window as a Gmail-style card |
 | --- | --- |
-| ![Quick reply](capturas/2-respuesta-rapida.jpg) | ![Compose window](capturas/3-ventana-de-redaccion.jpg) |
+| ![Quick reply](capturas/2-respuesta-rapida.jpg) | ![Compose window as a card over the main window](capturas/3-ventana-de-redaccion.jpg) |
 
 *Screenshots use a demo profile with made-up names and addresses
 ([`demo/crear_perfil_demo.py`](demo/crear_perfil_demo.py)), on a Thunderbird in Spanish.*

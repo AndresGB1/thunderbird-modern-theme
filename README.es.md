@@ -11,9 +11,9 @@ No está afiliado a Mozilla, a MZLA (Thunderbird) ni a Google.
 
 ![Thunderbird en macOS con el tema: bandeja agrupada por fecha y una conversación con adjuntos](capturas/mac.jpg)
 
-| Respuesta rápida con botones de formato y adjuntar | Ventana de redacción |
+| Respuesta rápida con botones de formato y adjuntar | Ventana de redacción como tarjeta, al estilo Gmail |
 | --- | --- |
-| ![Respuesta rápida](capturas/2-respuesta-rapida.jpg) | ![Ventana de redacción](capturas/3-ventana-de-redaccion.jpg) |
+| ![Respuesta rápida](capturas/2-respuesta-rapida.jpg) | ![Ventana de redacción como tarjeta sobre la ventana principal](capturas/3-ventana-de-redaccion.jpg) |
 
 *Las capturas usan un perfil de demostración con nombres y correos inventados
 ([`demo/crear_perfil_demo.py`](demo/crear_perfil_demo.py)).*

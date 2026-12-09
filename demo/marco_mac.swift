@@ -82,7 +82,9 @@ for (centro, radio, hex, alfa) in [
 }
 
 let marco = CGRect(x: margen, y: margen, width: Double(anchoVentana), height: Double(altoVentana))
-let radio = 16.0 * s
+// Radio de las esquinas de las ventanas de macOS 26/27 (medido en las capturas: unos 20 puntos).
+// Con menos se cuelan pedacitos del escritorio en las esquinas.
+let radio = 20.0 * s
 let forma = CGPath(roundedRect: marco, cornerWidth: radio, cornerHeight: radio, transform: nil)
 
 // Sombra grande y difusa, y otra corta más oscura, como las ventanas de macOS
