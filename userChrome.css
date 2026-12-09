@@ -772,6 +772,17 @@ global-search-bar .kbd-container kbd:last-of-type {
   stroke: #e2a300 !important;
 }
 
+/* Importantes y Todos sin contador de no leídos ni negrita: en Gmail son vistas de la cuenta, así que sus no
+   leídos son los mismos de la bandeja y de las etiquetas, contados otra vez (pedido: "no tiene sentido ver 7 en
+   importantes y en bandeja de entrada ni uno"). Se reconocen igual que arriba, por el final del id
+   (variantes de "/[Gmail]/Importantes", "Important", "Todos" y "All%20Mail": en la URI el espacio va como %20). */
+#folderTree li[data-server-type="imap"] li:is([id$="L1tHbWFpbF0vSW1wb3J0YW50ZXM="], [id$="W0dtYWlsXS9JbXBvcnRhbnRlcw=="], [id$="R21haWxdL0ltcG9ydGFudGVz"], [id$="L1tHbWFpbF0vSW1wb3J0YW50"], [id$="W0dtYWlsXS9JbXBvcnRhbnQ="], [id$="R21haWxdL0ltcG9ydGFudA=="], [id$="L1tHbWFpbF0vVG9kb3M="], [id$="W0dtYWlsXS9Ub2Rvcw=="], [id$="R21haWxdL1RvZG9z"], [id$="L1tHbWFpbF0vQWxsJTIwTWFpbA=="], [id$="W0dtYWlsXS9BbGwlMjBNYWls"], [id$="R21haWxdL0FsbCUyME1haWw="]) > .container > .folder-count-badge.unread-count {
+  display: none !important;
+}
+#folderTree li[data-server-type="imap"] li:is([id$="L1tHbWFpbF0vSW1wb3J0YW50ZXM="], [id$="W0dtYWlsXS9JbXBvcnRhbnRlcw=="], [id$="R21haWxdL0ltcG9ydGFudGVz"], [id$="L1tHbWFpbF0vSW1wb3J0YW50"], [id$="W0dtYWlsXS9JbXBvcnRhbnQ="], [id$="R21haWxdL0ltcG9ydGFudA=="], [id$="L1tHbWFpbF0vVG9kb3M="], [id$="W0dtYWlsXS9Ub2Rvcw=="], [id$="R21haWxdL1RvZG9z"], [id$="L1tHbWFpbF0vQWxsJTIwTWFpbA=="], [id$="W0dtYWlsXS9BbGwlMjBNYWls"], [id$="R21haWxdL0FsbCUyME1haWw="]) > .container > .name {
+  font-weight: normal !important;
+}
+
 /* Un poco más de aire entre filas */
 #folderTree li > .container {
   min-block-size: 30px !important;
