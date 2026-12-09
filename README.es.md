@@ -23,6 +23,8 @@ No está afiliado a Mozilla, a MZLA (Thunderbird) ni a Google.
 **Tema (`userChrome.css`, `userContent.css`)**
 - Lista de mensajes, barra lateral y buscador con esquinas redondeadas y colores suaves. La lista y el mensaje
   abierto forman una sola tarjeta blanca con las esquinas de arriba redondeadas, separada de la barra lateral.
+- Buscador de arriba al estilo macOS: lupa a la izquierda, gris neutro, el color de acento del sistema al hacer clic y
+  el atajo ⌘K como una fichita.
 - Botones de filtro rápido y barra de la izquierda (Correo, Contactos, Calendario, Tareas, Chat, Ajustes) con iconos de dos
   tonos y de colores ([Phosphor](https://phosphoricons.com), duotone), y sin las rayitas grises de activado.
 - Botón "Nuevo mensaje" en píldora, carpetas con iconos grises y etiquetas de colores.

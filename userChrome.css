@@ -150,8 +150,68 @@ search-bar,
   --focus-outline-color: transparent !important;
 }
 
+/* Buscador de arriba, más tipo Apple: lupa a la izquierda, más aire antes del texto, gris neutro,
+   anillo del color de acento del Mac al hacer clic, y el atajo ⌘K como una fichita suave a la derecha.
+   La barra está en un shadow DOM: se cambia con sus variables, con un ::before en el elemento (la lupa)
+   y con el texto "Buscar… ⌘ K", que sí está en el DOM normal (span.kbd-container). */
 global-search-bar {
-  min-block-size: 40px !important;
+  position: relative;
+  block-size: 36px !important;
+  min-block-size: 36px !important;
+  /* Thunderbird usa --search-padding para el margen izquierdo de lo que se escribe Y para el alto de la barra
+     (alto = 1.2em + 2 × el valor). min(34px, 30%): a lo ancho el 30% es del ancho de la barra, así que da 34px
+     (después de la lupa); a lo alto es el 30% de los 36px de la barra, unos 11px. */
+  --search-padding: min(34px, 30%) !important;
+  --search-buttons-padding: 12px !important;  /* la lupa de la derecha se quita */
+  --search-button-show: none !important;
+  --search-bar-background: light-dark(rgba(118, 118, 128, 0.12), rgba(118, 118, 128, 0.24)) !important;
+  --search-bar-focus-background: light-dark(#ffffff, #1c1c1e) !important;
+  --focus-outline-color: color-mix(in srgb, AccentColor 45%, transparent) !important;
+  --search-outline-offset: 0px !important;
+  --search-field-placeholder: light-dark(rgba(60, 60, 67, 0.6), rgba(235, 235, 245, 0.6)) !important;
+}
+
+global-search-bar::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset-inline-start: 14px;
+  inset-block-start: 50%;
+  inline-size: 14px;
+  block-size: 14px;
+  translate: 0 -50%;
+  pointer-events: none;
+  background-color: var(--search-field-placeholder);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Ccircle cx='112' cy='112' r='80' fill='none' stroke='black' stroke-width='22'/%3E%3Cline x1='169' y1='169' x2='224' y2='224' stroke='black' stroke-linecap='round' stroke-width='22'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* "Buscar…" alineado con lo que se escribe (Thunderbird lo pone a 1ch del borde) */
+global-search-bar .kbd-container {
+  gap: 0 !important;
+  padding-inline-start: calc(36px - 1ch) !important;
+}
+
+/* ⌘ y K juntas en una sola fichita gris, a la derecha */
+global-search-bar .kbd-container kbd {
+  border: none !important;
+  border-radius: 0 !important;
+  background-color: color-mix(in srgb, currentColor 9%, transparent) !important;
+  font: 500 11px/1 -apple-system, BlinkMacSystemFont, sans-serif !important;
+  text-transform: none !important;
+  padding: 3px 1px !important;
+}
+
+global-search-bar .kbd-container kbd:first-of-type {
+  margin-inline-start: auto !important;
+  padding-inline-start: 6px !important;
+  border-start-start-radius: 6px !important;
+  border-end-start-radius: 6px !important;
+}
+
+global-search-bar .kbd-container kbd:last-of-type {
+  padding-inline-end: 6px !important;
+  border-start-end-radius: 6px !important;
+  border-end-end-radius: 6px !important;
 }
 
 /* ---------------------------------------------------------------------

@@ -22,6 +22,8 @@ Not affiliated with Mozilla, MZLA (Thunderbird) or Google.
 **Theme (`userChrome.css`, `userContent.css`)**
 - Message list, sidebar and search box with rounded corners and soft colors. The list and the open message form
   one white card with rounded top corners, set apart from the sidebar.
+- macOS-style search box at the top: magnifier on the left, neutral gray, the system accent color when focused, and
+  the ⌘K shortcut as a small chip.
 - Quick filter buttons and the left bar (Mail, Contacts, Calendar, Tasks, Chat, Settings) with colorful two-tone icons
   ([Phosphor](https://phosphoricons.com), duotone), and no gray toggle bars.
 - Pill-shaped "New message" button, gray folder icons and colored tags.
