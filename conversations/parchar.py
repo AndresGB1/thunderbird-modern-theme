@@ -18,7 +18,9 @@ Qué cambia:
      Phosphor (los mismos de la barra de filtros del tema) en vez de los rellenos del complemento.
   5. Los correos más anchos que el panel (facturas, boletines) se achican para que quepan, en vez de quedar
      cortados a la derecha.
-  6. El alto de cada correo se ajusta a su contenido real: ya no queda un espacio en blanco grande debajo.
+  6. El alto de cada correo se mide por el fondo real de su contenido: sale completo de una vez, sin cortarse con
+     una barra por dentro, sin crecer por pedazos y sin espacio en blanco debajo (también correos cuyo HTML pide
+     alto 100 %).
   7. Encabezado del correo abierto en dos líneas, como Gmail (nombre y correo arriba, "para ..." abajo) y
      etiquetas como fichas pequeñas; la de "Importante" (de Gmail) sin la "x" (quitarla ahí no cambia Gmail).
   8. Correos cerrados del hilo como filas compactas de Gmail: avatar pequeño, nombre, comienzo del texto y fecha,
@@ -31,6 +33,8 @@ Qué cambia:
      etiquetas de la conversación al lado (ya no dentro del correo) y los botones imprimir y abrir aparte a la
      derecha (el enlace "Imprimir esta conversación" de abajo se quitó); "para mí" en vez de
      "para Yo <correo>".
+ 12. Al abrir un correo largo, la conversación se desplaza teniendo en cuenta el alto real de la barra de arriba
+     (el complemento suponía 44 px), así la fila del remitente no queda tapada.
 
 Cómo funciona: toma el .xpi instalado en el perfil (o la copia original, si ya está parchado),
 aplica los cambios de abajo, quita la firma (Thunderbird no la exige: xpinstall.signatures.required=false),
@@ -318,9 +322,14 @@ REEMPLAZOS = [
   // [tema-moderno] Solo lo que se escribió en el cuadro.
   #rawBody() {""",
     ),
-    # --- Alto del cuerpo: se vuelve a medir un poco después de cargar ---
-    # Conversations mide el alto del correo una sola vez al cargar; en correos con tablas o
-    # imágenes incrustadas que terminan de acomodarse después, el cuerpo se veía cortado.
+    # --- Alto del cuerpo: se vuelve a medir cuando termina de cargar cada imagen o letra ---
+    # Conversations mide el alto del correo una sola vez, al cargar. Hay correos (facturas con imágenes o
+    # letras que llegan después) que siguen creciendo: el cuerpo se veía cortado, con una barra de
+    # desplazamiento por dentro, y antes solo se arreglaba con medidas a ciegas a los 0,3, 1 y 2,5 s (el
+    # correo se veía crecer por saltos). Ahora se mide justo cuando termina de cargar cada imagen o letra,
+    # y las medidas a ciegas quedan de respaldo. OJO: no usar ResizeObserver. En correos cuyo contenido
+    # mide "100 % del alto" (como la cabecera gris de algunas facturas electrónicas), cada medida cambia el
+    # tamaño del contenido, eso avisa otra vez, y el correo crece sin parar (bloque gris enorme).
     (
         "content/stub.bundle.js",
         """    // TODO: Handle BIDI
@@ -330,60 +339,32 @@ REEMPLAZOS = [
         """    // TODO: Handle BIDI
 
     this.adjustHeight();
-    // [tema-moderno] Volver a medir cuando el contenido termina de acomodarse.
-    for (let espera of [300, 1000, 2500]) {
-      setTimeout(() => {
-        if (this.iframe?.contentDocument?.documentElement) {
-          this.adjustHeight();
+    // [tema-moderno] Volver a medir cuando termine de cargar cada imagen o letra del correo.
+    const docCorreo = this.iframe?.contentDocument;
+    if (docCorreo?.documentElement) {
+      let pendiente = false;
+      // Tope de seguridad: nunca más de 40 medidas por correo.
+      let medidas = 0;
+      const remedir = () => {
+        if (pendiente || ++medidas > 40) {
+          return;
         }
-      }, espera);
+        pendiente = true;
+        window.requestAnimationFrame(() => {
+          pendiente = false;
+          if (this.iframe?.contentDocument === docCorreo) {
+            this.adjustHeight();
+          }
+        });
+      };
+      // Imágenes que terminan de cargar ("load" no sube, pero se oye en fase de captura) y letras web.
+      docCorreo.addEventListener("load", remedir, true);
+      docCorreo.fonts?.addEventListener("loadingdone", remedir);
+      // Respaldo, por si el aviso no llega: las mismas medidas que antes. Si el alto ya es el correcto, no cambia nada.
+      for (const espera of [300, 1000, 2500]) {
+        setTimeout(remedir, espera);
+      }
     }
-""",
-    ),
-    # Correos más anchos que el panel (facturas, boletines con ancho fijo): se achican para que quepan
-    # en vez de quedar cortados a la derecha. Nunca a menos de 60 %.
-    (
-        "content/stub.bundle.js",
-        "      const scrollHeight = iframeDoc.documentElement.scrollHeight + 3;\n",
-        """      // [tema-moderno] Si el correo es más ancho que el panel, achicarlo para que quepa.
-      const cuerpo = iframeDoc.body;
-      if (cuerpo) {
-        cuerpo.style.zoom = "";
-        const anchoPanel = parseInt(window.getComputedStyle(this.iframe).width);
-        const anchoCorreo = Math.max(
-          cuerpo.scrollWidth,
-          iframeDoc.documentElement.scrollWidth
-        );
-        if (anchoPanel > 0 && anchoCorreo > anchoPanel + 2) {
-          cuerpo.style.zoom = String(Math.max(0.6, anchoPanel / anchoCorreo));
-        }
-      }
-      const scrollHeight = iframeDoc.documentElement.scrollHeight + 3;
-""",
-    ),
-    # El alto del correo se mide con documentElement.scrollHeight, que nunca es menor que el alto que
-    # ya tiene el marco: si el marco quedó alto una vez (por ejemplo, si se midió antes de que el texto
-    # tuviera su ancho final), no volvía a achicarse y quedaba un espacio en blanco grande debajo del
-    # correo. Se mide con el marco bajito (como hace el complemento al empezar a cargar) y se repone el
-    # desplazamiento de la conversación, para que no salte si el alto queda igual.
-    (
-        "content/stub.bundle.js",
-        """      const scrollHeight = iframeDoc.documentElement.scrollHeight + 3;
-      this.iframe.style.height = scrollHeight + "px";
-""",
-        """      // [tema-moderno] Medir con el marco bajito (scrollHeight no baja del alto actual del marco).
-      const desplazados = [];
-      for (let el = this.iframe.parentElement; el; el = el.parentElement) {
-        if (el.scrollTop) {
-          desplazados.push([el, el.scrollTop]);
-        }
-      }
-      this.iframe.style.height = "20px";
-      const scrollHeight = iframeDoc.documentElement.scrollHeight + 3;
-      this.iframe.style.height = scrollHeight + "px";
-      for (const [el, y] of desplazados) {
-        el.scrollTop = y;
-      }
 """,
     ),
     # Encabezado del correo abierto en dos líneas, como Gmail: nombre y correo arriba, "para ..." abajo.
@@ -576,6 +557,131 @@ QuickReply.propTypes = {""",
     );
   }
 """,
+    ),
+    # --- Medida del alto del correo (reemplaza la del complemento) ---
+    # El complemento medía documentElement.scrollHeight con el marco a su alto actual. Eso falla en
+    # correos cuyo html/body piden "height: 100 %" (algunas facturas electrónicas, por ejemplo): el body mide
+    # lo mismo que el marco y, como trae overflow-x:hidden, se vuelve una caja con barra de desplazamiento
+    # propia. Cada medida daba "el alto que ya tenía + 19 px": el correo salía cortado, con una barra por
+    # dentro, y crecía por pedazos con cada nueva medida (o sin fin, si se mide cada vez que cambia).
+    # Visto con un registro (dump) en el Thunderbird real: 39 → 97 → 155 → 213 → 271 px. Además, poner el
+    # marco a 20 px para medir no achicaba la ventana del correo (seguía midiendo con el alto anterior).
+    # Ahora:
+    #  1. html y body del correo se ponen con alto automático y sin caja de desplazamiento propia.
+    #  2. Si el correo es más ancho que el panel, se achica con zoom para que quepa (nunca a menos de 60 %).
+    #  3. El alto es el fondo real del contenido (el borde de abajo del body y de sus hijos), que no
+    #     depende del alto del marco. Se mide igual con el marco bajito (con el contenedor sostenido para
+    #     que la conversación no salte), por si algún hijo depende del alto (tablas al 100 % en modo
+    #     antiguo).
+    #  4. Solo si de verdad queda desplazamiento horizontal se deja espacio para su barra.
+    (
+        "content/stub.bundle.js",
+        """      const scrollHeight = iframeDoc.documentElement.scrollHeight + 3;
+      this.iframe.style.height = scrollHeight + "px";
+
+      // So now we might overflow horizontally, which causes a horizontal
+      // scrollbar to appear, which narrows the vertical height available,
+      // which causes a vertical scrollbar to appear.
+      let iframeStyle = window.getComputedStyle(this.iframe);
+      let iframeExternalWidth = parseInt(iframeStyle.width);
+      // 20px is a completely arbitrary default value which I hope is
+      // greater
+      if (iframeDoc.body.scrollWidth > iframeExternalWidth) {
+        this.iframe.style.height =
+          iframeDoc.documentElement.scrollHeight + 23 + "px";
+      }
+    };
+""",
+        """      // [tema-moderno] Medida propia del alto (ver conversations/parchar.py).
+      const raiz = iframeDoc.documentElement;
+      const cuerpo = iframeDoc.body;
+      const v = iframeDoc.defaultView;
+      if (!cuerpo || !v) {
+        this.iframe.style.height = raiz.scrollHeight + 3 + "px";
+        return;
+      }
+      // 1. html y body con alto automático y sin caja de desplazamiento propia.
+      for (const el of [raiz, cuerpo]) {
+        el.style.setProperty("height", "auto", "important");
+        el.style.setProperty("min-height", "0", "important");
+        el.style.setProperty("max-height", "none", "important");
+        el.style.setProperty("overflow", "visible", "important");
+      }
+      // 2. Correos más anchos que el panel: achicarlos para que quepan.
+      cuerpo.style.zoom = "";
+      const anchoPanel = raiz.clientWidth;
+      const anchoCorreo = Math.max(cuerpo.scrollWidth, raiz.scrollWidth);
+      if (anchoPanel > 0 && anchoCorreo > anchoPanel + 2) {
+        cuerpo.style.zoom = String(Math.max(0.6, anchoPanel / anchoCorreo));
+      }
+      // 3. Fondo real del contenido, medido con el marco bajito y el contenedor sostenido.
+      const desplazados = [];
+      for (let el = this.iframe.parentElement; el; el = el.parentElement) {
+        if (el.scrollTop) {
+          desplazados.push([el, el.scrollTop]);
+        }
+      }
+      const contenedor = this.iframe.parentElement;
+      contenedor.style.minHeight = this.iframe.getBoundingClientRect().height + "px";
+      this.iframe.style.height = "20px";
+      this.iframe.getBoundingClientRect();
+      const altoVentana = v.innerHeight;
+      let fondo = cuerpo.getBoundingClientRect().bottom;
+      for (const hijo of cuerpo.children) {
+        const caja = hijo.getBoundingClientRect();
+        if (caja.width || caja.height) {
+          fondo = Math.max(fondo, caja.bottom);
+        }
+      }
+      const zoom = parseFloat(cuerpo.style.zoom) || 1;
+      fondo +=
+        v.scrollY +
+        (parseFloat(v.getComputedStyle(cuerpo).marginBottom) || 0) * zoom +
+        (parseFloat(v.getComputedStyle(raiz).paddingBottom) || 0);
+      // 4. Espacio para la barra horizontal solo si hay desplazamiento horizontal de verdad.
+      const horizontal = raiz.scrollWidth > raiz.clientWidth + 2;
+      const alto = Math.ceil(fondo) + 3 + (horizontal ? 16 : 0);
+      this.iframe.style.height = alto + "px";
+      contenedor.style.minHeight = "";
+      for (const [el, y] of desplazados) {
+        el.scrollTop = y;
+      }
+    };
+""",
+    ),
+    # Al abrir un correo, Conversations desplaza la conversación para dejarlo justo debajo del encabezado
+    # fijo de arriba, que supone de 44 px (lo dice su código: "hardcoded and ugly"). El encabezado de dos
+    # líneas del tema (botones arriba, asunto abajo) mide más, así que la fila del remitente quedaba tapada
+    # en los correos largos. Se usa el alto real del encabezado, que está dentro del shadow DOM de
+    # <conversation-header> (document.querySelector solo no lo encuentra).
+    (
+        "content/stub.bundle.js",
+        """        window.scrollTo(
+          0,
+          this.li.getBoundingClientRect().top + window.scrollY + 5 - 44
+        );""",
+        """        window.scrollTo(
+          0,
+          // [tema-moderno] Alto real del encabezado (el del tema mide más de 44 px).
+          this.li.getBoundingClientRect().top + window.scrollY - 4 -
+            (document.querySelector("conversation-header")?.shadowRoot?.querySelector(".conversationHeaderWrapper")
+              ?.getBoundingClientRect().height ?? 44)
+        );""",
+    ),
+    (
+        "content/stub.bundle.js",
+        """          window.scrollTo(
+            0,
+            // The header is 44px high (yes, this is hardcoded and ugly).
+            this.li.getBoundingClientRect().top + window.scrollY + 5 - 44
+          );""",
+        """          window.scrollTo(
+            0,
+            // [tema-moderno] Alto real del encabezado (el del tema mide más de 44 px).
+            this.li.getBoundingClientRect().top + window.scrollY - 4 -
+              (document.querySelector("conversation-header")?.shadowRoot?.querySelector(".conversationHeaderWrapper")
+              ?.getBoundingClientRect().height ?? 44)
+          );""",
     ),
 ]
 

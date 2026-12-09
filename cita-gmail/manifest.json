@@ -1,8 +1,8 @@
 {
   "manifest_version": 2,
   "name": "Redactar como Gmail",
-  "description": "La ventana Escribir como en Gmail: se abre como una tarjeta abajo a la derecha de la ventana principal, y en una respuesta el mensaje anterior queda oculto tras un botón «•••» (con un clic se muestra o se oculta; se envía completo igual).",
-  "version": "1.1",
+  "description": "La ventana Escribir como en Gmail: se abre como una tarjeta abajo a la derecha de la ventana principal, y en una respuesta el mensaje anterior queda oculto tras un botón «•••» (con un clic se muestra o se oculta; se envía completo igual). Los adjuntos llevan una X para quitarlos.",
+  "version": "1.3",
   "browser_specific_settings": {
     "gecko": {
       "id": "cita-gmail@thunderbird-tema",
@@ -16,5 +16,21 @@
   },
   "permissions": [
     "compose"
-  ]
+  ],
+  "experiment_apis": {
+    "adjuntosGmail": {
+      "schema": "experimento/schema.json",
+      "parent": {
+        "scopes": [
+          "addon_parent"
+        ],
+        "paths": [
+          [
+            "adjuntosGmail"
+          ]
+        ],
+        "script": "experimento/implementation.js"
+      }
+    }
+  }
 }

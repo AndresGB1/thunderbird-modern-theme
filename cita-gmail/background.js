@@ -1,5 +1,8 @@
 "use strict";
 
+// La X para quitar adjuntos en la ventana de redactar (ver experimento/implementation.js).
+browser.adjuntosGmail?.activar().catch(console.error);
+
 // Cita plegable en la ventana Escribir, como en Gmail.
 //
 // Todo lo que hay dentro del documento del editor se envía con el correo. Por eso el complemento no agrega

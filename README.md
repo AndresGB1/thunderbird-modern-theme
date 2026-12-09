@@ -43,13 +43,16 @@ Not affiliated with Mozilla, MZLA (Thunderbird) or Google.
   the whole row (labels on the left, "Cc Bcc" on the right of the "To" row), blue pill "Send" button, addresses as
   pills and a rounded gray formatting bar.
   When replying to a plain-text email, the previous message shows in the normal font instead of a typewriter one.
+  Attachments in the compose window as rounded cards (with an **X** to remove each one, if the compose add-on below is
+  installed), and "1 attachment · 36 kB" in plain gray instead of a blue pill.
 - No Thunderbird start page in the reading pane (it stays blank when no message is open).
 
 **Optional patch for Thunderbird Conversations (`conversations/`)**
 - Webmail-style quick reply: the previous message is hidden behind a **•••** button (so it can't be deleted by accident) and is added only when sending.
 - **A** (formatting) and **📎** (attach) buttons in the quick reply: they open Thunderbird's full reply window with what you already typed and the files attached. You can also drop files onto it.
 - Attachments as compact chips with colored icons by file type (PDF, Word, Excel, images, Illustrator…).
-- More spacing inside each message, and emails with tables or images are no longer cut off.
+- More spacing inside each message, and each email shows at its full height right away: no longer cut off with a
+  scrollbar inside, nor growing in steps while it loads (also invoices whose HTML asks for 100% height).
 - Gmail-style conversation header in two rows: the action buttons on top (archive, junk, delete, read/unread,
   collapse) and, below, a large subject with the conversation's tags next to it and the print and open-in-new
   buttons on the right. Same colorful Phosphor icons in round buttons; the junk button uses an alert sign instead
@@ -78,6 +81,7 @@ Not affiliated with Mozilla, MZLA (Thunderbird) or Google.
   separate window that you can move or resize; Thunderbird can't compose inside the main window).
 - When you reply in the full compose window, the previous message is hidden behind a **•••** button, as in Gmail.
   Click it to show or hide it. It is still sent in full.
+- Each attachment in the compose window gets an **X** to remove it.
 
 ## Requirements
 
@@ -170,12 +174,15 @@ the document. The previous message is always sent in full, whether you opened it
 the cursor can't end up inside the hidden part (arrow keys or a click below put it back at the end of your text).
 
 ```bash
-cd cita-gmail && zip -X ../cita-gmail.xpi manifest.json background.js cita.js
+cd cita-gmail && zip -X ../cita-gmail.xpi manifest.json background.js cita.js experimento/*
 ```
 
 Then in Thunderbird: *Tools → Add-ons and Themes → ⚙ → Install Add-on From File…* and pick `cita-gmail.xpi`.
 Thunderbird asks for permission to read and change messages while you write them: that is what it needs to fold
-the quote.
+the quote. Thunderbird also says it has full access: the **X** on attachments needs an Experiment API (a small
+privileged script, `experimento/`), because normal add-ons can't add buttons to the compose window. It only adds
+the X to each attachment card and, when you click it, removes that attachment with Thunderbird's own
+"Remove attachment" function.
 
 - It only folds replies written in HTML (the default). Plain-text replies and forwarded messages are left as they are.
 

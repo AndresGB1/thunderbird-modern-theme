@@ -1170,7 +1170,108 @@ button.tab-close-button {
   padding-inline: 12px !important;
 }
 
-/* Adjuntos de la ventana de redacción */
+/* Adjuntos de la ventana de redacción, como tarjetas (igual que los adjuntos del correo abierto):
+   "1 adjunto · 36,4 kB" en gris en vez de la píldora azul, y cada archivo en una tarjeta blanca
+   redondeada con borde fino, en vez de la franja gris con filas planas. */
 #attachmentArea {
   border-block-start: 1px solid var(--g-divider) !important;
+}
+
+#attachmentArea > summary {
+  padding: 10px 16px 6px !important;
+  align-items: center !important;
+  gap: 8px !important;
+  color: var(--g-text) !important;
+  font-weight: 500 !important;
+}
+
+#attachmentToggle {
+  color: var(--g-text-soft) !important;
+}
+
+#attachmentBucketSize {
+  background-color: transparent !important;
+  color: var(--g-text-soft) !important;
+  font-weight: 400 !important;
+  font-size: 0.95em !important;
+  padding: 0 !important;
+}
+
+#attachmentBucketSize::before {
+  content: "· ";
+}
+
+#attachmentBucket {
+  background-color: var(--g-surface) !important;
+  color: var(--g-text) !important;
+  border: none !important;
+  padding: 2px 14px 12px !important;
+  gap: 8px !important;
+}
+
+#attachmentBucket .attachmentItem {
+  align-items: center !important;
+  max-inline-size: 340px !important;
+  padding: 7px 12px 7px 10px !important;
+  background-color: var(--g-surface) !important;
+  border: 1px solid var(--g-card-edge) !important;
+  border-radius: 12px !important;
+  color: var(--g-text) !important;
+}
+
+#attachmentBucket .attachmentItem:hover {
+  background-color: var(--g-nav-hover) !important;
+}
+
+#attachmentBucket .attachmentItem[selected],
+#attachmentBucket:focus .attachmentItem[selected] {
+  background-color: var(--g-nav-selected) !important;
+  border-color: transparent !important;
+  color: var(--g-nav-selected-text) !important;
+}
+
+/* Sin el anillo de foco de Thunderbird: sobre la tarjeta redondeada se veía como un doble borde */
+#attachmentBucket .attachmentItem,
+#attachmentBucket:focus .attachmentItem[current="true"] {
+  outline: none !important;
+}
+
+/* X para quitar el adjunto: un <span class="tm-quitar"> que el complemento "Redactar como Gmail"
+   (cita-gmail/experimento) agrega a cada tarjeta y que atiende el clic; mientras el puntero está
+   encima le pone tm-sobre-x a la tarjeta. Sin ese complemento no aparece.
+   OJO: la ventana de redactar solo deja cargar imágenes chrome: y moz-icon: (su Content-Security-Policy
+   no incluye data:, a diferencia de la ventana principal), así que aquí no sirven los iconos data: del
+   resto del tema: se usa la X de Thunderbird, coloreada con -moz-context-properties. */
+#attachmentBucket .attachmentItem > .tm-quitar {
+  display: block !important;
+  flex: 0 0 auto !important;
+  inline-size: 22px !important;
+  block-size: 22px !important;
+  margin-inline: 8px -5px !important;
+  border-radius: 50% !important;
+  background: url("chrome://messenger/skin/icons/new/compact/close.svg") center / 16px no-repeat !important;
+  -moz-context-properties: stroke, fill-opacity !important;
+  stroke: var(--g-text-soft) !important;
+  fill-opacity: 1 !important;
+}
+
+#attachmentBucket .attachmentItem[tm-sobre-x] > .tm-quitar {
+  background-color: color-mix(in srgb, var(--g-text) 12%, transparent) !important;
+  stroke: var(--g-text) !important;
+}
+
+#attachmentBucket .attachmentcell-icon {
+  inline-size: 20px !important;
+  block-size: 20px !important;
+}
+
+#attachmentBucket .attachmentcell-name,
+#attachmentBucket .attachmentcell-extension {
+  font-weight: 500 !important;
+}
+
+#attachmentBucket .attachmentcell-size {
+  margin-inline-start: 10px !important;
+  color: var(--g-text-soft) !important;
+  opacity: 1 !important;
 }

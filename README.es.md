@@ -46,14 +46,16 @@ No está afiliado a Mozilla, a MZLA (Thunderbird) ni a Google.
   una línea gris fina que cruza toda la fila (las palabras a la izquierda y "Cc Cco" a la derecha de la fila "Para"),
   "Enviar" azul en píldora, direcciones como píldoras y barra de formato gris redondeada.
   Al responder un correo de texto plano, el mensaje anterior sale con la letra normal y no con letra de máquina de
-  escribir.
+  escribir. Los adjuntos de la ventana de redacción salen como tarjetas redondeadas (con una **X** para quitar cada
+  uno, si está el complemento de redactar de abajo) y "1 adjunto · 36 kB" en gris, sin la píldora azul.
 - Sin la página de inicio de Thunderbird en el panel de lectura (queda en blanco si no hay un correo abierto).
 
 **Parche opcional para Thunderbird Conversations (`conversations/`)**
 - Respuesta rápida al estilo de los correos web: el mensaje anterior queda oculto tras un botón **•••** (no se borra por error) y se agrega solo al enviar.
 - Botones **A** (formato) y **📎** (adjuntar) en la respuesta rápida: abren la respuesta completa de Thunderbird con lo que ya escribiste y los archivos puestos. También se pueden soltar archivos encima.
 - Adjuntos como fichas compactas con iconos de colores según el tipo (PDF, Word, Excel, imágenes, Illustrator…).
-- Más espacio dentro de cada mensaje, y el cuerpo de correos con tablas o imágenes ya no se ve cortado.
+- Más espacio dentro de cada mensaje, y cada correo sale de una vez con su alto completo: ya no se ve cortado con
+  una barra por dentro ni crece por pedazos mientras carga (también las facturas cuyo HTML pide alto 100 %).
 - Barra de arriba de la conversación en dos filas, como Gmail: arriba los botones (archivar, no deseado, eliminar,
   leído/no leído, plegar) y debajo el asunto grande con las etiquetas de la conversación al lado y los botones
   imprimir y abrir aparte a la derecha. Los mismos iconos de colores de Phosphor en botones circulares; el de correo
@@ -86,6 +88,7 @@ No está afiliado a Mozilla, a MZLA (Thunderbird) ni a Google.
   ventana principal).
 - Al responder en la ventana de redacción completa, el mensaje anterior queda oculto tras un botón **•••**, como en
   Gmail. Con un clic se muestra o se oculta. Se envía completo igual.
+- Cada adjunto de la ventana de redacción lleva una **X** para quitarlo.
 
 ## Requisitos
 
@@ -184,12 +187,15 @@ no. Con la cita plegada, el cursor no puede quedar dentro de lo oculto (con las 
 al final de lo que escribiste).
 
 ```bash
-cd cita-gmail && zip -X ../cita-gmail.xpi manifest.json background.js cita.js
+cd cita-gmail && zip -X ../cita-gmail.xpi manifest.json background.js cita.js experimento/*
 ```
 
 Después, en Thunderbird: *Herramientas → Complementos y temas → ⚙ → Instalar complemento desde archivo…* y elegir
 `cita-gmail.xpi`. Thunderbird pide permiso para leer y modificar los mensajes mientras los redactas: es lo que
-necesita para plegar la cita.
+necesita para plegar la cita. También dice que tiene acceso completo: la **X** de los adjuntos necesita un
+experimento (un script pequeño con privilegios, `experimento/`), porque los complementos normales no pueden poner
+botones en la ventana de redacción. Solo le agrega la X a cada tarjeta de adjunto y, al hacerle clic, quita ese
+adjunto con la misma función de Thunderbird que "Quitar adjunto".
 
 - Solo pliega respuestas escritas en HTML (lo normal). Las de texto plano y los reenvíos quedan como están.
 

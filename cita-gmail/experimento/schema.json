@@ -1,0 +1,15 @@
+[
+  {
+    "namespace": "adjuntosGmail",
+    "description": "Botón X para quitar un adjunto en la ventana de redactar.",
+    "functions": [
+      {
+        "name": "activar",
+        "type": "function",
+        "async": true,
+        "description": "Empieza a escuchar los clics en la X de los adjuntos de las ventanas de redactar.",
+        "parameters": []
+      }
+    ]
+  }
+]
