@@ -54,22 +54,26 @@ No está afiliado a Mozilla, a MZLA (Thunderbird) ni a Google.
 - Botones **A** (formato) y **📎** (adjuntar) en la respuesta rápida: abren la respuesta completa de Thunderbird con lo que ya escribiste y los archivos puestos. También se pueden soltar archivos encima.
 - Adjuntos como fichas compactas con iconos de colores según el tipo (PDF, Word, Excel, imágenes, Illustrator…).
 - Más espacio dentro de cada mensaje, y el cuerpo de correos con tablas o imágenes ya no se ve cortado.
-- Barra de arriba de la conversación con el asunto grande sin negrita y los mismos iconos de colores de Phosphor en botones
-  circulares; el de correo no deseado es una señal de alerta en vez de una llama.
+- Barra de arriba de la conversación en dos filas, como Gmail: arriba los botones (archivar, no deseado, eliminar,
+  leído/no leído, plegar) y debajo el asunto grande con las etiquetas de la conversación al lado y los botones
+  imprimir y abrir aparte a la derecha. Los mismos iconos de colores de Phosphor en botones circulares; el de correo
+  no deseado es una señal de alerta en vez de una llama.
 - Los correos más anchos que el panel (facturas, boletines) se achican para que quepan, en vez de quedar cortados
   a la derecha.
-- Correo abierto al estilo de los correos web: remitente y dirección en la primera línea y "para …" en la segunda
-  (antes salía cortado), los correos de texto plano con la letra normal en vez de la de máquina de escribir, el texto
-  alineado con los adjuntos y sin el espacio en blanco debajo de los correos cortos.
-- Etiquetas como fichas pequeñas (la **x** sale al pasar el mouse); la etiqueta "Importante" de Gmail lleva la flecha
-  amarilla de Gmail y no tiene **x**, porque quitarla ahí solo la quita en Thunderbird.
+- Correo abierto al estilo de los correos web, sin recuadro alrededor (el panel de lectura ya es una tarjeta):
+  remitente y dirección en la primera línea y "para mí" (solo nombres, sin direcciones) en la segunda, los correos
+  de texto plano con la letra normal en vez de la de máquina de escribir, el texto alineado con los adjuntos y sin el
+  espacio en blanco debajo de los correos cortos.
+- Etiquetas como fichas pequeñas junto al asunto, como en Gmail (se cambian desde la lista); la etiqueta
+  "Importante" de Gmail lleva la flecha amarilla de Gmail.
 - Correos cerrados del hilo como filas compactas al estilo de los correos web: avatar pequeño, nombre, el comienzo del
   texto y la fecha, sin etiquetas ni dirección de correo, cada uno en su tarjeta y más pegados entre sí.
 - Botones del correo abierto (responder, responder a todos, reenviar, detalles, más y el clip) con los mismos iconos
   de colores de Phosphor, en botones circulares.
 - Abajo de la conversación, botones "Responder", "Responder a todos" y "Reenviar" en píldora como en Gmail, sin los
-  iconos pequeños de encima que hacían lo mismo; el asunto largo de arriba en máximo dos líneas (completo al pasar el
-  mouse), y los enlaces "Reenviar esta conversación – Imprimir esta conversación" pequeños y en gris.
+  iconos pequeños de encima que hacían lo mismo, y el asunto largo de arriba en máximo dos líneas (completo al pasar
+  el mouse). Ya no están los enlaces "Reenviar esta conversación – Imprimir esta conversación" del final: imprimir es
+  el botón de la impresora de arriba.
 
 **Complemento opcional: marca de importante de Gmail (`importante-gmail/`)**
 - La marca de importante junto a la estrella se pone amarilla en los correos de la bandeja de entrada que Gmail

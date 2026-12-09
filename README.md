@@ -50,21 +50,23 @@ Not affiliated with Mozilla, MZLA (Thunderbird) or Google.
 - **A** (formatting) and **📎** (attach) buttons in the quick reply: they open Thunderbird's full reply window with what you already typed and the files attached. You can also drop files onto it.
 - Attachments as compact chips with colored icons by file type (PDF, Word, Excel, images, Illustrator…).
 - More spacing inside each message, and emails with tables or images are no longer cut off.
-- Conversation header with a large, non-bold subject and the same colorful Phosphor icons in round buttons; the junk
-  button uses an alert sign instead of a flame.
+- Gmail-style conversation header in two rows: the action buttons on top (archive, junk, delete, read/unread,
+  collapse) and, below, a large subject with the conversation's tags next to it and the print and open-in-new
+  buttons on the right. Same colorful Phosphor icons in round buttons; the junk button uses an alert sign instead
+  of a flame.
 - Emails wider than the reading pane (invoices, newsletters) shrink to fit instead of being cut off on the right.
-- Webmail-style open message: sender and address on the first line, "to …" on the second (it used to be cut off),
-  plain-text emails in the normal font instead of a typewriter one, text aligned with the attachments, and no empty
-  gap under short emails.
-- Tags as small chips (their **x** shows on hover); Gmail's "Importante" tag gets Gmail's yellow arrow and no **x**,
-  because removing it there would only remove it in Thunderbird.
+- Webmail-style open message, without a box around it (the reading pane is already a card): sender and address on
+  the first line, "to me" (names only, no addresses) on the second, plain-text emails in the normal font instead of
+  a typewriter one, text aligned with the attachments, and no empty gap under short emails.
+- Tags as small chips next to the subject, as in Gmail (change them from the message list); Gmail's "Importante"
+  tag gets Gmail's yellow arrow.
 - Collapsed messages in a thread as compact webmail-style rows: small avatar, name, the start of the text and the
   date, without tags or the email address, each in its own card, closer together.
 - The open message's buttons (reply, reply all, forward, details, more, the paperclip) with the same colorful
   Phosphor icons, in round buttons.
 - Under the conversation, "Reply", "Reply all" and "Forward" pill buttons as in Gmail, without the small icons above
-  them that did the same; long subjects at the top limited to two lines (full subject on hover); and the "Forward
-  this conversation – Print this conversation" links small and gray.
+  them that did the same; long subjects at the top limited to two lines (full subject on hover). The "Forward
+  this conversation – Print this conversation" links at the end are gone: printing is the printer button at the top.
 
 **Optional add-on: Gmail importance marker (`importante-gmail/`)**
 - The importance marker next to the star turns yellow on Inbox messages that Gmail marks as important, kept in

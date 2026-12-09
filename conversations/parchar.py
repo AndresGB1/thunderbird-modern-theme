@@ -26,7 +26,11 @@ Qué cambia:
   9. Botones del correo abierto (responder, responder a todos, reenviar, detalles, más, clip) con los mismos
      iconos duotono de Phosphor de colores, en círculos que se marcan al pasar el mouse.
  10. Abajo de la conversación, botones "Responder", "Responder a todos" y "Reenviar" como Gmail (sin los
-     iconos pequeños que repetían lo mismo), asunto largo en máximo dos líneas y enlaces del final en gris.
+     iconos pequeños que repetían lo mismo) y asunto largo en máximo dos líneas.
+ 11. Correo abierto como en Gmail: sin recuadro; arriba la fila de botones y debajo el asunto grande con las
+     etiquetas de la conversación al lado (ya no dentro del correo) y los botones imprimir y abrir aparte a la
+     derecha (el enlace "Imprimir esta conversación" de abajo se quitó); "para mí" en vez de
+     "para Yo <correo>".
 
 Cómo funciona: toma el .xpi instalado en el perfil (o la copia original, si ya está parchado),
 aplica los cambios de abajo, quita la firma (Thunderbird no la exige: xpinstall.signatures.required=false),
@@ -506,6 +510,73 @@ QuickReply.propTypes = {""",
     return "file-generic.svg";
 """,
     ),
+    # Barra de la conversación como Gmail: el asunto va en un contenedor propio (.tm-asunto) para poner al lado
+    # las etiquetas de la conversación; css/conversation.css arma las dos filas.
+    (
+        "content/833.bundle.js",
+        """            <div class="conversationHeader">
+              <linkified-subject></linkified-subject>
+""",
+        """            <div class="conversationHeader">
+              <div class="tm-asunto"><linkified-subject></linkified-subject></div>
+""",
+    ),
+    (
+        "content/833.bundle.js",
+        """      let canJunk = this.canJunk(msgData);
+""",
+        """      // [tema-moderno] Etiquetas de toda la conversación junto al asunto, como Gmail (css/conversation.css
+      // oculta las del cuerpo de cada correo abierto). Mismo componente que las de los correos, sin la "x".
+      let etiquetas = this.shadowRoot.querySelector(".tm-etiquetas");
+      if (!etiquetas) {
+        etiquetas = document.createElement("ul", { is: "message-tags" });
+        etiquetas.setAttribute("tags", "[]");
+        etiquetas.classList.add("tm-etiquetas");
+        this.shadowRoot.querySelector(".tm-asunto").append(etiquetas);
+      }
+      let unicas = new Map();
+      for (let msg of msgData) {
+        for (let tag of msg.tags ?? []) {
+          unicas.set(tag.key, tag);
+        }
+      }
+      let json = JSON.stringify([...unicas.values()]);
+      if (etiquetas.getAttribute("tags") != json) {
+        etiquetas.setAttribute("tags", json);
+      }
+      let canJunk = this.canJunk(msgData);
+""",
+    ),
+    # Botón imprimir en la barra (como Gmail); hace lo mismo que el enlace "Imprimir esta conversación" de abajo,
+    # que css/conversation.css oculta.
+    (
+        "content/833.bundle.js",
+        """          <button class="button-flat actions-button open-in-new">
+""",
+        """          <button class="button-flat actions-button print">
+            <svg-icon aria-hidden="true" hash="print"></svg-icon>
+          </button>
+          <button class="button-flat actions-button open-in-new">
+""",
+    ),
+    (
+        "content/833.bundle.js",
+        """    trash.addEventListener("click", this.#trash.bind(this));
+  }
+""",
+        """    trash.addEventListener("click", this.#trash.bind(this));
+
+    // [tema-moderno] Imprimir la conversación.
+    let print = this.shadowRoot.querySelector(".print");
+    print.title = browser.i18n.getMessage("message.printConversation");
+    print.addEventListener("click", () =>
+      ConversationHeader.dispatch(
+        _reducer_reducerSummary_mjs__WEBPACK_IMPORTED_MODULE_1__/* .summaryActions */ .kC.printConversation()
+      )
+    );
+  }
+""",
+    ),
 ]
 
 # CSS que se agrega al final de los archivos del complemento (gana por ir después).
@@ -554,6 +625,7 @@ ICONOS_PHOSPHOR = {
     "info_outline": "info",  # detalles cerrados
     "more_vert": "dots-three-vertical",
     "attachment": "paperclip",
+    "print": "printer",  # imprimir la conversación (botón agregado a la barra de arriba)
 }
 # De estos se quita la parte tenue del duotono (en los tres puntos es un rectángulo que parece una píldora)
 SIN_FONDO = {"dots-three-vertical"}
@@ -632,6 +704,9 @@ def parchar(archivos):
 
     loc = json.loads(archivos["_locales/es/messages.json"].decode("utf-8"))
     loc["compose.reply_header_citation"] = CITA_ES
+    # "para mí" como Gmail, en vez de "para Yo" (solo cambia cuando el destinatario es uno mismo; el remitente
+    # sigue siendo "Yo", que usa otro texto).
+    loc["message.meFromSomeoneToMe"]["message"] = "mí"
     archivos["_locales/es/messages.json"] = json.dumps(loc, ensure_ascii=False, indent=2).encode("utf-8")
 
     manifest = json.loads(archivos["manifest.json"].decode("utf-8"))

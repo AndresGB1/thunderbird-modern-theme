@@ -29,15 +29,79 @@
   background-color: light-dark(#ffffff, #2a2a2a);
   color: light-dark(#1f1f1f, #e3e3e3);
   border-bottom: 1px solid light-dark(#e8ebf0, #3a3a3a);
-  padding: 8px 12px 8px 22px;
-  align-items: flex-start;
-  gap: 12px;
+  padding: 6px 14px 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 2px;
 }
 
-/* Asunto grande y sin negrita */
+/* Dos filas, como Gmail: arriba los botones de acción (archivar, no deseado, eliminar, leído/no leído, plegar);
+   abajo el asunto grande con las etiquetas de la conversación al lado (las pone parchar.py en .tm-asunto) y, a la
+   derecha, imprimir y abrir aparte. Los botones están dentro de conv-actions-buttons (shadow DOM): con
+   display: contents se acomodan uno por uno en esta fila flexible y cada uno toma su lugar con "order". */
+conv-actions-buttons {
+  display: contents;
+}
+
+.actions-button.archive { order: 1; }
+.actions-button.junk { order: 2; }
+.actions-button.trash { order: 3; }
+.actions-button.toggle-unread { order: 4; }
+.actions-button.expand { order: 5; }
+.actions-button.dark-mode-toggle { order: 6; }
+
+/* Salto de línea entre las dos filas */
+.conversationHeader::before {
+  content: "";
+  order: 10;
+  flex-basis: 100%;
+  height: 4px;
+}
+
+.tm-asunto {
+  order: 11;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-inline-start: 8px;
+}
+
+.tm-asunto linkified-subject {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.actions-button.print {
+  order: 12;
+  margin-inline-start: 8px;
+}
+
+.actions-button.open-in-new {
+  order: 13;
+}
+
+/* Etiquetas de la conversación junto al asunto (sin la "x": se cambian desde la lista) */
+.tm-etiquetas {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 6px;
+}
+
+/* El complemento les pone z-index: -1 a las etiquetas; aquí son elementos de una fila flexible, donde ese
+   z-index sí cuenta y las mandaba detrás del fondo blanco de la barra (no se veían). */
+.tm-etiquetas li {
+  margin: 0;
+  z-index: auto;
+}
+
+/* Asunto grande (22px, como Gmail) y sin negrita */
 :host(linkified-subject) .subject {
-  font-size: 1.3rem;
+  font-size: 1.65rem;
   font-weight: 400;
+  line-height: 1.35;
+  height: auto;
 }
 
 /* Botones redondos; un círculo suave del color del icono aparece al pasar el mouse */
@@ -73,7 +137,8 @@
 }
 
 .actions-button.expand,
-.actions-button.dark-mode-toggle {
+.actions-button.dark-mode-toggle,
+.actions-button.print {
   color: light-dark(#888780, #B4B2A9);
 }
 
@@ -259,17 +324,32 @@
   overflow-wrap: anywhere;
 }
 
-/* "Reenviar esta conversación – Imprimir esta conversación": pequeños y en gris, no azules */
+/* Sin "Reenviar esta conversación – Imprimir esta conversación" al final: repetía los botones de arriba (imprimir
+   está ahora en la barra, como en Gmail) */
 .bottom-links {
-  padding: 2px 22px 16px;
-  font-size: 12px;
-  color: light-dark(#80868b, #9aa0a6);
+  display: none;
 }
 
-.bottom-links .link {
-  color: inherit;
+/* ===== tema-moderno: correo abierto sin recuadro, como Gmail =====
+   El panel de lectura ya es una tarjeta: el correo abierto va directo sobre el fondo, sin un segundo marco. Los
+   cerrados del hilo siguen siendo tarjetas compactas; entre dos abiertos seguidos queda una línea fina. */
+.message:has(> .messageHeader.expanded),
+.message:has(> .messageHeader.expanded):focus {
+  border-color: transparent;
+  box-shadow: none;
 }
 
-.bottom-links .link:is(:hover, :focus) {
-  color: light-dark(#444746, #c4c7c5);
+.message:has(> .messageHeader.expanded) + .message:has(> .messageHeader.expanded) {
+  border-top-color: light-dark(#e8ebf0, #3a3a3a);
+  border-radius: 0;
+}
+
+/* Las etiquetas van junto al asunto, arriba (parchar.py), no dentro de cada correo */
+.messageBody > .regular-tags {
+  display: none;
+}
+
+/* "para mí" (o los nombres) sin las direcciones de correo, como Gmail; completas en el botón (i) */
+.messageHeader.expanded .tm-para {
+  --tm-correo-cerrado: none;
 }
