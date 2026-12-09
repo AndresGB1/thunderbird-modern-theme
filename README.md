@@ -57,6 +57,8 @@ Not affiliated with Mozilla, MZLA (Thunderbird) or Google.
   because removing it there would only remove it in Thunderbird.
 - Collapsed messages in a thread as compact webmail-style rows: small avatar, name, the start of the text and the
   date, without tags or the email address. Consecutive collapsed messages form a single card.
+- The open message's buttons (reply, reply all, forward, details, more, the paperclip) with the same colorful
+  Phosphor icons, in round buttons.
 
 **Optional add-on: Gmail importance marker (`importante-gmail/`)**
 - The importance marker next to the star turns yellow on Inbox messages that Gmail marks as important, kept in

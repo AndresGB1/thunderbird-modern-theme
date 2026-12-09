@@ -23,6 +23,8 @@ Qué cambia:
      etiquetas como fichas pequeñas; la de "Importante" (de Gmail) sin la "x" (quitarla ahí no cambia Gmail).
   8. Correos cerrados del hilo como filas compactas de Gmail: avatar pequeño, nombre, comienzo del texto y fecha,
      sin etiquetas ni dirección de correo; los cerrados seguidos forman una sola tarjeta.
+  9. Botones del correo abierto (responder, responder a todos, reenviar, detalles, más, clip) con los mismos
+     iconos duotono de Phosphor de colores, en círculos que se marcan al pasar el mouse.
 
 Cómo funciona: toma el .xpi instalado en el perfil (o la copia original, si ya está parchado),
 aplica los cambios de abajo, quita la firma (Thunderbird no la exige: xpinstall.signatures.required=false),
@@ -463,6 +465,8 @@ CSS = {
     "content/quickreply.css": AQUI / "css/quickreply.css",
     "content/conversation.css": AQUI / "css/conversation.css",
     "content/components/message/messageHeader.css": AQUI / "css/messageHeader.css",
+    "content/components/message/messageActionButton.css": AQUI / "css/messageActionButton.css",
+    "content/components/message/messageHeaderOptions.css": AQUI / "css/messageHeaderOptions.css",
 }
 
 # Línea de cita en español (el complemento no la trae traducida y salía "On ... wrote:").
@@ -490,7 +494,18 @@ ICONOS_PHOSPHOR = {
     "archive": "archive",
     "delete": "trash",
     "invert_colors": "circle-half",  # modo oscuro del mensaje (solo con el Mac en modo oscuro)
+    # Botones del correo abierto (arriba a la derecha y abajo); los colores van en css/messageActionButton.css y
+    # css/messageHeaderOptions.css
+    "reply": "arrow-bend-up-left",
+    "reply_all": "arrow-bend-double-up-left",
+    "forward": "arrow-bend-up-right",
+    "info": "info",  # detalles abiertos
+    "info_outline": "info",  # detalles cerrados
+    "more_vert": "dots-three-vertical",
+    "attachment": "paperclip",
 }
+# De estos se quita la parte tenue del duotono (en los tres puntos es un rectángulo que parece una píldora)
+SIN_FONDO = {"dots-three-vertical"}
 AJUSTE_256_A_24 = 'transform="scale(0.09375)"'
 
 
@@ -500,7 +515,10 @@ def dibujo_phosphor(nombre):
     m = re.search(r"<svg[^>]*>(.*)</svg>", texto, re.S)
     if not m or 'viewBox="0 0 256 256"' not in texto:
         sys.exit(f"Icono de Phosphor inesperado: {nombre}-duotone.svg")
-    return " ".join(m.group(1).replace('<rect width="256" height="256" fill="none"/>', "").split())
+    dibujo = m.group(1).replace('<rect width="256" height="256" fill="none"/>', "")
+    if nombre in SIN_FONDO:
+        dibujo = re.sub(r'<path [^>]*opacity="0\.2"\s*/>', "", dibujo)
+    return " ".join(dibujo.split())
 
 
 def thunderbird_abierto():

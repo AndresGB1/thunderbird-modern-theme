@@ -1,0 +1,38 @@
+/* ===== tema-moderno (agregado por parchar.py): detalles (i) y más (⋮) del correo abierto en gris, en un círculo
+   suave al pasar el mouse, como los de la barra de arriba; el clip de adjuntos es el de Phosphor (ya viene
+   inclinado, no hace falta girarlo). ===== */
+.icon-link,
+.icon-link:focus,
+.icon-link:hover {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  vertical-align: middle;
+  cursor: pointer;
+  color: light-dark(#888780, #B4B2A9);
+}
+
+.icon-link:is(:hover, :focus-visible) {
+  background-color: color-mix(in srgb, currentColor 13%, transparent);
+}
+
+.icon-link svg-icon::part(svg) {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+}
+
+.attachmentIcon {
+  color: light-dark(#888780, #B4B2A9);
+  margin-inline-end: 4px;
+}
+
+.attachmentIcon svg-icon::part(svg) {
+  transform: none;
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+}

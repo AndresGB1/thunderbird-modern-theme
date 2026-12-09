@@ -1,0 +1,57 @@
+/* ===== tema-moderno (agregado por parchar.py): responder / responder a todos / reenviar como los botones de
+   la barra de arriba: iconos duotono de Phosphor de colores en un círculo suave que aparece al pasar el mouse.
+   Vale para los de abajo de cada correo (.footerActions) y para el de arriba a la derecha (.header). ===== */
+:host {
+  --tm-color-boton: light-dark(#378ADD, #85B7EB); /* azul: responder y responder a todos */
+}
+
+:host([type="forward"]) {
+  --tm-color-boton: light-dark(#7F77DD, #AFA9EC); /* morado */
+}
+
+:host(:is([type="draft"], [type="replyList"])) {
+  --tm-color-boton: light-dark(#888780, #B4B2A9); /* gris */
+}
+
+button.footerActions,
+button.header,
+button:hover.footerActions,
+button:focus.footerActions,
+button:hover.header,
+button:focus.header {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: inherit;
+  line-height: 1;
+  vertical-align: middle;
+  cursor: pointer;
+  color: var(--tm-color-boton);
+}
+
+button.header,
+button:hover.header,
+button:focus.header {
+  width: 30px;
+  height: 30px;
+}
+
+button.footerActions:is(:hover, :focus-visible),
+button.header:is(:hover, :focus-visible) {
+  background-color: color-mix(in srgb, currentColor 13%, transparent);
+}
+
+button:is(.footerActions, .header) svg-icon::part(svg) {
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+}
+
+button.header svg-icon::part(svg) {
+  width: 18px;
+  height: 18px;
+}

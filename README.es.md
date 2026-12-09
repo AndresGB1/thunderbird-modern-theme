@@ -61,6 +61,8 @@ No está afiliado a Mozilla, a MZLA (Thunderbird) ni a Google.
   amarilla de Gmail y no tiene **x**, porque quitarla ahí solo la quita en Thunderbird.
 - Correos cerrados del hilo como filas compactas al estilo de los correos web: avatar pequeño, nombre, el comienzo del
   texto y la fecha, sin etiquetas ni dirección de correo. Los cerrados seguidos forman una sola tarjeta.
+- Botones del correo abierto (responder, responder a todos, reenviar, detalles, más y el clip) con los mismos iconos
+  de colores de Phosphor, en botones circulares.
 
 **Complemento opcional: marca de importante de Gmail (`importante-gmail/`)**
 - La marca de importante junto a la estrella se pone amarilla en los correos de la bandeja de entrada que Gmail
