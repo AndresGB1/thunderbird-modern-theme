@@ -57,8 +57,10 @@ No está afiliado a Mozilla, a MZLA (Thunderbird) ni a Google.
 - Correo abierto al estilo de los correos web: remitente y dirección en la primera línea y "para …" en la segunda
   (antes salía cortado), los correos de texto plano con la letra normal en vez de la de máquina de escribir, el texto
   alineado con los adjuntos y sin el espacio en blanco debajo de los correos cortos.
-- Etiquetas como fichas pequeñas (la **x** sale al pasar el mouse); "Importante en Gmail" lleva la flecha amarilla de
-  Gmail y no tiene **x**, porque quitarla ahí solo la quita en Thunderbird.
+- Etiquetas como fichas pequeñas (la **x** sale al pasar el mouse); la etiqueta "Importante" de Gmail lleva la flecha
+  amarilla de Gmail y no tiene **x**, porque quitarla ahí solo la quita en Thunderbird.
+- Correos cerrados del hilo como filas compactas al estilo de los correos web: avatar pequeño, nombre, el comienzo del
+  texto y la fecha, sin etiquetas ni dirección de correo. Los cerrados seguidos forman una sola tarjeta.
 
 **Complemento opcional: marca de importante de Gmail (`importante-gmail/`)**
 - La marca de importante junto a la estrella se pone amarilla en los correos de la bandeja de entrada que Gmail
@@ -125,7 +127,7 @@ acepta complementos sin firma, así que la copia modificada funciona.
 El "Importante" de Gmail es una etiqueta que Thunderbird muestra como la carpeta `[Gmail]/Importantes`, así que la
 lista de la bandeja de entrada no sabe cuáles son importantes. Este complemento pequeño revisa qué correos de la
 bandeja de entrada están también en esa carpeta (por su Message-ID) y les pone una etiqueta de Thunderbird,
-*Importante en Gmail*, que el tema muestra poniendo amarilla la marca junto a la estrella. Si Gmail deja de
+*Importante*, que el tema muestra poniendo amarilla la marca junto a la estrella. Si Gmail deja de
 considerarlo importante, la etiqueta se quita. Revisa al abrir Thunderbird, cuando llega correo, cuando cambia la
 carpeta Importantes y cada 2 minutos.
 
@@ -144,6 +146,9 @@ Después, en Thunderbird: *Herramientas → Complementos y temas → ⚙ → Ins
 
 - Gmail guarda las etiquetas de Thunderbird como palabras clave IMAP ocultas: no aparecen como etiquetas en la web
   de Gmail.
+- Thunderbird trae de fábrica una etiqueta roja *Importante* y no deja tener dos con el mismo nombre. Mientras exista,
+  la del complemento se llama *Importante en Gmail*. Para que quede solo *Importante*, borra la roja en *Ajustes →
+  General → Etiquetas*; el complemento renombra la suya en la siguiente revisión.
 - La carpeta se busca por su nombre en el idioma de Gmail (Importantes, Important, Wichtig…) dentro de `[Gmail]` o
   `[Google Mail]`.
 

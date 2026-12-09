@@ -20,7 +20,9 @@ Qué cambia:
      cortados a la derecha.
   6. El alto de cada correo se ajusta a su contenido real: ya no queda un espacio en blanco grande debajo.
   7. Encabezado del correo abierto en dos líneas, como Gmail (nombre y correo arriba, "para ..." abajo) y
-     etiquetas como fichas pequeñas; la de "Importante en Gmail" sin la "x" (quitarla ahí no cambia Gmail).
+     etiquetas como fichas pequeñas; la de "Importante" (de Gmail) sin la "x" (quitarla ahí no cambia Gmail).
+  8. Correos cerrados del hilo como filas compactas de Gmail: avatar pequeño, nombre, comienzo del texto y fecha,
+     sin etiquetas ni dirección de correo; los cerrados seguidos forman una sola tarjeta.
 
 Cómo funciona: toma el .xpi instalado en el perfil (o la copia original, si ya está parchado),
 aplica los cambios de abajo, quita la firma (Thunderbird no la exige: xpinstall.signatures.required=false),
@@ -460,6 +462,7 @@ CSS = {
     "content/components/compose/composeFields.css": AQUI / "css/composeFields.css",
     "content/quickreply.css": AQUI / "css/quickreply.css",
     "content/conversation.css": AQUI / "css/conversation.css",
+    "content/components/message/messageHeader.css": AQUI / "css/messageHeader.css",
 }
 
 # Línea de cita en español (el complemento no la trae traducida y salía "On ... wrote:").

@@ -1,0 +1,6 @@
+/* ===== tema-moderno (agregado por parchar.py): en los correos cerrados del hilo no sale la dirección
+   (<correo@…>), como en Gmail. La variable la pone css/conversation.css en los mensajes cerrados y llega
+   hasta aquí atravesando el shadow DOM del nombre (contact-label). ===== */
+.smallEmail {
+  display: var(--tm-correo-cerrado, inline);
+}

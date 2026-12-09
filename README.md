@@ -53,8 +53,10 @@ Not affiliated with Mozilla, MZLA (Thunderbird) or Google.
 - Webmail-style open message: sender and address on the first line, "to …" on the second (it used to be cut off),
   plain-text emails in the normal font instead of a typewriter one, text aligned with the attachments, and no empty
   gap under short emails.
-- Tags as small chips (their **x** shows on hover); "Importante en Gmail" gets Gmail's yellow arrow and no **x**,
+- Tags as small chips (their **x** shows on hover); Gmail's "Importante" tag gets Gmail's yellow arrow and no **x**,
   because removing it there would only remove it in Thunderbird.
+- Collapsed messages in a thread as compact webmail-style rows: small avatar, name, the start of the text and the
+  date, without tags or the email address. Consecutive collapsed messages form a single card.
 
 **Optional add-on: Gmail importance marker (`importante-gmail/`)**
 - The importance marker next to the star turns yellow on Inbox messages that Gmail marks as important, kept in
@@ -121,7 +123,7 @@ add-ons, so the modified copy works.
 
 Gmail's "Important" is a label that Thunderbird shows as the `[Gmail]/Important` folder, so the Inbox list cannot
 tell which messages are important. This small add-on checks which Inbox messages are also in that folder (by
-Message-ID) and gives them a Thunderbird tag, *Important in Gmail*, which the theme shows by turning the marker next to the star yellow. When Gmail stops marking a message as important, the tag is removed. It runs when Thunderbird starts, when
+Message-ID) and gives them a Thunderbird tag, *Importante*, which the theme shows by turning the marker next to the star yellow. When Gmail stops marking a message as important, the tag is removed. It runs when Thunderbird starts, when
 mail arrives, when the Important folder changes and every 2 minutes.
 
 Clicking the marker of an Inbox message marks it as important in Gmail by copying it to the Important folder (in
@@ -136,6 +138,9 @@ cd importante-gmail && zip -X ../importante-gmail.xpi manifest.json background.j
 Then in Thunderbird: *Tools → Add-ons and Themes → ⚙ → Install Add-on From File…* and pick `importante-gmail.xpi`.
 
 - Gmail stores Thunderbird tags as hidden IMAP keywords: they don't show up as labels in Gmail's web interface.
+- Thunderbird ships its own red *Importante* tag (*Important* in English) and does not allow two tags with the same
+  name. While that tag exists, the add-on names its tag *Importante en Gmail*. To get just *Importante*, delete the
+  red one in *Settings → General → Tags*; the add-on renames its own on the next check.
 - The folder is found by its name in Gmail's language (Important, Importantes, Wichtig…) under `[Gmail]` or
   `[Google Mail]`.
 

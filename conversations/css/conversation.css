@@ -177,17 +177,17 @@
   opacity: 1;
 }
 
-/* "Importante en Gmail": ficha amarilla suave con la flecha de Gmail, como la marca de la lista. Sin la
+/* "Importante" (la etiqueta de Gmail, clave gmail_importante): ficha amarilla suave con la flecha de Gmail, como la marca de la lista. Sin la
    "x": quitarla aquí solo borra la etiqueta en Thunderbird y vuelve a salir sola; para cambiarlo en Gmail
    se hace clic en la marca de la lista. */
-.tags li[name="Importante en Gmail"] {
+.tags li[key="gmail_importante"] {
   background-color: light-dark(#FEF7E0, #4A3B12) !important;
   color: light-dark(#7A5400, #FAC775) !important;
   padding-inline-start: 26px;
   position: relative;
 }
 
-.tags li[name="Importante en Gmail"]::before {
+.tags li[key="gmail_importante"]::before {
   content: "";
   position: absolute;
   inset-inline-start: 8px;
@@ -200,6 +200,53 @@
   clip-path: polygon(0 0, 70% 0, 100% 50%, 70% 100%, 0 100%, 30% 50%);
 }
 
-.tags li[name="Importante en Gmail"] .tag-x {
+.tags li[key="gmail_importante"] .tag-x {
   display: none !important;
+}
+
+/* ===== tema-moderno: correos cerrados del hilo como filas compactas de Gmail =====
+   Antes cada uno era una tarjeta alta, separada, con etiquetas y la dirección de correo, y el comienzo del texto
+   salía cortado ("…"). Ahora: fila de 44px con avatar pequeño, nombre, el comienzo del texto en gris y la fecha.
+   Los cerrados seguidos forman una sola tarjeta con una línea fina entre filas. */
+.message:has(> .messageHeader:not(.expanded)) {
+  /* La lee css/messageHeader.css (dentro del shadow DOM del nombre) para ocultar la dirección de correo */
+  --tm-correo-cerrado: none;
+}
+
+.messageHeader:not(.expanded) {
+  margin: 0;
+  padding: 0 16px 0 12px;
+  line-height: 44px;
+  align-items: center;
+}
+
+.messageHeader:not(.expanded) :is(.contactInitials, .contactAvatar) {
+  min-width: 28px;
+  line-height: 28px;
+  border-radius: 50%;
+  font-size: 11px;
+  vertical-align: middle;
+}
+
+/* Sin etiquetas ni "en la carpeta …": Gmail no las muestra en un correo cerrado */
+.messageHeader:not(.expanded) .snippet .tags {
+  display: none;
+}
+
+.messageHeader:not(.expanded) .snippet {
+  margin-inline-start: 4px;
+}
+
+/* Cerrados seguidos: sin espacio entre ellos, esquinas redondeadas solo arriba del primero y abajo del último */
+.message:has(> .messageHeader:not(.expanded)):has(+ .message > .messageHeader:not(.expanded)) {
+  margin-bottom: 0;
+  border-bottom-width: 0;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.message:has(> .messageHeader:not(.expanded)) + .message:has(> .messageHeader:not(.expanded)) {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+  border-top-color: color-mix(in srgb, var(--border-color) 55%, transparent);
 }

@@ -5,7 +5,7 @@
  * [Gmail]/Importantes. Las copias de la bandeja de entrada no dicen nada de eso, así que la
  * lista no puede mostrarlo. Este complemento busca qué correos de la bandeja de entrada están
  * también en Importantes (por su Message-ID) y les pone una etiqueta de Thunderbird amarilla,
- * "Importante en Gmail", que la tarjeta del correo muestra junto a la estrella. Si Gmail deja de
+ * "Importante", que la tarjeta del correo muestra junto a la estrella. Si Gmail deja de
  * considerarlo importante, la etiqueta se quita.
  *
  * Revisa al abrir Thunderbird, cuando llega correo, cuando cambia la carpeta Importantes y cada
@@ -23,7 +23,10 @@
  */
 
 const CLAVE = "gmail_importante";
-const NOMBRE = "Importante en Gmail";
+const NOMBRE = "Importante";
+// Thunderbird no deja dos etiquetas con el mismo nombre y trae de fábrica una roja "Importante": mientras
+// exista, la nuestra se llama así. Si se borra la roja (Ajustes → General → Etiquetas), se renombra sola.
+const NOMBRE_ALTERNO = "Importante en Gmail";
 const COLOR = "#F2B400";
 
 // Nombre de la carpeta Importantes según el idioma de Gmail
@@ -43,8 +46,12 @@ const ESPERA_PENDIENTE = 5 * 60 * 1000;
 
 async function asegurarEtiqueta() {
   const etiquetas = await messenger.messages.tags.list();
-  if (!etiquetas.some(e => e.key == CLAVE)) {
-    await messenger.messages.tags.create(CLAVE, NOMBRE, COLOR);
+  const nuestra = etiquetas.find(e => e.key == CLAVE);
+  const libre = !etiquetas.some(e => e.key != CLAVE && e.tag == NOMBRE);
+  if (!nuestra) {
+    await messenger.messages.tags.create(CLAVE, libre ? NOMBRE : NOMBRE_ALTERNO, COLOR);
+  } else if (nuestra.tag == NOMBRE_ALTERNO && libre) {
+    await messenger.messages.tags.update(CLAVE, { tag: NOMBRE });
   }
 }
 
