@@ -42,9 +42,11 @@ No está afiliado a Mozilla, a MZLA (Thunderbird) ni a Google.
   las respuestas de una conversación; *Ver → Ordenar por → Anidado* lo devuelve como estaba.
 - Citas de respuestas (Gmail, Outlook, Apple Mail) con una barra azul a la izquierda en vez de bloques pesados.
 - Pestañas y barra de dirección de las pestañas web modernas.
-- Ventana de redacción como la tarjeta "Mensaje nuevo" de Gmail: franja de arriba gris azulada, campos sin cajas con
-  una línea gris fina que cruza toda la fila (las palabras a la izquierda y "Cc Cco" a la derecha de la fila "Para"),
-  "Enviar" azul en píldora, direcciones como píldoras y barra de formato gris redondeada.
+- Ventana de redacción como la tarjeta "Mensaje nuevo" de Gmail: franja del título gris azulada, campos sin cajas con
+  una línea gris fina que cruza toda la fila (las palabras a la izquierda y "Cc Cco" a la derecha de la fila "Para") y
+  direcciones como píldoras. Las herramientas van abajo, como en Gmail: la barra de formato gris redondeada debajo
+  del texto, y debajo de ella "Enviar" azul en píldora con "Adjuntar" al lado. El botón "Cifrar" se oculta (sin una
+  clave OpenPGP solo muestra un candado tachado; si cifras tus correos, borra esa regla de `userChrome.css`).
   Al responder un correo de texto plano, el mensaje anterior sale con la letra normal y no con letra de máquina de
   escribir. Los adjuntos de la ventana de redacción salen como tarjetas redondeadas (con una **X** para quitar cada
   uno, si está el complemento de redactar de abajo) y "1 adjunto · 36 kB" en gris, sin la píldora azul.
@@ -89,6 +91,7 @@ No está afiliado a Mozilla, a MZLA (Thunderbird) ni a Google.
 - Al responder en la ventana de redacción completa, el mensaje anterior queda oculto tras un botón **•••**, como en
   Gmail. Con un clic se muestra o se oculta. Se envía completo igual.
 - Cada adjunto de la ventana de redacción lleva una **X** para quitarlo.
+- El remitente sale una sola vez: sin el nombre de la cuenta repetido en gris y cursiva al lado.
 
 ## Requisitos
 

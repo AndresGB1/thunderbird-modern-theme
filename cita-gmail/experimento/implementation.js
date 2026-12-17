@@ -11,6 +11,10 @@
  *
  * Mientras el puntero está sobre la X, la tarjeta lleva el atributo tm-sobre-x, para que el tema la
  * resalte.
+ *
+ * También oculta el correo en gris y cursiva que Thunderbird repite después del remitente (el nombre de
+ * la cuenta, que casi siempre es el mismo correo). Está dentro del shadow DOM de #msgIdentity, adonde
+ * no llega userChrome.css (probado con ::part(description): no aplica).
  */
 "use strict";
 
@@ -84,6 +88,10 @@ function ponerX(lista) {
 
 const observadores = new WeakMap();
 
+function correoRepetido(win) {
+  return win.document.getElementById("msgIdentity")?.shadowRoot?.getElementById("description");
+}
+
 function vigilarLista(win) {
   const lista = win.document.getElementById("attachmentBucket");
   if (!lista) {
@@ -120,6 +128,7 @@ this.adjuntosGmail = class extends ExtensionCommon.ExtensionAPI {
             onLoadWindow(win) {
               escuchar(win, true);
               vigilarLista(win);
+              correoRepetido(win)?.style.setProperty("display", "none", "important");
               ventanas.add(win);
             },
             onUnloadWindow(win) {
@@ -149,6 +158,7 @@ this.adjuntosGmail = class extends ExtensionCommon.ExtensionAPI {
       for (const tarjeta of win.document.querySelectorAll("[tm-sobre-x]")) {
         tarjeta.removeAttribute("tm-sobre-x");
       }
+      correoRepetido(win)?.style.removeProperty("display");
     }
     ventanas.clear();
   }

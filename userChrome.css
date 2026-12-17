@@ -938,9 +938,10 @@ button.tab-close-button {
 
 /* ---------------------------------------------------------------------
    Ventana de redacción (Escribir / Responder / Reenviar), al estilo de la
-   tarjeta "Mensaje nuevo" de Gmail: franja de arriba gris azulada, campos
-   blancos sin cajas con una línea gris fina que cruza toda la fila,
-   "Enviar" azul en píldora y la barra de formato como una píldora gris clara.
+   tarjeta "Mensaje nuevo" de Gmail: franja de arriba gris azulada con el
+   título, campos blancos sin cajas con una línea gris fina que cruza toda la
+   fila, y las herramientas abajo: la barra de formato como una píldora gris
+   clara y debajo la fila de "Enviar" (azul, en píldora) y "Adjuntar".
    (El complemento cita-gmail/ la abre como tarjeta abajo a la derecha.)
    --------------------------------------------------------------------- */
 #MsgHeadersToolbar,
@@ -952,33 +953,68 @@ button.tab-close-button {
   box-shadow: none !important;
 }
 
-/* Franja de arriba (título y botones) del gris azulado del encabezado "Mensaje nuevo" de Gmail */
-#compose-toolbox,
-#compose-toolbox > toolbar {
-  background-color: light-dark(#f2f6fc, #2b2d31) !important;
-  background-image: none !important;
-  box-shadow: none !important;
-}
-
+/* Herramientas abajo, como Gmail. La caja de arriba (#compose-toolbox) tiene la barra de título y la de
+   botones; con display: contents sus hijos pasan a ser hijos directos de la ventana (que es una columna
+   flex), y con order la barra de botones baja al final, debajo del texto, los adjuntos y la barra de
+   formato. La barra de título se queda arriba. */
 #compose-toolbox {
-  border: none !important;
+  display: contents !important;
 }
 
-#compose-toolbox > toolbar {
-  border: none !important;
+#compose-toolbox::after {
+  display: none !important;
+}
+
+#compose-notification-bottom {
+  order: 1 !important;
 }
 
 #composeToolbar2 {
-  padding-inline: 12px !important;
-  padding-block-end: 6px !important;
+  order: 2 !important;
 }
 
-/* En Mac la barra se mete bajo la barra de título (Thunderbird le deja 22px arriba):
-   se respetan esos 22px y se agregan 8 de aire. */
-@media (-moz-platform: macos) {
-  #composeToolbar2 {
-    padding-block-start: 30px !important;
-  }
+#status-bar {
+  order: 3 !important;
+}
+
+/* Barra de estado de la ventana de redactar (avance del envío) sin línea ni franja gris */
+#msgcomposeWindow #status-bar {
+  border: none !important;
+  background-color: var(--g-surface) !important;
+}
+
+/* Franja de arriba (el título) del gris azulado del encabezado "Mensaje nuevo" de Gmail */
+#compose-toolbox > #titlebar {
+  background-color: light-dark(#f2f6fc, #2b2d31) !important;
+}
+
+/* Fila de botones de abajo, en blanco como el resto de la tarjeta */
+#compose-toolbox > toolbar {
+  background-color: var(--g-surface) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* margin 0: en Mac Thunderbird la sube 22px para que tape la barra de título (que ya no tiene debajo) */
+#composeToolbar2 {
+  margin: 0 !important;
+  padding: 4px 16px 12px !important;
+}
+
+/* "Adjuntar" justo después de "Enviar", como el clip de Gmail (Thunderbird lo pone al final, a la derecha) */
+#composeToolbar2 > #button-send {
+  order: -2;
+}
+
+#composeToolbar2 > #button-attach {
+  order: -1;
+}
+
+/* Sin "Cifrar": sin una clave OpenPGP configurada solo muestra un candado tachado. Quien sí cifre sus
+   correos puede borrar esta regla. */
+#composeToolbar2 > :is(#button-encryption, #button-encryption-options) {
+  display: none !important;
 }
 
 #composeToolbar2 toolbarbutton,
@@ -1140,9 +1176,21 @@ button.tab-close-button {
   background-color: light-dark(#e8f0fe, #394457) !important;
 }
 
-/* Barra de formato: píldora gris clara */
+/* Barra de formato: píldora gris clara, abajo (después del texto y los adjuntos), como en Gmail.
+   La ventana es una cuadrícula con zonas con nombre; se reordenan las filas. */
+#composeContentBox {
+  grid-template:
+    "contacts contacts-splitter headers" minmax(auto, var(--headersSplitter-height))
+    "contacts contacts-splitter headers-splitter" min-content
+    "contacts contacts-splitter message" minmax(33%, 1fr)
+    "contacts contacts-splitter attachment-splitter" min-content
+    "contacts contacts-splitter attachment-area" min-content
+    "contacts contacts-splitter format-toolbar" min-content
+    / minmax(auto, var(--contactsSplitter-width)) min-content minmax(auto, 1fr) !important;
+}
+
 #FormatToolbox {
-  padding: 4px 16px 8px !important;
+  padding: 8px 16px 4px !important;
   border: none !important;
 }
 
@@ -1158,11 +1206,11 @@ button.tab-close-button {
   border-radius: 999px !important;
 }
 
-/* Separador entre encabezado y texto: casi invisible */
+/* Separador entre encabezado y texto: invisible (la fila del asunto ya tiene su línea). Sigue ahí para
+   arrastrarlo y cambiar el alto del encabezado. */
 #headersSplitter {
-  border-color: var(--g-divider) !important;
-  background-color: var(--g-divider) !important;
-  opacity: 0.6;
+  border-color: transparent !important;
+  background-color: transparent !important;
 }
 
 /* Texto del mensaje con margen a los lados */

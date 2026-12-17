@@ -39,9 +39,11 @@ Not affiliated with Mozilla, MZLA (Thunderbird) or Google.
   *View → Sort by → Threaded* goes back.
 - Reply quotes (Gmail, Outlook, Apple Mail) shown with a blue bar on the left instead of heavy blocks.
 - Modern tabs and address bar for web tabs.
-- Compose window like Gmail's "New message" card: a blue-gray top band, borderless fields with a thin gray line across
-  the whole row (labels on the left, "Cc Bcc" on the right of the "To" row), blue pill "Send" button, addresses as
-  pills and a rounded gray formatting bar.
+- Compose window like Gmail's "New message" card: a blue-gray title band, borderless fields with a thin gray line across
+  the whole row (labels on the left, "Cc Bcc" on the right of the "To" row) and addresses as pills. The tools are at
+  the bottom, as in Gmail: the rounded gray formatting bar under the text, and below it the blue pill "Send" button
+  with "Attach" right next to it. The "Encrypt" button is hidden (without an OpenPGP key it only shows a crossed-out
+  lock; if you encrypt your email, delete that rule in `userChrome.css`).
   When replying to a plain-text email, the previous message shows in the normal font instead of a typewriter one.
   Attachments in the compose window as rounded cards (with an **X** to remove each one, if the compose add-on below is
   installed), and "1 attachment · 36 kB" in plain gray instead of a blue pill.
@@ -82,6 +84,7 @@ Not affiliated with Mozilla, MZLA (Thunderbird) or Google.
 - When you reply in the full compose window, the previous message is hidden behind a **•••** button, as in Gmail.
   Click it to show or hide it. It is still sent in full.
 - Each attachment in the compose window gets an **X** to remove it.
+- The sender shows once: without the account name repeated in gray italics next to it.
 
 ## Requirements
 

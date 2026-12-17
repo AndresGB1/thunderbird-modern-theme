@@ -258,7 +258,8 @@ def main():
         shutil.copy(sys.argv[2], perfil / "extensions" / "gconversation@xulforum.org.xpi")
     # "Redactar como Gmail" (cita-gmail/): la ventana de redactar como tarjeta y la cita plegable.
     with zipfile.ZipFile(perfil / "extensions" / "cita-gmail@thunderbird-tema.xpi", "w") as xpi:
-        for nombre in ["manifest.json", "background.js", "cita.js"]:
+        for nombre in ["manifest.json", "background.js", "cita.js",
+                       "experimento/schema.json", "experimento/implementation.js"]:
             xpi.write(RAIZ / "cita-gmail" / nombre, nombre)
 
     print(f"Perfil de demostración creado en {perfil}")
